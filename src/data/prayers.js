@@ -839,6 +839,79 @@ function priestsLitanySteps() {
   ]
 }
 
+/** @type {Array<[string, string, string, string]>} */
+const humilityLitanyPetitions = [
+  ['O Jesus, meek and humble of heart,', 'Hear me.', 'O Iesu, mitis et humilis corde,', 'exaudi me.'],
+  ['From the desire of being esteemed,', 'Deliver me, O Jesus.', 'A desiderio ut aestimer,', 'libera me, Iesu.'],
+  ['From the desire of being loved,', 'Deliver me, O Jesus.', 'A desiderio ut amer,', 'libera me, Iesu.'],
+  ['From the desire of being extolled,', 'Deliver me, O Jesus.', 'A desiderio ut exalter,', 'libera me, Iesu.'],
+  ['From the desire of being honored,', 'Deliver me, O Jesus.', 'A desiderio ut honorer,', 'libera me, Iesu.'],
+  ['From the desire of being praised,', 'Deliver me, O Jesus.', 'A desiderio ut lauder,', 'libera me, Iesu.'],
+  ['From the desire of being preferred to others,', 'Deliver me, O Jesus.', 'A desiderio ut aliis praeferar,', 'libera me, Iesu.'],
+  ['From the desire of being consulted,', 'Deliver me, O Jesus.', 'A desiderio ut consular,', 'libera me, Iesu.'],
+  ['From the desire of being approved,', 'Deliver me, O Jesus.', 'A desiderio ut approber,', 'libera me, Iesu.'],
+  ['From the fear of being humiliated,', 'Deliver me, O Jesus.', 'A timore ne humilier,', 'libera me, Iesu.'],
+  ['From the fear of being despised,', 'Deliver me, O Jesus.', 'A timore ne spernar,', 'libera me, Iesu.'],
+  ['From the fear of suffering rebukes,', 'Deliver me, O Jesus.', 'A timore ne contemnar,', 'libera me, Iesu.'],
+  ['From the fear of being calumniated,', 'Deliver me, O Jesus.', 'A timore ne calumniam feram,', 'libera me, Iesu.'],
+  ['From the fear of being forgotten,', 'Deliver me, O Jesus.', 'A timore ne oblivioni tradar,', 'libera me, Iesu.'],
+  ['From the fear of being ridiculed,', 'Deliver me, O Jesus.', 'A timore ne irridear,', 'libera me, Iesu.'],
+  ['From the fear of being wronged,', 'Deliver me, O Jesus.', 'A timore ne iniuriam accipiam,', 'libera me, Iesu.'],
+  ['From the fear of being suspected,', 'Deliver me, O Jesus.', 'A timore ne suspiciar,', 'libera me, Iesu.'],
+  [
+    'That others may be loved more than I,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut magis alii amentur quam ego,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That others may be esteemed more than I,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut plus alii aestimentur quam ego,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That, in the opinion of the world, others may increase and I may decrease,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut alii extollantur in mundi existimatione, ego autem minuar,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That others may be chosen and I set aside,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut alii eligantur, ego autem praeterear,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That others may be praised and I go unnoticed,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut alii laudem ferant, ego autem inobservatus maneam,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That others may be preferred to me in everything,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut alii mihi in omnibus rebus praeferantur,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ],
+  [
+    'That others may become holier than I, provided that I may become as holy as I should,',
+    'Jesus, grant me the grace to desire it.',
+    'Ut alii me, dum sanctus fieri debeam, sanctiores sint,',
+    'Iesu, da mihi gratiam ita desiderandi.'
+  ]
+]
+
+function humilityLitanySteps() {
+  return humilityLitanyPetitions.map(([leader, response, latinLeader, latinResponse]) => ({
+    type: 'dialogue',
+    leader,
+    response,
+    latinLeader,
+    latinResponse
+  }))
+}
+
 /** @type {(Devotion & { category: DevotionCategory })[]} */
 export const devotions = [
   {
@@ -1054,6 +1127,19 @@ export const devotions = [
     category: 'litany',
     title: 'Litany for the Poor Souls in Purgatory',
     steps: poorSoulsLitanySteps()
+  },
+  {
+    id: 'humility-litany',
+    category: 'litany',
+    title: 'Litany of Humility',
+    steps: [
+      {
+        type: 'note',
+        text: 'Attributed to Rafael Cardinal Merry del Val. For private devotion.',
+        latinText: 'Raphaeli Cardinali Merry del Val attributa. Ad devotionem privatam.'
+      },
+      ...humilityLitanySteps()
+    ]
   },
   {
     id: 'benedict-novena',
