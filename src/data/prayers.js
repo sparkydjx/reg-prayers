@@ -459,6 +459,13 @@ export const prayers = {
     latinText:
       'Deus, cui proprium est misereri semper et parcere, suscipe deprecationem nostram, ut nos et omnes famulos tuos, quos delictorum catena constringit, miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum. Amen.'
   },
+  'maria-goretti-litany-collect': {
+    title: 'Let us pray',
+    text: 'O God, who hast exalted blessed Maria, Thy virgin, in the glory of Thy Saints, grant that, as we rejoice in her commemoration, so may we profit by the example of her virtues, especially those of purity and chastity. Through Christ our Lord. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Deus, qui beatam Mariam, virginem tuam, in gloria Sanctorum tuorum exaltasti, concede, quaesumus, ut, sicut in eius commemoratione gaudemus, ita virtutum eius exemplis, praesertim puritatis et castitatis, proficiamus. Per Christum Dominum nostrum. Amen.'
+  },
   'angelus-collect': {
     title: 'Let us pray',
     text: 'Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.',
@@ -912,6 +919,178 @@ function humilityLitanySteps() {
   }))
 }
 
+/** @type {Array<[string, string, string, string]>} */
+const mariaGorettiLitanyPetitions = [
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, have mercy.', 'Christ, have mercy.', 'Christe, eleison.', 'Christe, eleison.'],
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, hear us.', 'Christ, hear us.', 'Christe, audi nos.', 'Christe, audi nos.'],
+  ['Christ, graciously hear us.', 'Christ, graciously hear us.', 'Christe, exaudi nos.', 'Christe, exaudi nos.'],
+  ['God the Father of Heaven,', 'have mercy on us.', 'Pater de caelis, Deus,', 'miserere nobis.'],
+  ['God the Son, Redeemer of the world,', 'have mercy on us.', 'Fili, Redemptor mundi, Deus,', 'miserere nobis.'],
+  ['God the Holy Spirit,', 'have mercy on us.', 'Spiritus Sancte, Deus,', 'miserere nobis.'],
+  ['Holy Trinity, one God,', 'have mercy on us.', 'Sancta Trinitas, unus Deus,', 'miserere nobis.'],
+  ['Holy Mary,', 'pray for us.', 'Sancta Maria,', 'ora pro nobis.'],
+  ['Holy Mary, Queen of Virgins,', 'pray for us.', 'Sancta Maria, Regina Virginum,', 'ora pro nobis.'],
+  ['Holy Mary, Queen of Martyrs,', 'pray for us.', 'Sancta Maria, Regina Martyrum,', 'ora pro nobis.'],
+  ['Saint Maria Goretti,', 'pray for us.', 'Sancta Maria Goretti,', 'ora pro nobis.'],
+  ['Saint Maria, martyr of purity,', 'pray for us.', 'Sancta Maria, martyr puritatis,', 'ora pro nobis.'],
+  ['Saint Maria, lily of the marshes,', 'pray for us.', 'Sancta Maria, lilium paludum,', 'ora pro nobis.'],
+  ['Saint Maria, pure of heart,', 'pray for us.', 'Sancta Maria, mundo corde,', 'ora pro nobis.'],
+  ['Saint Maria, child of Mary,', 'pray for us.', 'Sancta Maria, filia Mariae,', 'ora pro nobis.'],
+  [
+    'Saint Maria, whose shield was the Most Holy Rosary,',
+    'pray for us.',
+    'Sancta Maria, cuius scutum fuit Sanctissimum Rosarium,',
+    'ora pro nobis.'
+  ],
+  ['Saint Maria, most obedient,', 'pray for us.', 'Sancta Maria, obedientissima,', 'ora pro nobis.'],
+  ['Saint Maria, most faithful,', 'pray for us.', 'Sancta Maria, fidelissima,', 'ora pro nobis.'],
+  [
+    'Saint Maria, most zealous observer of modesty,',
+    'pray for us.',
+    'Sancta Maria, zelosissima observatrix pudicitiae,',
+    'ora pro nobis.'
+  ],
+  ['Saint Maria, mirror of patience,', 'pray for us.', 'Sancta Maria, speculum patientiae,', 'ora pro nobis.'],
+  ['Saint Maria, lover of holy poverty,', 'pray for us.', 'Sancta Maria, amatrix sanctae paupertatis,', 'ora pro nobis.'],
+  [
+    'Saint Maria, ever burning for the Eucharistic Christ,',
+    'pray for us.',
+    'Sancta Maria, semper ardens pro Christo Eucharistico,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Maria, resplendent with humility,',
+    'pray for us.',
+    'Sancta Maria, humilitate praefulgens,',
+    'ora pro nobis.'
+  ],
+  ['Saint Maria, most holy daughter,', 'pray for us.', 'Sancta Maria, filia sanctissima,', 'ora pro nobis.'],
+  ['Saint Maria, most saintly sister,', 'pray for us.', 'Sancta Maria, soror sanctissima,', 'ora pro nobis.'],
+  ['Saint Maria, model for all youth,', 'pray for us.', 'Sancta Maria, exemplar omnis iuventutis,', 'ora pro nobis.'],
+  ['Saint Maria, patroness of girls,', 'pray for us.', 'Sancta Maria, patrona puellarum,', 'ora pro nobis.'],
+  ['Saint Maria, guardian of virgins,', 'pray for us.', 'Sancta Maria, custos virginum,', 'ora pro nobis.'],
+  [
+    'Saint Maria, holy and innocent virgin,',
+    'pray for us.',
+    'Sancta Maria, virgo sancta et innocens,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Maria, who cried out, "It is a sin! God does not want it!",',
+    'pray for us.',
+    'Sancta Maria, quae clamasti: «Peccatum est! Deus hoc non vult!»,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Maria, who cried out, "May God forgive him as I have already forgiven him!",',
+    'pray for us.',
+    'Sancta Maria, quae clamasti: «Deus ei ignoscat, sicut ego iam ignovi!»,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Maria, whose motto was, "I would rather die than commit a mortal sin.",',
+    'pray for us.',
+    'Sancta Maria, cuius sententia fuit: «Mori malim quam peccatum mortale committere.»,',
+    'ora pro nobis.'
+  ],
+  ['Saint Maria Goretti,', 'make us pure.', 'Sancta Maria Goretti,', 'fac nos puros.'],
+  ['Through your most brutal death,', 'make us pure.', 'Per crudelissimam mortem tuam,', 'fac nos puros.'],
+  ['Through your life of poverty,', 'make us pure.', 'Per vitam tuam in paupertate,', 'fac nos puros.'],
+  [
+    'Through the tears and anguish of domestic life,',
+    'make us pure.',
+    'Per lacrimas et angustias vitae domesticae,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the love you bore Jesus in the Most Blessed Sacrament,',
+    'make us pure.',
+    'Per amorem quo Iesum in Sanctissimo Sacramento dilexisti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the care and zeal with which you honored Mary,',
+    'make us pure.',
+    'Per curam et zelum quibus Mariam honorasti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through your prompt forgiveness of your murderer,',
+    'make us pure.',
+    'Per promptam veniam quam homicidae tuo dedisti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the tenderness of your heart toward your siblings,',
+    'make us pure.',
+    'Per teneritatem cordis tui erga fratres et sorores tuos,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the obedience and fidelity you showed your mother,',
+    'make us pure.',
+    'Per oboedientiam et fidelitatem quam matri tuae praestitisti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the unwavering patience you gave to your neighbors,',
+    'make us pure.',
+    'Per constantem patientiam quam proximis tuis praebuisti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the prayers and honor you gave your father even after death,',
+    'make us pure.',
+    'Per preces et honorem quos patri tuo etiam post mortem praestitisti,',
+    'fac nos puros.'
+  ],
+  [
+    'Through the love and protection you show us here on earth,',
+    'make us pure.',
+    'Per amorem et praesidium quibus nos hic in terra protegis,',
+    'fac nos puros.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'spare us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'parce nobis, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'graciously hear us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'exaudi nos, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'have mercy on us.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'miserere nobis.'
+  ],
+  [
+    'Pray for us, O holy Saint Maria Goretti,',
+    'that we may be made worthy of the promises of Christ.',
+    'Ora pro nobis, sancta Maria Goretti,',
+    'ut digni efficiamur promissionibus Christi.'
+  ]
+]
+
+function mariaGorettiLitanySteps() {
+  return [
+    ...mariaGorettiLitanyPetitions.map(([leader, response, latinLeader, latinResponse]) => ({
+      type: 'dialogue',
+      leader,
+      response,
+      latinLeader,
+      latinResponse
+    })),
+    { type: 'prayer', id: 'maria-goretti-litany-collect' }
+  ]
+}
+
 /** @type {(Devotion & { category: DevotionCategory })[]} */
 export const devotions = [
   {
@@ -1139,6 +1318,19 @@ export const devotions = [
         latinText: 'Raphaeli Cardinali Merry del Val attributa. Ad devotionem privatam.'
       },
       ...humilityLitanySteps()
+    ]
+  },
+  {
+    id: 'maria-goretti-litany',
+    category: 'litany',
+    title: 'Litany of Saint Maria Goretti',
+    steps: [
+      {
+        type: 'note',
+        text: 'For private devotion. The feast of Saint Maria Goretti is July 6.',
+        latinText: 'Ad devotionem privatam. Festum Sanctae Mariae Goretti die sexta Iulii agitur.'
+      },
+      ...mariaGorettiLitanySteps()
     ]
   },
   {
