@@ -69,6 +69,12 @@ export const prayers = {
     latinText:
       'Superbia: inordinatum propriae excellentiae desiderium.\nAvaritia: inordinatum bonorum temporalium desiderium.\nLuxuria: inordinatum carnalis voluptatis desiderium.\nIra: inordinatum vindictae desiderium.\nGula: inordinatum edendi bibendique desiderium.\nInvidia: tristitia de alieno bono.\nAcedia: taedium quod Dei amorem et servitium negligit.'
   },
+  'gifts-of-the-holy-spirit': {
+    title: 'The Seven Gifts of the Holy Spirit',
+    text: 'Wisdom\nUnderstanding\nCounsel\nFortitude\nKnowledge\nPiety\nFear of the Lord',
+    latinTitle: 'Septem dona Spiritus Sancti',
+    latinText: 'Sapientia\nIntellectus\nConsilium\nFortitudo\nScientia\nPietas\nTimor Domini'
+  },
   sacraments: {
     title: 'The Seven Sacraments',
     text: 'Baptism\nConfirmation\nHoly Eucharist\nPenance\nAnointing of the Sick\nHoly Orders\nMatrimony',
@@ -1434,6 +1440,12 @@ export const devotions = [
       },
       { type: 'prayer', id: 'deadly-sins' }
     ]
+  },
+  {
+    id: 'gifts-of-the-holy-spirit',
+    category: 'literature',
+    title: 'The Seven Gifts of the Holy Spirit',
+    steps: [{ type: 'prayer', id: 'gifts-of-the-holy-spirit' }]
   },
   {
     id: 'sacraments',
