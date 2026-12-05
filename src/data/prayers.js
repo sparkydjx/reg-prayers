@@ -478,6 +478,13 @@ export const prayers = {
     latinTitle: 'Oremus',
     latinText:
       'Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen.'
+  },
+  'alessandro-serenelli': {
+    title: 'Alessandro Serenelli Prayer',
+    text: 'Humbly I ask that Your Church raise to the glory of her altars Alessandro Serenelli, who lived the holy life of a penitent, and through his intercession You would grant the following petitions if they be in accord with Your Most Holy Will: (here mention your petitions).\nThrough Christ Our Lord.\nAmen.',
+    latinTitle: 'Oratio pro Alexandro Serenelli',
+    latinText:
+      'Humiliter peto ut Ecclesia Tua ad gloriam altarium suorum elevet Alexandrum Serenelli, qui sanctam paenitentis vitam duxit, et per eius intercessionem concedas sequentes petitiones, si sint secundum Sanctissimam Voluntatem Tuam: (hic petitiones tuas memorato).\nPer Christum Dominum nostrum.\nAmen.'
   }
 }
 
@@ -1169,6 +1176,22 @@ export const devotions = [
     category: 'prayers',
     title: 'Prayer of Saint Padre Pio after Communion',
     steps: [{ type: 'prayer', id: 'padre-pio-after-communion' }]
+  },
+  {
+    id: 'alessandro-serenelli',
+    category: 'prayers',
+    title: 'Alessandro Serenelli Prayer',
+    steps: [
+      { type: 'prayer', id: 'alessandro-serenelli' },
+      {
+        type: 'note',
+        text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+        latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+      },
+      { type: 'prayer', id: 'our-father' },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'prayer', id: 'glory-be' }
+    ]
   },
   {
     id: 'divine-mercy',
