@@ -409,6 +409,13 @@ export const prayers = {
     latinText:
       'Apostole sanctissime, Sancte Iuda, fidelis serve et amice Iesu, Ecclesia te universaliter honorat et invocat ut patronum causarum difficilium et rerum fere desperatarum. Ora pro me, nam inops et solus sum.\nIntercede apud Deum pro me, ut auxilium visibile et promptum afferat ubi auxilium fere desperatum est. Veni in adiutorium meum in hac magna necessitate, ut consolationem et auxilium caeli accipiam in omnibus necessitatibus, tribulationibus et doloribus meis, praesertim (hic mentione), et ut Deum tecum et cum omnibus sanctis in aeternum laudem.\nPromitto, o beate Sancte Iuda, me huius magni favoris a Deo mihi concessi semper memorem fore, teque semper ut patronum meum specialem et potentem honoraturum, et devotionem erga te grato animo promoturum. Amen.\nCor Sacratissimum Iesu in omnibus tabernaculis usque ad finem temporis adoretur et ametur. Amen.\nCor Sacratissimum Iesu nunc et semper laudetur et glorificetur. Amen.\nSancte Iuda, ora pro nobis et exaudi preces nostras. Amen.\nBenedictum sit Cor Sacrum Iesu.\nBenedictum sit Cor Immaculatum Mariae.\nBenedictus sit Sanctus Iudas Thaddaeus, in universo mundo et in omnem aeternitatem.'
   },
+  'theresa-novena': {
+    title: 'Novena to Saint Theresa the Little Rose',
+    text: 'O Saint Theresa of the Child Jesus, who during thy short life on earth became a mirror of angelic purity, of love strong as death, and of wholehearted abandonment to God, now that thou rejoicest in the reward of thy virtues, cast a glance of pity on me as I leave all things in thy hands. Make my troubles thine own; speak a word for me to our Lady Immaculate, whose flower of special love thou wert, to that Queen of Heaven who smiled on thee at the dawn of life. Beg her as Queen of the Heart of Jesus to obtain for me by her powerful intercession the grace I yearn for so ardently at this moment (mention it), and that she join with it a blessing that may strengthen me during life, defend me at the hour of death, and lead me straight on to a happy eternity. Amen.',
+    latinTitle: 'Novena ad Sanctam Teresiam Rosulam',
+    latinText:
+      'O Sancta Teresia a Iesu Infante, quae durante brevi vita tua in terra speculum angelicae puritatis, amoris ut mors fortis, et totius cordis Deo deditionis facta es, nunc cum in praemio virtutum tuarum gaudes, oculum misericordiae in me intende, dum omnia in manibus tuis relinquo. Fac tribulationes meas tuas; pro me verbum dic Dominae nostrae Immaculatae, cuius flos specialis amoris fuisti, illi Reginae caeli quae tibi in aurora vitae arrisit. Roga eam ut Regina Cordis Iesu, ut per potentem intercessionem suam mihi gratiam, quam hoc momento tam ardenter desidero (hic mentione), impetret, et ut ei benedictionem adiungat quae me in vita confirmet, in hora mortis defendat, et recta ad felicem aeternitatem perducat. Amen.'
+  },
   'souls-short': {
     title: 'Prayers for Souls in Purgatory (short)',
     text: 'Eternal Father, I offer Thee the Most Precious Blood of Thy Divine Son, Jesus, in union with the Masses said throughout the world today, for all the holy souls in purgatory, for sinners everywhere, for sinners in the universal Church, those in my own home and within my family. Amen.',
@@ -485,6 +492,13 @@ export const prayers = {
     latinTitle: 'Oremus',
     latinText:
       'Deus, qui beatam Mariam, virginem tuam, in gloria Sanctorum tuorum exaltasti, concede, quaesumus, ut, sicut in eius commemoratione gaudemus, ita virtutum eius exemplis, praesertim puritatis et castitatis, proficiamus. Per Christum Dominum nostrum. Amen.'
+  },
+  'theresa-litany-collect': {
+    title: 'Let us pray',
+    text: 'O God, Who inflamed with Thy Spirit of Love the soul of Thy servant Theresa of the Child Jesus, grant that we may also love Thee and may make Thee much loved. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Deus, qui animae famulae tuae Teresiae a Iesu Infante Spiritum Amoris tui incendisti, concede ut te quoque amemus et te multum amari faciamus. Amen.'
   },
   'angelus-collect': {
     title: 'Let us pray',
@@ -1118,6 +1132,227 @@ function mariaGorettiLitanySteps() {
   ]
 }
 
+/** @type {Array<[string, string, string, string]>} */
+const theresaLitanyPetitions = [
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, have mercy.', 'Christ, have mercy.', 'Christe, eleison.', 'Christe, eleison.'],
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, hear us.', 'Christ, hear us.', 'Christe, audi nos.', 'Christe, audi nos.'],
+  ['Christ, graciously hear us.', 'Christ, graciously hear us.', 'Christe, exaudi nos.', 'Christe, exaudi nos.'],
+  ['God the Father of Heaven,', 'have mercy on us.', 'Pater de caelis, Deus,', 'miserere nobis.'],
+  ['God the Son, Redeemer of the world,', 'have mercy on us.', 'Fili, Redemptor mundi, Deus,', 'miserere nobis.'],
+  ['God the Holy Spirit,', 'have mercy on us.', 'Spiritus Sancte, Deus,', 'miserere nobis.'],
+  ['Holy Trinity, one God,', 'have mercy on us.', 'Sancta Trinitas, unus Deus,', 'miserere nobis.'],
+  ['Holy Mary,', 'pray for us.', 'Sancta Maria,', 'ora pro nobis.'],
+  ['Our Lady of Victory,', 'pray for us.', 'Domina Nostra a Victoria,', 'ora pro nobis.'],
+  ['Saint Theresa, servant of God,', 'pray for us.', 'Sancta Teresia, ancilla Dei,', 'ora pro nobis.'],
+  [
+    'Saint Theresa, victim of the merciful love of God,',
+    'pray for us.',
+    'Sancta Teresia, victima misericordis amoris Dei,',
+    'ora pro nobis.'
+  ],
+  ['Saint Theresa, spouse of Jesus,', 'pray for us.', 'Sancta Teresia, sponsa Iesu,', 'ora pro nobis.'],
+  ['Saint Theresa, gift of Heaven,', 'pray for us.', 'Sancta Teresia, donum caeli,', 'ora pro nobis.'],
+  [
+    'Saint Theresa, remarkable in childhood,',
+    'pray for us.',
+    'Sancta Teresia, in infantia insignis,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, an example of obedience,',
+    'pray for us.',
+    'Sancta Teresia, exemplar oboedientiae,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, lover of the will of God,',
+    'pray for us.',
+    'Sancta Teresia, amatrix voluntatis Dei,',
+    'ora pro nobis.'
+  ],
+  ['Saint Theresa, lover of peace,', 'pray for us.', 'Sancta Teresia, amatrix pacis,', 'ora pro nobis.'],
+  ['Saint Theresa, lover of patience,', 'pray for us.', 'Sancta Teresia, amatrix patientiae,', 'ora pro nobis.'],
+  [
+    'Saint Theresa, lover of gentleness,',
+    'pray for us.',
+    'Sancta Teresia, amatrix mansuetudinis,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, heroic in sacrifice,',
+    'pray for us.',
+    'Sancta Teresia, in sacrificio heroica,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, generous in forgiving,',
+    'pray for us.',
+    'Sancta Teresia, in remittendo generosa,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, benefactress of the needy,',
+    'pray for us.',
+    'Sancta Teresia, benefactrix egentium,',
+    'ora pro nobis.'
+  ],
+  ['Saint Theresa, lover of Jesus,', 'pray for us.', 'Sancta Teresia, amatrix Iesu,', 'ora pro nobis.'],
+  [
+    'Saint Theresa, devoted to the Holy Face,',
+    'pray for us.',
+    'Sancta Teresia, Sanctae Faciei dedita,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, consumed with divine love of God,',
+    'pray for us.',
+    'Sancta Teresia, divino amore Dei consumpta,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, advocate of extreme cases,',
+    'pray for us.',
+    'Sancta Teresia, advocata casuum extremorum,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, persevering in prayer,',
+    'pray for us.',
+    'Sancta Teresia, in oratione perseverans,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, a powerful advocate with God,',
+    'pray for us.',
+    'Sancta Teresia, advocata potens apud Deum,',
+    'ora pro nobis.'
+  ],
+  ['Saint Theresa, showering roses,', 'pray for us.', 'Sancta Teresia, rosas diffundens,', 'ora pro nobis.'],
+  [
+    'Saint Theresa, doing good upon earth,',
+    'pray for us.',
+    'Sancta Teresia, in terra benefaciens,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, answering all prayers,',
+    'pray for us.',
+    'Sancta Teresia, omnes preces exaudiens,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, lover of holy chastity,',
+    'pray for us.',
+    'Sancta Teresia, amatrix sanctae castitatis,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, lover of voluntary poverty,',
+    'pray for us.',
+    'Sancta Teresia, amatrix paupertatis voluntariae,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, lover of obedience,',
+    'pray for us.',
+    'Sancta Teresia, amatrix oboedientiae,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, burning with zeal for God\'s glory,',
+    'pray for us.',
+    'Sancta Teresia, zelo gloriae Dei ardens,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, inflamed with the Spirit of Love,',
+    'pray for us.',
+    'Sancta Teresia, Spiritu Amoris inflammata,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, child of benediction,',
+    'pray for us.',
+    'Sancta Teresia, filia benedictionis,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, perfect in simplicity,',
+    'pray for us.',
+    'Sancta Teresia, in simplicitate perfecta,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, so remarkable for trust in God,',
+    'pray for us.',
+    'Sancta Teresia, fiducia in Deum insignis,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, gifted with unusual intelligence,',
+    'pray for us.',
+    'Sancta Teresia, ingenio insolito praedita,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, never invoked without some answer,',
+    'pray for us.',
+    'Sancta Teresia, numquam sine aliquo responso invocata,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, teaching us the sure way,',
+    'pray for us.',
+    'Sancta Teresia, viam certam nos docens,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Theresa, victim of Divine Love,',
+    'pray for us.',
+    'Sancta Teresia, victima Divini Amoris,',
+    'ora pro nobis.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'spare us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'parce nobis, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'graciously hear us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'exaudi nos, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'have mercy on us.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'miserere nobis.'
+  ],
+  [
+    'Saint Theresa, the Little Rose of Jesus,',
+    'pray for us.',
+    'Sancta Teresia, Rosula Iesu,',
+    'ora pro nobis.'
+  ]
+]
+
+function theresaLitanySteps() {
+  return [
+    ...theresaLitanyPetitions.map(([leader, response, latinLeader, latinResponse]) => ({
+      type: 'dialogue',
+      leader,
+      response,
+      latinLeader,
+      latinResponse
+    })),
+    { type: 'prayer', id: 'theresa-litany-collect' }
+  ]
+}
+
 /** @type {(Devotion & { category: DevotionCategory })[]} */
 export const devotions = [
   {
@@ -1389,6 +1624,20 @@ export const devotions = [
     ]
   },
   {
+    id: 'theresa-litany',
+    category: 'litany',
+    title: 'Litany of Saint Theresa the Little Rose',
+    steps: [
+      {
+        type: 'note',
+        text: 'For private devotion. The feast of Saint Theresa of the Child Jesus is October 1.',
+        latinText:
+          'Ad devotionem privatam. Festum Sanctae Teresiae a Iesu Infante die prima Octobris agitur.'
+      },
+      ...theresaLitanySteps()
+    ]
+  },
+  {
     id: 'benedict-novena',
     category: 'litany',
     title: 'Novena to St. Benedict',
@@ -1422,6 +1671,28 @@ export const devotions = [
           'Semel in die per novem dies dicitur. Festum Sancti Iudae die vigesima octava Octobris agitur, una cum Sancto Simone.'
       },
       { type: 'prayer', id: 'jude-novena' },
+      {
+        type: 'note',
+        text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+        latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+      },
+      { type: 'prayer', id: 'our-father' },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'prayer', id: 'glory-be' }
+    ]
+  },
+  {
+    id: 'theresa-novena',
+    category: 'litany',
+    title: 'Novena to Saint Theresa the Little Rose',
+    steps: [
+      {
+        type: 'note',
+        text: 'Said once a day for nine days. The feast of Saint Theresa of the Child Jesus is October 1.',
+        latinText:
+          'Semel in die per novem dies dicitur. Festum Sanctae Teresiae a Iesu Infante die prima Octobris agitur.'
+      },
+      { type: 'prayer', id: 'theresa-novena' },
       {
         type: 'note',
         text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
