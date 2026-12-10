@@ -281,10 +281,6 @@ h1::after {
   outline-offset: -2px;
 }
 
-.prayed[data-done='true'] .prayed-btn {
-  box-shadow: inset 3px 0 0 var(--gold);
-}
-
 .prayed-copy {
   display: flex;
   flex-direction: column;
@@ -305,63 +301,100 @@ h1::after {
   font-style: italic;
 }
 
-.prayed-confirm {
-  padding: 0 0.95rem 0.9rem;
-  border-top: 1px solid var(--rule);
+.prayed-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
-.prayed-confirm[hidden] {
-  display: none;
+.prayed-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 18, 15, 0.55);
 }
 
-.prayed-confirm-prompt {
-  margin: 0.75rem 0 0.7rem;
+.prayed-dialog-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 22rem);
+  padding: 1.25rem 1.15rem 1.15rem;
+  border: 2px solid var(--enamel);
+  border-radius: 0.15rem;
+  background-color: var(--parchment);
+  background-image: linear-gradient(180deg, var(--parchment-lit), var(--parchment));
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 18px 40px rgba(8, 12, 10, 0.45);
+}
+
+.prayed-dialog-kicker {
+  margin: 0 0 0.35rem;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.prayed-dialog-panel h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.prayed-dialog-copy {
+  margin: 0.65rem 0 0;
   color: var(--ink-soft);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-style: italic;
 }
 
-.prayed-confirm-actions {
+.prayed-dialog-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  margin-top: 1.1rem;
 }
 
-.prayed-confirm-yes,
-.prayed-confirm-no {
+.prayed-dialog-yes,
+.prayed-dialog-no {
   font: inherit;
   cursor: pointer;
-  padding: 0.45rem 0.85rem;
+  padding: 0.55rem 0.95rem;
   border: 1px solid var(--stone-mid);
   border-radius: 0.15rem;
   font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   letter-spacing: 0.05em;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.prayed-confirm-yes {
+.prayed-dialog-yes {
   background: var(--enamel);
   border-color: var(--gold);
   color: var(--parchment-lit);
 }
 
-.prayed-confirm-yes:hover {
-  background: var(--moss);
+.prayed-dialog-yes:hover {
+  background: #163d2d;
 }
 
-.prayed-confirm-no {
-  background: rgba(228, 215, 182, 0.55);
+.prayed-dialog-no {
+  background: rgba(228, 215, 182, 0.7);
   color: var(--ink);
 }
 
-.prayed-confirm-no:hover {
+.prayed-dialog-no:hover {
   border-color: var(--gold);
   background: rgba(212, 180, 90, 0.18);
 }
 
-.prayed-confirm-yes:focus-visible,
-.prayed-confirm-no:focus-visible {
+.prayed-dialog-yes:focus-visible,
+.prayed-dialog-no:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
