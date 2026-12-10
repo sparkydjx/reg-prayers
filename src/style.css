@@ -250,57 +250,39 @@ h1::after {
 }
 
 .prayed {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
   margin-top: 1.15rem;
-  padding: 0.85rem 0.95rem;
   border: 1px solid var(--stone-mid);
   border-radius: 0.15rem;
   background:
     linear-gradient(180deg, rgba(228, 215, 182, 0.55), rgba(196, 180, 142, 0.35)),
     var(--parchment-shade);
+  overflow: hidden;
+}
+
+.prayed-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-.prayed input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+.prayed-btn:hover {
+  background: rgba(212, 180, 90, 0.12);
 }
 
-.prayed-box {
-  flex-shrink: 0;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-top: 0.1rem;
-  border: 1.5px solid var(--enamel);
-  border-radius: 0.12rem;
-  background: rgba(228, 215, 182, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  position: relative;
-}
-
-.prayed input:checked + .prayed-box {
-  background: var(--enamel);
-  border-color: var(--gold);
-}
-
-.prayed input:checked + .prayed-box::after {
-  content: '';
-  position: absolute;
-  left: 0.35rem;
-  top: 0.12rem;
-  width: 0.35rem;
-  height: 0.7rem;
-  border: solid var(--parchment-lit);
-  border-width: 0 2px 2px 0;
-  transform: rotate(40deg);
-}
-
-.prayed:focus-within .prayed-box {
+.prayed-btn:focus-visible {
   outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+.prayed[data-done='true'] .prayed-btn {
+  box-shadow: inset 3px 0 0 var(--gold);
 }
 
 .prayed-copy {
@@ -321,6 +303,79 @@ h1::after {
   color: var(--ink-soft);
   font-size: 0.95rem;
   font-style: italic;
+}
+
+.prayed-confirm {
+  padding: 0 0.95rem 0.9rem;
+  border-top: 1px solid var(--rule);
+  animation: prayed-confirm-in 0.2s ease;
+}
+
+.prayed-confirm[hidden] {
+  display: none;
+}
+
+.prayed-confirm-prompt {
+  margin: 0.75rem 0 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  font-style: italic;
+}
+
+.prayed-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.prayed-confirm-yes,
+.prayed-confirm-no {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--stone-mid);
+  border-radius: 0.15rem;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.prayed-confirm-yes {
+  background: var(--enamel);
+  border-color: var(--gold);
+  color: var(--parchment-lit);
+}
+
+.prayed-confirm-yes:hover {
+  background: var(--moss);
+}
+
+.prayed-confirm-no {
+  background: rgba(228, 215, 182, 0.55);
+  color: var(--ink);
+}
+
+.prayed-confirm-no:hover {
+  border-color: var(--gold);
+  background: rgba(212, 180, 90, 0.18);
+}
+
+.prayed-confirm-yes:focus-visible,
+.prayed-confirm-no:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes prayed-confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .data-lead {

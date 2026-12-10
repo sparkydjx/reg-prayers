@@ -208,45 +208,121 @@ function latestForList(devotionId) {
   return latestEntry(devotionId)
 }
 
+function prayedStampText(devotionId) {
+  const done = prayedToday(devotionId)
+  const last = latestEntry(devotionId)
+  if (!last) return 'Tap to timestamp this prayer'
+  return done
+    ? `Marked today at ${formatClock(last.at)}`
+    : `Last prayed ${formatWhen(last.at)}`
+}
+
 function prayedControl(devotion) {
   const meta = journalMeta(devotion)
   const done = prayedToday(meta.id)
-  const last = latestEntry(meta.id)
-  const stamp = last
-    ? done
-      ? `Marked today at ${formatClock(last.at)}`
-      : `Last prayed ${formatWhen(last.at)}`
-    : 'Tap to timestamp this prayer'
+  const stamp = prayedStampText(meta.id)
+  const actionLabel = done ? "Remove today's mark" : 'I prayed this'
+  const confirmPrompt = done
+    ? "Remove today's timestamp for this prayer?"
+    : 'Mark this prayer as prayed now?'
   return `
-    <label class="prayed">
-      <input type="checkbox" id="prayed-check" ${done ? 'checked' : ''} />
-      <span class="prayed-box" aria-hidden="true"></span>
-      <span class="prayed-copy">
-        <span class="prayed-label">I prayed this</span>
-        <span class="prayed-stamp" id="prayed-stamp">${escapeHtml(stamp)}</span>
-      </span>
-    </label>
+    <div class="prayed" data-done="${done ? 'true' : 'false'}">
+      <button type="button" class="prayed-btn" id="prayed-btn" aria-expanded="false" aria-controls="prayed-confirm">
+        <span class="prayed-copy">
+          <span class="prayed-label">${escapeHtml(actionLabel)}</span>
+          <span class="prayed-stamp" id="prayed-stamp">${escapeHtml(stamp)}</span>
+        </span>
+      </button>
+      <div class="prayed-confirm" id="prayed-confirm" hidden>
+        <p class="prayed-confirm-prompt" id="prayed-confirm-prompt">${escapeHtml(confirmPrompt)}</p>
+        <div class="prayed-confirm-actions">
+          <button type="button" class="prayed-confirm-yes" id="prayed-confirm-yes">Confirm</button>
+          <button type="button" class="prayed-confirm-no" id="prayed-confirm-no">Cancel</button>
+        </div>
+      </div>
+    </div>
   `
 }
 
 /**
  * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
  */
-function bindPrayedControl(devotion) {
-  const checkbox = app.querySelector('#prayed-check')
+function refreshPrayedControl(devotion) {
+  const root = app.querySelector('.prayed')
+  const button = app.querySelector('#prayed-btn')
   const stamp = app.querySelector('#prayed-stamp')
-  if (!(checkbox instanceof HTMLInputElement) || !(stamp instanceof HTMLElement)) return
+  const prompt = app.querySelector('#prayed-confirm-prompt')
+  const confirm = app.querySelector('#prayed-confirm')
+  if (
+    !(root instanceof HTMLElement) ||
+    !(button instanceof HTMLButtonElement) ||
+    !(stamp instanceof HTMLElement) ||
+    !(prompt instanceof HTMLElement) ||
+    !(confirm instanceof HTMLElement)
+  ) {
+    return
+  }
 
-  checkbox.addEventListener('change', () => {
+  const meta = journalMeta(devotion)
+  const done = prayedToday(meta.id)
+  root.dataset.done = done ? 'true' : 'false'
+  const label = button.querySelector('.prayed-label')
+  if (label) label.textContent = done ? "Remove today's mark" : 'I prayed this'
+  stamp.textContent = prayedStampText(meta.id)
+  prompt.textContent = done
+    ? "Remove today's timestamp for this prayer?"
+    : 'Mark this prayer as prayed now?'
+  confirm.hidden = true
+  button.setAttribute('aria-expanded', 'false')
+}
+
+/**
+ * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
+ */
+function bindPrayedControl(devotion) {
+  const button = app.querySelector('#prayed-btn')
+  const confirm = app.querySelector('#prayed-confirm')
+  const confirmYes = app.querySelector('#prayed-confirm-yes')
+  const confirmNo = app.querySelector('#prayed-confirm-no')
+  if (
+    !(button instanceof HTMLButtonElement) ||
+    !(confirm instanceof HTMLElement) ||
+    !(confirmYes instanceof HTMLButtonElement) ||
+    !(confirmNo instanceof HTMLButtonElement)
+  ) {
+    return
+  }
+
+  const closeConfirm = () => {
+    confirm.hidden = true
+    button.setAttribute('aria-expanded', 'false')
+  }
+
+  const openConfirm = () => {
+    confirm.hidden = false
+    button.setAttribute('aria-expanded', 'true')
+    confirmYes.focus()
+  }
+
+  button.addEventListener('click', () => {
+    if (confirm.hidden) openConfirm()
+    else closeConfirm()
+  })
+
+  confirmNo.addEventListener('click', () => {
+    closeConfirm()
+    button.focus()
+  })
+
+  confirmYes.addEventListener('click', () => {
     const meta = journalMeta(devotion)
-    if (checkbox.checked) {
-      const entry = markPrayed(meta)
-      stamp.textContent = `Marked today at ${formatClock(entry.at)}`
-    } else {
+    if (prayedToday(meta.id)) {
       unmarkPrayedToday(meta.id)
-      const last = latestEntry(meta.id)
-      stamp.textContent = last ? `Last prayed ${formatWhen(last.at)}` : 'Tap to timestamp this prayer'
+    } else {
+      markPrayed(meta)
     }
+    refreshPrayedControl(devotion)
+    button.focus()
   })
 }
 
@@ -303,7 +379,7 @@ function renderData() {
           `
         })
         .join('')
-    : `<li class="empty">Mark a prayer with the checkbox to begin your record.</li>`
+    : `<li class="empty">Mark a prayer as prayed to begin your record.</li>`
 
   app.innerHTML = `
     <main class="app">
@@ -556,13 +632,8 @@ function renderDevotion(devotion) {
     const rosaryRoot = app.querySelector('#rosary-root')
     if (rosaryRoot instanceof HTMLElement) {
       const onComplete = () => {
-        const entry = markPrayed(journalMeta(devotion))
-        const checkbox = app.querySelector('#prayed-check')
-        const stamp = app.querySelector('#prayed-stamp')
-        if (checkbox instanceof HTMLInputElement) checkbox.checked = true
-        if (stamp instanceof HTMLElement) {
-          stamp.textContent = `Marked today at ${formatClock(entry.at)}`
-        }
+        markPrayed(journalMeta(devotion))
+        refreshPrayedControl(devotion)
       }
       if (chaplet) mountChaplet(rosaryRoot, lang, { onComplete })
       else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang, { onComplete })
