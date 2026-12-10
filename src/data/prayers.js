@@ -444,6 +444,13 @@ export const prayers = {
     latinText:
       'Iesu, Sacerdos aeterne, respice misericorditer in sacerdotes tuos. Serva eos fideles vocationi quam eis dedisti, et fac eos sanctos mysteriorum tuorum ministros.'
   },
+  'guardian-angel': {
+    title: 'Guardian Angel Prayer',
+    text: 'Angel of God, my guardian dear, to whom God\'s love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen.',
+    latinTitle: 'Angele Dei',
+    latinText:
+      'Angele Dei, qui custos es mei, me tibi commissum pietate superna, illumina, custodi, rege et guberna. Amen.'
+  },
   'guardian-angel-collect': {
     title: 'Let us pray',
     text: 'Almighty and eternal God, who hast created me in Thy image, though unworthy that I am, and hast assigned Thy holy Angel as my guardian: grant me, Thy servant, by his guidance and protection, happily to pass over the dangers of every evil, both of soul and of body, and after the course of this life to come to eternal joy. Through Christ our Lord. Amen.',
@@ -1205,6 +1212,12 @@ export const devotions = [
     category: 'prayers',
     title: 'Divine Mercy Prayer',
     steps: [{ type: 'prayer', id: 'divine-mercy-prayer' }]
+  },
+  {
+    id: 'guardian-angel',
+    category: 'prayers',
+    title: 'Guardian Angel Prayer',
+    steps: [{ type: 'prayer', id: 'guardian-angel' }]
   },
   {
     id: 'divine-mercy',
