@@ -17,8 +17,11 @@ import {
   latestEntry,
   markPrayed,
   prayedToday,
+  removeEntry,
   unmarkPrayedToday
 } from './journal.js'
+
+const DATA_EDIT_KEY = 'reg-prayers-data-edit'
 import { leaveRosary, mountChaplet, mountRosary } from './rosary.js'
 
 registerSW({ immediate: true })
@@ -247,10 +250,15 @@ function bindPrayedControl(devotion) {
   })
 }
 
+function dataEditMode() {
+  return localStorage.getItem(DATA_EDIT_KEY) === '1'
+}
+
 function renderData() {
   leaveRosary()
   localStorage.setItem(SECTION_KEY, 'data')
   const stats = getStats()
+  const editing = dataEditMode()
   const categoryRows = sections
     .filter((section) => section.id !== 'data')
     .map((section) => {
@@ -280,14 +288,20 @@ function renderData() {
 
   const recentRows = stats.recent.length
     ? stats.recent
-        .map(
-          (entry) => `
-            <li>
+        .map((entry) => {
+          const remove = editing
+            ? `<button type="button" class="entry-remove" data-remove-entry="${escapeHtml(entry.key)}" aria-label="Remove ${escapeHtml(entry.title)} on ${escapeHtml(formatWhen(entry.at))}">Remove</button>`
+            : ''
+          return `
+            <li class="${editing ? 'data-entry--editing' : ''}">
               <button type="button" data-devotion="${escapeHtml(entry.id)}">${escapeHtml(entry.title)}</button>
-              <time datetime="${escapeHtml(entry.at)}">${escapeHtml(formatWhen(entry.at))}</time>
+              <div class="data-entry-meta">
+                <time datetime="${escapeHtml(entry.at)}">${escapeHtml(formatWhen(entry.at))}</time>
+                ${remove}
+              </div>
             </li>
           `
-        )
+        })
         .join('')
     : `<li class="empty">Mark a prayer with the checkbox to begin your record.</li>`
 
@@ -331,7 +345,12 @@ function renderData() {
         <ul class="data-list data-list--counts">${topRows}</ul>
       </section>
       <section class="data-block">
-        <h2>Recent</h2>
+        <div class="data-block-head">
+          <h2>Recent</h2>
+          <button type="button" class="edit-toggle" id="toggle-data-edit"${stats.recent.length ? '' : ' disabled'} aria-pressed="${editing}">
+            ${editing ? 'Done' : 'Edit'}
+          </button>
+        </div>
         <ul class="data-list data-list--recent">${recentRows}</ul>
       </section>
       <div class="data-actions">
@@ -348,11 +367,27 @@ function renderData() {
     })
   })
 
+  app.querySelector('#toggle-data-edit')?.addEventListener('click', () => {
+    localStorage.setItem(DATA_EDIT_KEY, editing ? '0' : '1')
+    renderData()
+  })
+
+  app.querySelectorAll('[data-remove-entry]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.getAttribute('data-remove-entry')
+      if (!key) return
+      removeEntry(key)
+      if (!getStats().recent.length) localStorage.setItem(DATA_EDIT_KEY, '0')
+      renderData()
+    })
+  })
+
   app.querySelector('#clear-journal')?.addEventListener('click', () => {
     if (!stats.total) return
     const confirmed = window.confirm('Clear all prayer timestamps from this device?')
     if (!confirmed) return
     clearJournal()
+    localStorage.setItem(DATA_EDIT_KEY, '0')
     renderData()
   })
 }

@@ -367,6 +367,41 @@ h1::after {
   margin-top: 1.5rem;
 }
 
+.data-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.data-block-head h2 {
+  margin: 0;
+}
+
+.edit-toggle {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--stone-mid);
+  border-radius: 0.15rem;
+  background: rgba(228, 215, 182, 0.55);
+  color: var(--ink);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+}
+
+.edit-toggle[aria-pressed='true'] {
+  background: var(--enamel);
+  border-color: var(--gold);
+  color: var(--parchment-lit);
+}
+
+.edit-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .data-list {
   list-style: none;
   margin: 0.7rem 0 0;
@@ -385,7 +420,15 @@ h1::after {
   border-bottom: 1px solid var(--rule);
 }
 
-.data-list button {
+.data-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem 0.65rem;
+}
+
+.data-list button[data-devotion] {
   font: inherit;
   cursor: pointer;
   padding: 0;
@@ -395,7 +438,7 @@ h1::after {
   text-align: left;
 }
 
-.data-list button:hover {
+.data-list button[data-devotion]:hover {
   color: var(--enamel);
   text-decoration: underline;
   text-decoration-color: var(--gold);
@@ -408,6 +451,23 @@ h1::after {
   font-size: 0.88rem;
   letter-spacing: 0.03em;
   white-space: nowrap;
+}
+
+.entry-remove {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--crimson);
+  border-radius: 0.12rem;
+  background: rgba(90, 31, 31, 0.08);
+  color: var(--crimson);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.entry-remove:hover {
+  background: rgba(90, 31, 31, 0.16);
 }
 
 .data-actions {
