@@ -17,23 +17,6 @@ export function listEntries() {
 }
 
 /**
- * @param {string} devotionId
- * @returns {JournalEntry | undefined}
- */
-export function latestEntry(devotionId) {
-  return listEntries().find((entry) => entry.id === devotionId)
-}
-
-/**
- * @param {string} devotionId
- * @param {Date} [now]
- */
-export function prayedToday(devotionId, now = new Date()) {
-  const day = dayKey(now)
-  return listEntries().some((entry) => entry.id === devotionId && dayKey(new Date(entry.at)) === day)
-}
-
-/**
  * @param {{ id: string, title: string, category: string }} devotion
  * @param {Date} [now]
  * @returns {JournalEntry}
@@ -63,29 +46,6 @@ export function removeEntry(key) {
   const next = entries.filter((entry) => entry.key !== key)
   if (next.length === entries.length) return false
   writeEntries(next)
-  return true
-}
-
-/**
- * Removes the most recent entry for a devotion from today (local calendar day).
- * @param {string} devotionId
- * @param {Date} [now]
- * @returns {boolean} Whether an entry was removed
- */
-export function unmarkPrayedToday(devotionId, now = new Date()) {
-  const day = dayKey(now)
-  const entries = readEntries()
-  let removeAt = -1
-  for (let i = entries.length - 1; i >= 0; i -= 1) {
-    const entry = entries[i]
-    if (entry.id === devotionId && dayKey(new Date(entry.at)) === day) {
-      removeAt = i
-      break
-    }
-  }
-  if (removeAt < 0) return false
-  entries.splice(removeAt, 1)
-  writeEntries(entries)
   return true
 }
 
@@ -158,13 +118,6 @@ export function formatWhen(value, options) {
     hour: 'numeric',
     minute: '2-digit'
   })
-}
-
-/**
- * @param {string | number | Date} value
- */
-export function formatClock(value) {
-  return formatWhen(value, { hour: 'numeric', minute: '2-digit' })
 }
 
 /**
