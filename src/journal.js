@@ -66,29 +66,6 @@ export function removeEntry(key) {
   return true
 }
 
-/**
- * Removes the most recent entry for a devotion from today (local calendar day).
- * @param {string} devotionId
- * @param {Date} [now]
- * @returns {boolean} Whether an entry was removed
- */
-export function unmarkPrayedToday(devotionId, now = new Date()) {
-  const day = dayKey(now)
-  const entries = readEntries()
-  let removeAt = -1
-  for (let i = entries.length - 1; i >= 0; i -= 1) {
-    const entry = entries[i]
-    if (entry.id === devotionId && dayKey(new Date(entry.at)) === day) {
-      removeAt = i
-      break
-    }
-  }
-  if (removeAt < 0) return false
-  entries.splice(removeAt, 1)
-  writeEntries(entries)
-  return true
-}
-
 export function clearJournal() {
   writeEntries([])
 }
