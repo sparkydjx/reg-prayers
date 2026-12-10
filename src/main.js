@@ -330,29 +330,47 @@ function renderData() {
       <section class="data-block">
         <div class="data-block-head">
           <h2>Recent</h2>
-          <button type="button" class="edit-toggle" id="toggle-data-edit"${stats.recent.length ? '' : ' disabled'} aria-pressed="${editing}">
-            ${editing ? 'Done' : 'Edit'}
-          </button>
+          <div class="data-confirm">
+            <button type="button" class="edit-toggle" id="toggle-data-edit"${stats.recent.length ? '' : ' disabled'} aria-pressed="${editing}" aria-expanded="false" aria-controls="edit-confirm">
+              ${editing ? 'Done' : 'Edit'}
+            </button>
+            <div class="prayed-confirm data-confirm-panel" id="edit-confirm" hidden>
+              <p class="prayed-confirm-prompt">${
+                editing
+                  ? 'Finish editing recent entries?'
+                  : 'Show remove controls for recent entries?'
+              }</p>
+              <div class="prayed-confirm-actions">
+                <button type="button" class="prayed-confirm-yes" id="edit-confirm-yes">Confirm</button>
+                <button type="button" class="prayed-confirm-no" id="edit-confirm-no">Cancel</button>
+              </div>
+            </div>
+          </div>
         </div>
         <ul class="data-list data-list--recent">${recentRows}</ul>
       </section>
       <div class="data-actions">
-        <button type="button" class="danger" id="clear-journal"${stats.total ? '' : ' disabled'}>Clear prayer history</button>
+        <div class="data-confirm data-confirm--block">
+          <button type="button" class="danger" id="clear-journal"${stats.total ? '' : ' disabled'} aria-expanded="false" aria-controls="clear-confirm">Clear prayer history</button>
+          <div class="prayed-confirm data-confirm-panel" id="clear-confirm" hidden>
+            <p class="prayed-confirm-prompt">Clear all prayer timestamps from this device?</p>
+            <div class="prayed-confirm-actions">
+              <button type="button" class="prayed-confirm-yes" id="clear-confirm-yes">Confirm</button>
+              <button type="button" class="prayed-confirm-no" id="clear-confirm-no">Cancel</button>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   `
 
   bindSectionTabs()
+  bindDataConfirms(editing, stats)
 
   app.querySelectorAll('[data-devotion]').forEach((button) => {
     button.addEventListener('click', () => {
       location.hash = button.getAttribute('data-devotion')
     })
-  })
-
-  app.querySelector('#toggle-data-edit')?.addEventListener('click', () => {
-    localStorage.setItem(DATA_EDIT_KEY, editing ? '0' : '1')
-    renderData()
   })
 
   app.querySelectorAll('[data-remove-entry]').forEach((button) => {
@@ -364,15 +382,91 @@ function renderData() {
       renderData()
     })
   })
+}
 
-  app.querySelector('#clear-journal')?.addEventListener('click', () => {
-    if (!stats.total) return
-    const confirmed = window.confirm('Clear all prayer timestamps from this device?')
-    if (!confirmed) return
-    clearJournal()
-    localStorage.setItem(DATA_EDIT_KEY, '0')
-    renderData()
-  })
+/**
+ * @param {boolean} editing
+ * @param {ReturnType<typeof getStats>} stats
+ */
+function bindDataConfirms(editing, stats) {
+  const editButton = app.querySelector('#toggle-data-edit')
+  const editConfirm = app.querySelector('#edit-confirm')
+  const editYes = app.querySelector('#edit-confirm-yes')
+  const editNo = app.querySelector('#edit-confirm-no')
+  const clearButton = app.querySelector('#clear-journal')
+  const clearConfirm = app.querySelector('#clear-confirm')
+  const clearYes = app.querySelector('#clear-confirm-yes')
+  const clearNo = app.querySelector('#clear-confirm-no')
+
+  /**
+   * @param {HTMLButtonElement | null} button
+   * @param {HTMLElement | null} panel
+   */
+  const closePanel = (button, panel) => {
+    if (panel instanceof HTMLElement) panel.hidden = true
+    if (button instanceof HTMLButtonElement) button.setAttribute('aria-expanded', 'false')
+  }
+
+  /**
+   * @param {HTMLButtonElement | null} button
+   * @param {HTMLElement | null} panel
+   * @param {HTMLButtonElement | null} focusTarget
+   */
+  const openPanel = (button, panel, focusTarget) => {
+    closePanel(editButton instanceof HTMLButtonElement ? editButton : null, editConfirm instanceof HTMLElement ? editConfirm : null)
+    closePanel(clearButton instanceof HTMLButtonElement ? clearButton : null, clearConfirm instanceof HTMLElement ? clearConfirm : null)
+    if (!(panel instanceof HTMLElement) || !(button instanceof HTMLButtonElement)) return
+    panel.hidden = false
+    button.setAttribute('aria-expanded', 'true')
+    if (focusTarget instanceof HTMLButtonElement) focusTarget.focus()
+  }
+
+  if (
+    editButton instanceof HTMLButtonElement &&
+    editConfirm instanceof HTMLElement &&
+    editYes instanceof HTMLButtonElement &&
+    editNo instanceof HTMLButtonElement
+  ) {
+    editButton.addEventListener('click', () => {
+      if (editButton.disabled) return
+      if (editConfirm.hidden) openPanel(editButton, editConfirm, editYes)
+      else closePanel(editButton, editConfirm)
+    })
+
+    editNo.addEventListener('click', () => {
+      closePanel(editButton, editConfirm)
+      editButton.focus()
+    })
+
+    editYes.addEventListener('click', () => {
+      localStorage.setItem(DATA_EDIT_KEY, editing ? '0' : '1')
+      renderData()
+    })
+  }
+
+  if (
+    clearButton instanceof HTMLButtonElement &&
+    clearConfirm instanceof HTMLElement &&
+    clearYes instanceof HTMLButtonElement &&
+    clearNo instanceof HTMLButtonElement
+  ) {
+    clearButton.addEventListener('click', () => {
+      if (!stats.total || clearButton.disabled) return
+      if (clearConfirm.hidden) openPanel(clearButton, clearConfirm, clearYes)
+      else closePanel(clearButton, clearConfirm)
+    })
+
+    clearNo.addEventListener('click', () => {
+      closePanel(clearButton, clearConfirm)
+      clearButton.focus()
+    })
+
+    clearYes.addEventListener('click', () => {
+      clearJournal()
+      localStorage.setItem(DATA_EDIT_KEY, '0')
+      renderData()
+    })
+  }
 }
 
 function verseBlock(leader, response) {
