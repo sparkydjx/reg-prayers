@@ -109,6 +109,13 @@ export const prayers = {
     latinText:
       'O Sanguis et Aqua, qui ex Corde Iesu ut fons misericordiae pro nobis scaturivisti, in Te confido.'
   },
+  'divine-mercy-prayer': {
+    title: 'Divine Mercy Prayer',
+    text: 'You expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us. O Blood and Water, which gushed forth from the Heart of Jesus as a fount of mercy for us, I trust in You.',
+    latinTitle: 'Oratio Divinae Misericordiae',
+    latinText:
+      'Exspirasti, Iesu, sed fons vitae pro animabus scaturivit, et oceanus misericordiae pro toto mundo apertus est. O Fons Vitae, Divina Misericordia inscrutabilis, involve totum mundum et te super nos effunde. O Sanguis et Aqua, qui ex Corde Iesu ut fons misericordiae pro nobis scaturivisti, in Te confido.'
+  },
   'mercy-eternal-father': {
     title: 'Eternal Father',
     text: 'Eternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ, in atonement for our sins and those of the whole world.',
@@ -1192,6 +1199,12 @@ export const devotions = [
       { type: 'prayer', id: 'hail-mary' },
       { type: 'prayer', id: 'glory-be' }
     ]
+  },
+  {
+    id: 'divine-mercy-prayer',
+    category: 'prayers',
+    title: 'Divine Mercy Prayer',
+    steps: [{ type: 'prayer', id: 'divine-mercy-prayer' }]
   },
   {
     id: 'divine-mercy',
