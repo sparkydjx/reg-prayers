@@ -2,6 +2,7 @@ const JOURNAL_KEY = 'reg-prayers-journal'
 
 /**
  * @typedef {object} JournalEntry
+ * @property {string} key Unique id for this logged instance
  * @property {string} id Stable devotion id (e.g. angelus, rosary-joyful)
  * @property {string} title Display title at the time of logging
  * @property {string} category Section id
@@ -12,7 +13,7 @@ const JOURNAL_KEY = 'reg-prayers-journal'
  * @returns {JournalEntry[]}
  */
 export function listEntries() {
-  return readEntries().slice().sort((a, b) => b.at.localeCompare(a.at))
+  return readEntries().slice().sort((a, b) => b.at.localeCompare(a.at) || b.key.localeCompare(a.key))
 }
 
 /**
@@ -39,6 +40,7 @@ export function prayedToday(devotionId, now = new Date()) {
  */
 export function markPrayed(devotion, now = new Date()) {
   const entry = {
+    key: newEntryKey(),
     id: devotion.id,
     title: devotion.title,
     category: devotion.category,
@@ -48,6 +50,20 @@ export function markPrayed(devotion, now = new Date()) {
   entries.push(entry)
   writeEntries(entries)
   return entry
+}
+
+/**
+ * Removes one logged prayer by its unique key.
+ * @param {string} key
+ * @returns {boolean}
+ */
+export function removeEntry(key) {
+  if (!key) return false
+  const entries = readEntries()
+  const next = entries.filter((entry) => entry.key !== key)
+  if (next.length === entries.length) return false
+  writeEntries(next)
+  return true
 }
 
 /**
@@ -158,10 +174,31 @@ function readEntries() {
   try {
     const parsed = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]')
     if (!Array.isArray(parsed)) return []
-    return parsed.filter(isEntry)
+    const loose = parsed.filter(isLooseEntry)
+    let changed = false
+    const entries = loose.map((entry, index) => {
+      if (typeof entry.key === 'string' && entry.key) return /** @type {JournalEntry} */ (entry)
+      changed = true
+      return {
+        key: `${entry.at}-${entry.id}-${index}`,
+        id: entry.id,
+        title: entry.title,
+        category: entry.category,
+        at: entry.at
+      }
+    })
+    if (changed) writeEntries(entries)
+    return entries
   } catch {
     return []
   }
+}
+
+function newEntryKey() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  return `entry-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
 }
 
 /**
@@ -173,9 +210,9 @@ function writeEntries(entries) {
 
 /**
  * @param {unknown} value
- * @returns {value is JournalEntry}
+ * @returns {value is Omit<JournalEntry, 'key'> & { key?: string }}
  */
-function isEntry(value) {
+function isLooseEntry(value) {
   if (!value || typeof value !== 'object') return false
   const entry = /** @type {Record<string, unknown>} */ (value)
   return (
