@@ -231,24 +231,6 @@ h1::after {
   gap: 0.75rem;
 }
 
-.prayed-mark {
-  color: var(--enamel);
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 0.95rem;
-}
-
-.prayer-meta {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  font-style: italic;
-}
-
-.prayer-list button.prayed-today {
-  border-color: var(--gold);
-}
-
 .prayed {
   margin-top: 1.15rem;
   border: 1px solid var(--stone-mid);
@@ -281,28 +263,11 @@ h1::after {
   outline-offset: -2px;
 }
 
-.prayed[data-done='true'] .prayed-btn {
-  box-shadow: inset 3px 0 0 var(--gold);
-}
-
-.prayed-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
 .prayed-label {
   font-family: 'Cinzel', 'Times New Roman', serif;
   font-size: 1rem;
   letter-spacing: 0.04em;
   color: var(--enamel);
-}
-
-.prayed-stamp {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  font-style: italic;
 }
 
 .prayed-confirm {
