@@ -3,11 +3,22 @@ import { registerSW } from 'virtual:pwa-register'
 import {
   categoryForDevotion,
   getDevotion,
+  isDevotionCategory,
   isSection,
   listDevotions,
   prayers,
   sections
 } from './data/prayers.js'
+import {
+  clearJournal,
+  formatClock,
+  formatWhen,
+  getStats,
+  latestEntry,
+  markPrayed,
+  prayedToday,
+  unmarkPrayedToday
+} from './journal.js'
 import { leaveRosary, mountChaplet, mountRosary } from './rosary.js'
 
 registerSW({ immediate: true })
@@ -28,7 +39,20 @@ function currentSection() {
   const hash = location.hash.replace(/^#/, '')
   if (isSection(hash)) return hash
   const saved = localStorage.getItem(SECTION_KEY)
-  return isSection(saved || '') ? /** @type {import('./data/prayers.js').AppSection} */ (saved) : 'prayers'
+  if (saved === 'data') return 'data'
+  return isDevotionCategory(saved || '')
+    ? /** @type {import('./data/prayers.js').DevotionCategory} */ (saved)
+    : 'prayers'
+}
+
+/**
+ * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
+ */
+function journalMeta(devotion) {
+  const category = devotion.category || categoryForDevotion(devotion.id)
+  const detail = devotion.activeSet?.title || devotion.activeSet?.label
+  const title = detail ? `${devotion.title} · ${detail}` : devotion.title
+  return { id: devotion.id, title, category }
 }
 
 function escapeHtml(value) {
@@ -97,19 +121,33 @@ function bindSectionTabs() {
 
 function renderHome(sectionId = currentSection()) {
   leaveRosary()
+  if (sectionId === 'data') {
+    renderData()
+    return
+  }
+
   localStorage.setItem(SECTION_KEY, sectionId)
   const title = sectionLabel(sectionId)
 
   const items = listDevotions(sectionId)
-    .map(
-      (devotion) => `
+    .map((devotion) => {
+      const doneToday = listPrayedToday(devotion.id)
+      const last = latestForList(devotion.id)
+      const meta = last
+        ? `<span class="prayer-meta">${doneToday ? 'Prayed today · ' : 'Last · '}${escapeHtml(formatWhen(last.at))}</span>`
+        : ''
+      return `
         <li>
-          <button type="button" data-devotion="${devotion.id}">
-            ${escapeHtml(devotion.title)}
+          <button type="button" data-devotion="${devotion.id}" class="${doneToday ? 'prayed-today' : ''}">
+            <span class="prayer-title-row">
+              <span>${escapeHtml(devotion.title)}</span>
+              ${doneToday ? '<span class="prayed-mark" aria-hidden="true">✓</span>' : ''}
+            </span>
+            ${meta}
           </button>
         </li>
       `
-    )
+    })
     .join('')
 
   app.innerHTML = `
@@ -130,6 +168,192 @@ function renderHome(sectionId = currentSection()) {
     button.addEventListener('click', () => {
       location.hash = button.getAttribute('data-devotion')
     })
+  })
+}
+
+/**
+ * @param {string} devotionId
+ */
+function listPrayedToday(devotionId) {
+  if (devotionId === 'rosary') {
+    return ['joyful', 'sorrowful', 'glorious', 'luminous'].some((setId) => prayedToday(`rosary-${setId}`))
+  }
+  if (devotionId === 'purgatory') {
+    return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].some((dayId) =>
+      prayedToday(`purgatory-${dayId}`)
+    )
+  }
+  return prayedToday(devotionId)
+}
+
+/**
+ * @param {string} devotionId
+ */
+function latestForList(devotionId) {
+  if (devotionId === 'rosary') {
+    return ['joyful', 'sorrowful', 'glorious', 'luminous']
+      .map((setId) => latestEntry(`rosary-${setId}`))
+      .filter(Boolean)
+      .sort((a, b) => b.at.localeCompare(a.at))[0]
+  }
+  if (devotionId === 'purgatory') {
+    return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+      .map((dayId) => latestEntry(`purgatory-${dayId}`))
+      .filter(Boolean)
+      .sort((a, b) => b.at.localeCompare(a.at))[0]
+  }
+  return latestEntry(devotionId)
+}
+
+function prayedControl(devotion) {
+  const meta = journalMeta(devotion)
+  const done = prayedToday(meta.id)
+  const last = latestEntry(meta.id)
+  const stamp = last
+    ? done
+      ? `Marked today at ${formatClock(last.at)}`
+      : `Last prayed ${formatWhen(last.at)}`
+    : 'Tap to timestamp this prayer'
+  return `
+    <label class="prayed">
+      <input type="checkbox" id="prayed-check" ${done ? 'checked' : ''} />
+      <span class="prayed-box" aria-hidden="true"></span>
+      <span class="prayed-copy">
+        <span class="prayed-label">I prayed this</span>
+        <span class="prayed-stamp" id="prayed-stamp">${escapeHtml(stamp)}</span>
+      </span>
+    </label>
+  `
+}
+
+/**
+ * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
+ */
+function bindPrayedControl(devotion) {
+  const checkbox = app.querySelector('#prayed-check')
+  const stamp = app.querySelector('#prayed-stamp')
+  if (!(checkbox instanceof HTMLInputElement) || !(stamp instanceof HTMLElement)) return
+
+  checkbox.addEventListener('change', () => {
+    const meta = journalMeta(devotion)
+    if (checkbox.checked) {
+      const entry = markPrayed(meta)
+      stamp.textContent = `Marked today at ${formatClock(entry.at)}`
+    } else {
+      unmarkPrayedToday(meta.id)
+      const last = latestEntry(meta.id)
+      stamp.textContent = last ? `Last prayed ${formatWhen(last.at)}` : 'Tap to timestamp this prayer'
+    }
+  })
+}
+
+function renderData() {
+  leaveRosary()
+  localStorage.setItem(SECTION_KEY, 'data')
+  const stats = getStats()
+  const categoryRows = sections
+    .filter((section) => section.id !== 'data')
+    .map((section) => {
+      const count = stats.byCategory[section.id] || 0
+      return `
+        <li>
+          <span>${escapeHtml(section.label)}</span>
+          <strong>${count}</strong>
+        </li>
+      `
+    })
+    .join('')
+
+  const topRows = stats.byDevotion.length
+    ? stats.byDevotion
+        .slice(0, 12)
+        .map(
+          (item) => `
+            <li>
+              <button type="button" data-devotion="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>
+              <strong>${item.count}</strong>
+            </li>
+          `
+        )
+        .join('')
+    : `<li class="empty">No prayers logged yet.</li>`
+
+  const recentRows = stats.recent.length
+    ? stats.recent
+        .map(
+          (entry) => `
+            <li>
+              <button type="button" data-devotion="${escapeHtml(entry.id)}">${escapeHtml(entry.title)}</button>
+              <time datetime="${escapeHtml(entry.at)}">${escapeHtml(formatWhen(entry.at))}</time>
+            </li>
+          `
+        )
+        .join('')
+    : `<li class="empty">Mark a prayer with the checkbox to begin your record.</li>`
+
+  app.innerHTML = `
+    <main class="app">
+      <header class="brand">
+        ${celticCrossMark()}
+        <p class="brand-eyebrow">Celtic Abbey · Anno Domini M</p>
+        <h1 class="brand-title">Data</h1>
+      </header>
+      ${tabNav('data')}
+      <p class="data-lead">A quiet ledger of the prayers you mark as said.</p>
+      <section class="stats-grid" aria-label="Summary">
+        <div class="stat">
+          <p class="stat-value">${stats.total}</p>
+          <p class="stat-label">All time</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">${stats.today}</p>
+          <p class="stat-label">Today</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">${stats.week}</p>
+          <p class="stat-label">This week</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">${stats.month}</p>
+          <p class="stat-label">This month</p>
+        </div>
+        <div class="stat stat--wide">
+          <p class="stat-value">${stats.streak}</p>
+          <p class="stat-label">Day streak</p>
+        </div>
+      </section>
+      <section class="data-block">
+        <h2>By section</h2>
+        <ul class="data-list data-list--counts">${categoryRows}</ul>
+      </section>
+      <section class="data-block">
+        <h2>Most prayed</h2>
+        <ul class="data-list data-list--counts">${topRows}</ul>
+      </section>
+      <section class="data-block">
+        <h2>Recent</h2>
+        <ul class="data-list data-list--recent">${recentRows}</ul>
+      </section>
+      <div class="data-actions">
+        <button type="button" class="danger" id="clear-journal"${stats.total ? '' : ' disabled'}>Clear prayer history</button>
+      </div>
+    </main>
+  `
+
+  bindSectionTabs()
+
+  app.querySelectorAll('[data-devotion]').forEach((button) => {
+    button.addEventListener('click', () => {
+      location.hash = button.getAttribute('data-devotion')
+    })
+  })
+
+  app.querySelector('#clear-journal')?.addEventListener('click', () => {
+    if (!stats.total) return
+    const confirmed = window.confirm('Clear all prayer timestamps from this device?')
+    if (!confirmed) return
+    clearJournal()
+    renderData()
   })
 }
 
@@ -268,6 +492,7 @@ function renderDevotion(devotion) {
       <h1>${escapeHtml(devotion.title)}</h1>
       ${mysteryControl(devotion)}
       ${languageControl(lang)}
+      ${prayedControl(devotion)}
       ${body}
     </main>
   `
@@ -277,6 +502,7 @@ function renderDevotion(devotion) {
   })
 
   bindSectionTabs()
+  bindPrayedControl(devotion)
 
   app.querySelectorAll('[data-lang]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -294,8 +520,17 @@ function renderDevotion(devotion) {
   if (interactive) {
     const rosaryRoot = app.querySelector('#rosary-root')
     if (rosaryRoot instanceof HTMLElement) {
-      if (chaplet) mountChaplet(rosaryRoot, lang)
-      else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang)
+      const onComplete = () => {
+        const entry = markPrayed(journalMeta(devotion))
+        const checkbox = app.querySelector('#prayed-check')
+        const stamp = app.querySelector('#prayed-stamp')
+        if (checkbox instanceof HTMLInputElement) checkbox.checked = true
+        if (stamp instanceof HTMLElement) {
+          stamp.textContent = `Marked today at ${formatClock(entry.at)}`
+        }
+      }
+      if (chaplet) mountChaplet(rosaryRoot, lang, { onComplete })
+      else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang, { onComplete })
     }
   }
 }
