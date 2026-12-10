@@ -224,6 +224,218 @@ h1::after {
   padding: 0.5rem 0.1rem;
 }
 
+.prayer-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.prayed-mark {
+  color: var(--enamel);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.95rem;
+}
+
+.prayer-meta {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.prayer-list button.prayed-today {
+  border-color: var(--gold);
+}
+
+.prayed {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--stone-mid);
+  border-radius: 0.15rem;
+  background:
+    linear-gradient(180deg, rgba(228, 215, 182, 0.55), rgba(196, 180, 142, 0.35)),
+    var(--parchment-shade);
+  cursor: pointer;
+}
+
+.prayed input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prayed-box {
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.1rem;
+  border: 1.5px solid var(--enamel);
+  border-radius: 0.12rem;
+  background: rgba(228, 215, 182, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+
+.prayed input:checked + .prayed-box {
+  background: var(--enamel);
+  border-color: var(--gold);
+}
+
+.prayed input:checked + .prayed-box::after {
+  content: '';
+  position: absolute;
+  left: 0.35rem;
+  top: 0.12rem;
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid var(--parchment-lit);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+.prayed:focus-within .prayed-box {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.prayed-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.prayed-label {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--enamel);
+}
+
+.prayed-stamp {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.data-lead {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.stat {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--stone-mid);
+  border-radius: 0.15rem;
+  background: rgba(228, 215, 182, 0.4);
+}
+
+.stat--wide {
+  grid-column: 1 / -1;
+}
+
+.stat-value {
+  font-family: 'MedievalSharp', 'Cinzel', serif;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--enamel);
+}
+
+.stat-label {
+  margin-top: 0.35rem;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.data-block {
+  margin-top: 1.5rem;
+}
+
+.data-list {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.data-list--counts li,
+.data-list--recent li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.data-list button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.data-list button:hover {
+  color: var(--enamel);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+}
+
+.data-list strong,
+.data-list time {
+  color: var(--ink-soft);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.data-actions {
+  margin-top: 1.75rem;
+}
+
+.danger {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--crimson);
+  border-radius: 0.15rem;
+  background: rgba(90, 31, 31, 0.08);
+  color: var(--crimson);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.danger:hover:not(:disabled) {
+  background: rgba(90, 31, 31, 0.16);
+}
+
+.danger:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 h2 {
   margin: 0 0 0.4rem;
   font-family: 'Cinzel', 'Times New Roman', serif;
@@ -607,6 +819,10 @@ p {
   .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .tabs .tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .tab {

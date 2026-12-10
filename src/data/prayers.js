@@ -497,7 +497,7 @@ export const prayers = {
  */
 
 /** @typedef {'prayers' | 'litany' | 'rosary-chaplet' | 'literature'} DevotionCategory */
-/** @typedef {DevotionCategory} AppSection */
+/** @typedef {DevotionCategory | 'data'} AppSection */
 
 const soulsLitanyMercy = {
   response: 'My Jesus, mercy!',
@@ -1727,7 +1727,8 @@ export const sections = [
   { id: 'prayers', label: 'Prayers' },
   { id: 'litany', label: 'Litany / Novena' },
   { id: 'rosary-chaplet', label: 'Rosary / Chaplet' },
-  { id: 'literature', label: 'Literature' }
+  { id: 'literature', label: 'Literature' },
+  { id: 'data', label: 'Data' }
 ]
 
 /**
@@ -1743,7 +1744,7 @@ export function isSection(id) {
  * @returns {id is DevotionCategory}
  */
 export function isDevotionCategory(id) {
-  return isSection(id)
+  return id === 'prayers' || id === 'litany' || id === 'rosary-chaplet' || id === 'literature'
 }
 
 /**
