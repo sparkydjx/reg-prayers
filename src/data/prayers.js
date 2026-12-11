@@ -416,6 +416,144 @@ export const prayers = {
     latinText:
       'O Sancta Teresia a Iesu Infante, quae durante brevi vita tua in terra speculum angelicae puritatis, amoris ut mors fortis, et totius cordis Deo deditionis facta es, nunc cum in praemio virtutum tuarum gaudes, oculum misericordiae in me intende, dum omnia in manibus tuis relinquo. Fac tribulationes meas tuas; pro me verbum dic Dominae nostrae Immaculatae, cuius flos specialis amoris fuisti, illi Reginae caeli quae tibi in aurora vitae arrisit. Roga eam ut Regina Cordis Iesu, ut per potentem intercessionem suam mihi gratiam, quam hoc momento tam ardenter desidero (hic mentione), impetret, et ut ei benedictionem adiungat quae me in vita confirmet, in hora mortis defendat, et recta ad felicem aeternitatem perducat. Amen.'
   },
+  'grace-novena': {
+    title: 'Novena of Grace (St. Francis Xavier)',
+    text: 'Most lovable and most loving St. Francis Xavier, in union with thee I adore the Divine Majesty. The remembrance of the favors which God bestowed upon thee during life, and of thy glory after death, fills me with joy.\nI unite with thee in offering to God my humble tribute of praise and thanksgiving.\nI beseech thee to secure for me, through thy powerful intercession, the inestimable blessing of living and dying in the state of grace.\nI also entreat thee to obtain the special favor I ask in this novena (mention it); however, if what I ask is not for the glory of God and for the good of my soul, do thou obtain for me what is most conducive to this end. Amen.',
+    latinTitle: 'Novena Gratiae (Sanctus Franciscus Xaverius)',
+    latinText:
+      'Amabilissime et amantissime Sancte Francisce Xaveri, in unione tecum Divinam Maiestatem adoro. Memoria favorum quos Deus tibi in vita contulit, et gloriae tuae post mortem, gaudio me implet.\nTecum unior in offerendo Deo humilem meum tributum laudis et gratiarum actionis.\nTe obsecro ut mihi per potentem intercessionem tuam impetres inaestimabilem benedictionem vivendi et moriendi in statu gratiae.\nTe etiam oro ut mihi specialem favorem quem in hac novena peto (hic mentione) impetres; si tamen id quod peto non est ad gloriam Dei et ad bonum animae meae, tu mihi id impetra quod ad utrumque maxime conducit. Amen.'
+  },
+  'grace-novena-collect': {
+    title: 'Let us pray',
+    text: 'O God, who wast pleased, by the preaching and miracles of blessed Francis, to add the nations of the Indies to Thy Church; mercifully grant that, as we venerate his glorious merits, so we may also follow the example of his virtues. Through Jesus Christ, Thy Son, our Lord, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Deus, qui Indiarum gentes beati Francisci praedicatione et miraculis Ecclesiae tuae aggregare voluisti: concede propitius; ut cuius gloriosa merita veneramur, virtutum quoque imitemur exempla. Per Dominum nostrum Iesum Christum Filium tuum: qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.'
+  },
+  'pentecost-day-1': {
+    title: 'First Day',
+    text: 'Come, O Holy Ghost, the Lord and Life-giver; take up Thy dwelling within my soul, and make of it Thy sacred temple. Make me live by grace as an adopted son of God. Pervade all the energies of my soul, and create in me a fountain of living water springing up into life everlasting.',
+    latinTitle: 'Dies prima',
+    latinText:
+      'Veni, o Spiritus Sancte, Domine et Vivificator; inhabita animam meam, et fac eam templum tuum sacrum. Fac me vivere per gratiam ut filium adoptivum Dei. Omnes animae meae vires pervada, et in me fontem aquae vivae creans, salientem in vitam aeternam.'
+  },
+  'pentecost-day-2': {
+    title: 'Second Day',
+    text: 'Come, O Spirit of Wisdom, and reveal to my soul the mysteries of heavenly things, their exceeding greatness, and power, and beauty. Teach me to love them above and beyond all the passing joys and satisfactions of earth. Show me the way by which I may be able to attain to them, and possess them, and hold them hereafter, my own forever.',
+    latinTitle: 'Dies secunda',
+    latinText:
+      'Veni, o Spiritus Sapientiae, et animae meae mysteria caelestium rerum revela, earum excellentem magnitudinem, et potentiam, et pulchritudinem. Doce me ea amare supra et ultra omnia caduca gaudia et satisfactiones terrae. Ostende mihi viam qua ad ea pervenire, ea possidere, et in posterum mea in aeternum tenere possim.'
+  },
+  'pentecost-day-3': {
+    title: 'Third Day',
+    text: 'Come, O Spirit of Understanding, and enlighten our minds, that we may know and believe all the mysteries of salvation, and may merit at last to see the eternal light in Thy light; and in the light of glory to have the clear vision of Thee and the Father and the Son.',
+    latinTitle: 'Dies tertia',
+    latinText:
+      'Veni, o Spiritus Intellectus, et mentes nostras illumina, ut omnia mysteria salutis cognoscamus et credamus, et tandem mereamur aeternam lucem in luce tua videre; et in luce gloriae claram visionem tui et Patris et Filii habere.'
+  },
+  'pentecost-day-4': {
+    title: 'Fourth Day',
+    text: 'Come, O Spirit of Counsel, help and guide me in all my ways, that I may always do Thy holy will. Incline my heart to that which is good, turn it away from all that is evil, and direct me by the path of Thy Commandments to the goal of eternal life for which I long.',
+    latinTitle: 'Dies quarta',
+    latinText:
+      'Veni, o Spiritus Consilii, adiuva et dirige me in omnibus viis meis, ut semper sanctam voluntatem tuam faciam. Inclina cor meum ad id quod bonum est, avelle illud ab omni malo, et dirige me per semitam Mandatorum tuorum ad metam vitae aeternae quam desidero.'
+  },
+  'pentecost-day-5': {
+    title: 'Fifth Day',
+    text: 'Come, O Spirit of Fortitude, and give fortitude to our souls. Make our hearts strong in all trials and in all distress, pouring forth abundantly into them the gifts of strength, that we may be able to resist the attacks of the devil.',
+    latinTitle: 'Dies quinta',
+    latinText:
+      'Veni, o Spiritus Fortitudinis, et animabus nostris fortitudinem da. Fac corda nostra in omnibus tribulationibus et angustiis fortia, in ea abundanter dona fortitudinis effundens, ut infestationibus diaboli resistere valeamus.'
+  },
+  'pentecost-day-6': {
+    title: 'Sixth Day',
+    text: 'Come, O Spirit of Knowledge, and make us understand and despise the emptiness and nothingness of the world. Give us grace to use the world only for Thy glory and the salvation of Thy creatures. May we always be very faithful in putting Thy rewards before every earthly gift.',
+    latinTitle: 'Dies sexta',
+    latinText:
+      'Veni, o Spiritus Scientiae, et fac nos vanitatem et nihilum mundi intelligere et despicere. Da nobis gratiam mundo uti solum ad gloriam tuam et ad salutem creaturarum tuarum. Semper fidelissimi simus in praeponendis praemiis tuis omni dono terreno.'
+  },
+  'pentecost-day-7': {
+    title: 'Seventh Day',
+    text: 'Come, O Spirit of Piety, possess my heart; incline it to a true faith in Thee, to a holy love of Thee, my God, that with my whole soul I may seek Thee, and find Thee my best, my truest joy.',
+    latinTitle: 'Dies septima',
+    latinText:
+      'Veni, o Spiritus Pietatis, posside cor meum; inclina illud ad veram fidem in te, ad sanctum amorem tui, Deus meus, ut tota anima te quaeram, et te inveniam gaudium meum optimum et verissimum.'
+  },
+  'pentecost-day-8': {
+    title: 'Eighth Day',
+    text: 'Come, O Spirit of holy Fear, penetrate my inmost heart, that I may set Thee, my Lord and God, before my face forever; and shun all things that can offend Thee, so that I may be made worthy to appear before the pure eyes of Thy divine Majesty in the heaven of heavens, where Thou livest and reignest in the unity of the Ever-blessed Trinity, God, world without end.',
+    latinTitle: 'Dies octava',
+    latinText:
+      'Veni, o Spiritus sancti Timoris, penetra intima cordis mei, ut te, Dominum et Deum meum, coram facie mea in aeternum ponam; et omnia quae te offendere possunt fugiam, ut dignus fiam coram puris oculis divinae Maiestatis tuae in caelo caelorum apparere, ubi vivis et regnas in unitate Beatissimae Trinitatis, Deus, in saecula saeculorum.'
+  },
+  'pentecost-day-9': {
+    title: 'Ninth Day',
+    text: 'Come, O Holy Comforter, and grant us a relish for heavenly things. Produce in our souls the flowers and fruits of virtue, so that, being filled with all sweetness and joy in the pursuit of good, we may attain unto eternal blessedness.',
+    latinTitle: 'Dies nona',
+    latinText:
+      'Veni, o Sancte Consolator, et da nobis gustum rerum caelestium. Produce in animabus nostris flores et fructus virtutis, ut, omni suavitate et gaudio in bono prosequendo repleti, ad aeternam beatitudinem perveniamus.'
+  },
+  'christmas-dec-16': {
+    title: 'December 16',
+    text: 'O Shepherd that rulest Israel, Thou that leadest Joseph like a sheep, come to guide and comfort us.',
+    latinTitle: 'Die sexta decima Decembris',
+    latinText: 'O Pastor Israel, qui Joseph sicut ovem ducis, veni ut nos regas et consolearis.'
+  },
+  'christmas-dec-17': {
+    title: 'December 17',
+    text: 'O Wisdom that comest out of the mouth of the Most High, that reachest from one end to another, and orderest all things mightily and sweetly, come to teach us the way of prudence!',
+    latinTitle: 'Die septima decima Decembris',
+    latinText:
+      'O Sapientia, quae ex ore Altissimi prodiisti, attingens a fine usque ad finem, fortiter suaviterque disponens omnia: veni ad docendum nos viam prudentiae.'
+  },
+  'christmas-dec-18': {
+    title: 'December 18',
+    text: 'O Adonai, and Ruler of the house of Israel, Who didst appear unto Moses in the burning bush, and gavest him the law in Sinai, come to redeem us with an outstretched arm!',
+    latinTitle: 'Die duodevigesima Decembris',
+    latinText:
+      'O Adonai, et Dux domus Israel, qui Moysi in igne flammae rubi apparuisti, et ei in Sina legem dedisti: veni ad redimendum nos in brachio extento.'
+  },
+  'christmas-dec-19': {
+    title: 'December 19',
+    text: 'O Root of Jesse, which standest for an ensign of the people, at Whom the kings shall shut their mouths, Whom the Gentiles shall seek, come to deliver us, do not tarry.',
+    latinTitle: 'Die undevigesima Decembris',
+    latinText:
+      'O Radix Iesse, qui stas in signum populorum, super quem continebunt reges os suum, quem Gentes deprecabuntur: veni ad liberandum nos, iam noli tardare.'
+  },
+  'christmas-dec-20': {
+    title: 'December 20',
+    text: 'O Key of David, and Sceptre of the house of Israel, that openeth and no man shutteth, and shutteth and no man openeth, come to liberate the prisoner from the prison, and them that sit in darkness, and in the shadow of death.',
+    latinTitle: 'Die vigesima Decembris',
+    latinText:
+      'O Clavis David, et sceptrum domus Israel; qui aperis, et nemo claudit; claudis, et nemo aperit: veni, et educ vinctum de domo carceris, sedentem in tenebris et umbra mortis.'
+  },
+  'christmas-dec-21': {
+    title: 'December 21',
+    text: 'O Dayspring, Brightness of the everlasting light, Sun of justice, come to give light to them that sit in darkness and in the shadow of death!',
+    latinTitle: 'Die vigesima prima Decembris',
+    latinText:
+      'O Oriens, splendor lucis aeternae, et sol iustitiae: veni, et illumina sedentes in tenebris et umbra mortis.'
+  },
+  'christmas-dec-22': {
+    title: 'December 22',
+    text: 'O King of the Gentiles, yea, and desire thereof! O Corner-stone, that makest of two one, come to save man, whom Thou hast made out of the dust of the earth!',
+    latinTitle: 'Die vigesima secunda Decembris',
+    latinText:
+      'O Rex Gentium, et desideratus earum, lapisque angularis, qui facis utraque unum: veni, et salva hominem, quem de limo formasti.'
+  },
+  'christmas-dec-23': {
+    title: 'December 23',
+    text: 'O Emmanuel, our King and our Law-giver, Longing of the Gentiles, yea, and salvation thereof, come to save us, O Lord our God!',
+    latinTitle: 'Die vigesima tertia Decembris',
+    latinText:
+      'O Emmanuel, Rex et legifer noster, exspectatio Gentium, et Salvator earum: veni ad salvandum nos, Domine Deus noster.'
+  },
+  'christmas-dec-24': {
+    title: 'December 24',
+    text: 'O Thou that sittest upon the cherubim, God of hosts, come, show Thy face, and we shall be saved.',
+    latinTitle: 'Die vigesima quarta Decembris',
+    latinText: 'Qui sedes super Cherubim, Deus virtutum, veni, ostende faciem tuam, et salvi erimus.'
+  },
   'souls-short': {
     title: 'Prayers for Souls in Purgatory (short)',
     text: 'Eternal Father, I offer Thee the Most Precious Blood of Thy Divine Son, Jesus, in union with the Masses said throughout the world today, for all the holy souls in purgatory, for sinners everywhere, for sinners in the universal Church, those in my own home and within my family. Amen.',
@@ -1704,6 +1842,37 @@ export const devotions = [
     ]
   },
   {
+    id: 'grace-novena',
+    category: 'litany',
+    title: 'Novena of Grace (St. Francis Xavier)',
+    steps: [
+      {
+        type: 'note',
+        text: 'Said once a day for nine days, traditionally March 4 to March 12, the anniversary of St. Francis Xavier\'s canonization. It may also be made before his feast on December 3.',
+        latinText:
+          'Semel in die per novem dies dicitur, tradito more a die quarta ad duodecimam Martii, in anniversario canonizationis Sancti Francisci Xaverii. Ante festum eius die tertia Decembris quoque fieri potest.'
+      },
+      { type: 'prayer', id: 'grace-novena' },
+      {
+        type: 'dialogue',
+        leader: 'Pray for us, St. Francis Xavier.',
+        response: 'That we may be made worthy of the promises of Christ.',
+        latinLeader: 'Ora pro nobis, Sancte Francisce Xaveri.',
+        latinResponse: 'Ut digni efficiamur promissionibus Christi.'
+      },
+      { type: 'prayer', id: 'grace-novena-collect' },
+      {
+        type: 'note',
+        text: 'Then say three Our Fathers and three Hail Marys, in memory of St. Francis Xavier\'s devotion to the Holy Trinity, and ten Glory Bes, in thanksgiving for the graces of his ten years as a missionary.',
+        latinText:
+          'Deinde ter dicantur Pater noster et Ave Maria, in memoriam devotionis Sancti Francisci Xaverii erga Sanctissimam Trinitatem, et decies Gloria Patri, in gratiarum actione pro gratiis decem annorum eius apostolatus.'
+      },
+      { type: 'prayer', id: 'our-father' },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'prayer', id: 'glory-be' }
+    ]
+  },
+  {
     id: 'apostles-creed',
     category: 'literature',
     title: "The Apostles' Creed",
@@ -2019,6 +2188,107 @@ function buildPurgatory(dayId) {
   }
 }
 
+const pentecostDays = [
+  { id: 'day-1', label: '1', prayerId: 'pentecost-day-1' },
+  { id: 'day-2', label: '2', prayerId: 'pentecost-day-2' },
+  { id: 'day-3', label: '3', prayerId: 'pentecost-day-3' },
+  { id: 'day-4', label: '4', prayerId: 'pentecost-day-4' },
+  { id: 'day-5', label: '5', prayerId: 'pentecost-day-5' },
+  { id: 'day-6', label: '6', prayerId: 'pentecost-day-6' },
+  { id: 'day-7', label: '7', prayerId: 'pentecost-day-7' },
+  { id: 'day-8', label: '8', prayerId: 'pentecost-day-8' },
+  { id: 'day-9', label: '9', prayerId: 'pentecost-day-9' }
+]
+
+const pentecostClosing = [
+  {
+    type: 'note',
+    text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+    latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+  },
+  { type: 'prayer', id: 'our-father' },
+  { type: 'prayer', id: 'hail-mary' },
+  { type: 'prayer', id: 'glory-be' }
+]
+
+/**
+ * @param {string} dayId
+ */
+function buildPentecost(dayId) {
+  const day = pentecostDays.find((item) => item.id === dayId)
+  if (!day) return undefined
+  const prayer = prayers[/** @type {keyof typeof prayers} */ (day.prayerId)]
+
+  return {
+    id: `pentecost-${day.id}`,
+    category: 'litany',
+    title: 'Pentecost Novena',
+    setBase: 'pentecost',
+    setsLabel: 'Day',
+    sets: pentecostDays,
+    activeSet: {
+      ...day,
+      note: `${prayer.title}. Said once a day for the nine days from the Friday after Ascension to the Saturday before Pentecost.`
+    },
+    steps: [{ type: 'prayer', id: day.prayerId }, ...pentecostClosing]
+  }
+}
+
+const christmasNovenaDays = [
+  { id: 'dec-16', label: '16', prayerId: 'christmas-dec-16', monthDay: 16 },
+  { id: 'dec-17', label: '17', prayerId: 'christmas-dec-17', monthDay: 17 },
+  { id: 'dec-18', label: '18', prayerId: 'christmas-dec-18', monthDay: 18 },
+  { id: 'dec-19', label: '19', prayerId: 'christmas-dec-19', monthDay: 19 },
+  { id: 'dec-20', label: '20', prayerId: 'christmas-dec-20', monthDay: 20 },
+  { id: 'dec-21', label: '21', prayerId: 'christmas-dec-21', monthDay: 21 },
+  { id: 'dec-22', label: '22', prayerId: 'christmas-dec-22', monthDay: 22 },
+  { id: 'dec-23', label: '23', prayerId: 'christmas-dec-23', monthDay: 23 },
+  { id: 'dec-24', label: '24', prayerId: 'christmas-dec-24', monthDay: 24 }
+]
+
+const christmasNovenaClosing = [
+  {
+    type: 'note',
+    text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+    latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+  },
+  { type: 'prayer', id: 'our-father' },
+  { type: 'prayer', id: 'hail-mary' },
+  { type: 'prayer', id: 'glory-be' }
+]
+
+function christmasNovenaDayForToday() {
+  const now = new Date()
+  if (now.getMonth() === 11) {
+    const match = christmasNovenaDays.find((day) => day.monthDay === now.getDate())
+    if (match) return match.id
+  }
+  return christmasNovenaDays[0].id
+}
+
+/**
+ * @param {string} dayId
+ */
+function buildChristmasNovena(dayId) {
+  const day = christmasNovenaDays.find((item) => item.id === dayId)
+  if (!day) return undefined
+  const prayer = prayers[/** @type {keyof typeof prayers} */ (day.prayerId)]
+
+  return {
+    id: `christmas-novena-${day.id}`,
+    category: 'litany',
+    title: 'Christmas Novena',
+    setBase: 'christmas-novena',
+    setsLabel: 'December',
+    sets: christmasNovenaDays,
+    activeSet: {
+      ...day,
+      note: `${prayer.title}. Said once a day from December 16 to December 24.`
+    },
+    steps: [{ type: 'prayer', id: day.prayerId }, ...christmasNovenaClosing]
+  }
+}
+
 /** @type {{ id: AppSection, label: string }[]} */
 export const sections = [
   { id: 'prayers', label: 'Prayers' },
@@ -2055,6 +2325,12 @@ export function categoryForDevotion(id) {
   if (id === 'purgatory' || id.startsWith('purgatory-')) {
     return 'prayers'
   }
+  if (id === 'pentecost' || id.startsWith('pentecost-')) {
+    return 'litany'
+  }
+  if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
+    return 'litany'
+  }
   const found = devotions.find((devotion) => devotion.id === id)
   return found?.category || 'prayers'
 }
@@ -2074,6 +2350,16 @@ export function listDevotions(category = 'prayers') {
       id: 'purgatory',
       title: 'Prayers for the Souls in Purgatory',
       category: /** @type {DevotionCategory} */ ('prayers')
+    },
+    {
+      id: 'pentecost',
+      title: 'Pentecost Novena',
+      category: /** @type {DevotionCategory} */ ('litany')
+    },
+    {
+      id: 'christmas-novena',
+      title: 'Christmas Novena',
+      category: /** @type {DevotionCategory} */ ('litany')
     },
     {
       id: 'rosary',
@@ -2096,6 +2382,15 @@ export function getDevotion(id) {
   if (id === 'purgatory' || id.startsWith('purgatory-')) {
     const dayId = id === 'purgatory' ? purgatoryDays[new Date().getDay()].id : id.slice('purgatory-'.length)
     return buildPurgatory(dayId)
+  }
+  if (id === 'pentecost' || id.startsWith('pentecost-')) {
+    const dayId = id === 'pentecost' ? pentecostDays[0].id : id.slice('pentecost-'.length)
+    return buildPentecost(dayId)
+  }
+  if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
+    const dayId =
+      id === 'christmas-novena' ? christmasNovenaDayForToday() : id.slice('christmas-novena-'.length)
+    return buildChristmasNovena(dayId)
   }
   return devotions.find((devotion) => devotion.id === id)
 }
