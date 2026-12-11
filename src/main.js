@@ -180,14 +180,6 @@ function prayedControl() {
   `
 }
 
-function closePrayedConfirm() {
-  const button = app.querySelector('#prayed-btn')
-  const confirm = app.querySelector('#prayed-confirm')
-  if (!(button instanceof HTMLButtonElement) || !(confirm instanceof HTMLElement)) return
-  confirm.hidden = true
-  button.setAttribute('aria-expanded', 'false')
-}
-
 /**
  * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
  */
@@ -632,12 +624,8 @@ function renderDevotion(devotion) {
   if (interactive) {
     const rosaryRoot = app.querySelector('#rosary-root')
     if (rosaryRoot instanceof HTMLElement) {
-      const onComplete = () => {
-        markPrayed(journalMeta(devotion))
-        closePrayedConfirm()
-      }
-      if (chaplet) mountChaplet(rosaryRoot, lang, { onComplete })
-      else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang, { onComplete })
+      if (chaplet) mountChaplet(rosaryRoot, lang)
+      else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang)
     }
   }
 }

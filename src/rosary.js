@@ -57,20 +57,18 @@ export function leaveRosary() {
  * @param {HTMLElement} root
  * @param {{ id: string, activeSet: { id: string, mysteryIds: string[] } }} devotion
  * @param {'en' | 'la' | 'both'} lang
- * @param {{ onComplete?: () => void }} [options]
  */
-export function mountRosary(root, devotion, lang, options = {}) {
+export function mountRosary(root, devotion, lang) {
   const set = devotion.activeSet
-  mountSession(root, set.id, buildBeads(set), lang, rosaryCopy, options)
+  mountSession(root, set.id, buildBeads(set), lang, rosaryCopy)
 }
 
 /**
  * @param {HTMLElement} root
  * @param {'en' | 'la' | 'both'} lang
- * @param {{ onComplete?: () => void }} [options]
  */
-export function mountChaplet(root, lang, options = {}) {
-  mountSession(root, 'divine-mercy', buildMercyBeads(), lang, chapletCopy, options)
+export function mountChaplet(root, lang) {
+  mountSession(root, 'divine-mercy', buildMercyBeads(), lang, chapletCopy)
 }
 
 /**
@@ -79,9 +77,8 @@ export function mountChaplet(root, lang, options = {}) {
  * @param {Bead[]} beads
  * @param {'en' | 'la' | 'both'} lang
  * @param {{ group: string, reset: string, doneKicker: string, doneTitle: string }} copy
- * @param {{ onComplete?: () => void }} [options]
  */
-function mountSession(root, placeId, beads, lang, copy, options = {}) {
+function mountSession(root, placeId, beads, lang, copy) {
   let index = loadIndex(placeId, beads.length)
 
   const api = {
@@ -104,11 +101,9 @@ function mountSession(root, placeId, beads, lang, copy, options = {}) {
   function setIndex(next) {
     const clamped = Math.min(beads.length, Math.max(0, next))
     if (clamped === index) return
-    const finishing = index < beads.length && clamped >= beads.length
     index = clamped
     saveIndex(placeId, index)
     draw()
-    if (finishing) options.onComplete?.()
   }
 
   function draw() {
