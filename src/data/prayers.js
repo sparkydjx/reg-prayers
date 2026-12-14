@@ -313,7 +313,7 @@ export const prayers = {
   },
   'anima-christi': {
     title: 'Anima Christi',
-    text: 'Soul of Christ, sanctify me.\nBody of Christ, save me.\nBlood of Christ, inebriate me.\nWater from the side of Christ, wash me.\nPassion of Christ, strengthen me.\nO good Jesus, hear me.\nWithin Thy wounds hide me.\nSuffer me not to be separated from Thee.\nFrom the malignant enemy defend me.\nIn the hour of my death call me.\nAnd bid me come to Thee,\nThat with Thy Saints I may praise Thee\nFor ever and ever. Amen.',
+    text: 'Soul of Christ, sanctify me;\nBody of Christ, save me;\nBlood of Christ, inebriate me;\nWater from the side of Christ, wash me;\nPassion of Christ, strengthen me;\nO good Jesus, hear me;\nWithin your wounds hide me;\nSeparated from you, let me never be;\nFrom the evil one protect me;\nAt the hour of my death, call me;\nAnd close to you bid me;\nThat with your saints, I may be,\npraising you forever and ever. Amen.',
     latinTitle: 'Anima Christi',
     latinText:
       'Anima Christi, sanctifica me.\nCorpus Christi, salva me.\nSanguis Christi, inebria me.\nAqua lateris Christi, lava me.\nPassio Christi, conforta me.\nO bone Iesu, exaudi me.\nIntra tua vulnera absconde me.\nNe permittas me separari a te.\nAb hoste maligno defende me.\nIn hora mortis meae voca me.\nEt iube me venire ad te,\nUt cum Sanctis tuis laudem te\nIn saecula saeculorum. Amen.'
