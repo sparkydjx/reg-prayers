@@ -278,7 +278,7 @@ function renderData() {
           `
         })
         .join('')
-    : `<li class="empty">Mark a prayer as prayed to begin your record.</li>`
+    : `<li class="empty">No prayers in the last 24 hours.</li>`
 
   app.innerHTML = `
     <main class="app">

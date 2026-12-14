@@ -91,6 +91,8 @@ export function getStats(now = new Date()) {
   }
 
   const byDevotion = Object.values(byDevotionMap).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title))
+  const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000)
+  const recent = entries.filter((entry) => new Date(entry.at) >= dayAgo)
 
   return {
     total: entries.length,
@@ -100,7 +102,7 @@ export function getStats(now = new Date()) {
     streak: currentStreak(entries, now),
     byCategory,
     byDevotion,
-    recent: entries.slice(0, 40)
+    recent
   }
 }
 
