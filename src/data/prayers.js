@@ -596,6 +596,13 @@ export const prayers = {
     latinText:
       'Angele Dei, qui custos es mei, me tibi commissum pietate superna, illumina, custodi, rege et guberna. Amen.'
   },
+  'evening-prayer': {
+    title: 'The Evening Prayer',
+    text: 'Jesus Christ, my God, I adore You and thank You for all the graces You have given me this day.\nI offer You my sleep and all the moments of this night, and I beg of You to keep me without sin.\nTherefore, I put myself within Your sacred Side and under the mantle of Our Lady, my Mother.\nLet Your holy angels stand about me and keep me in peace; and let Your blessing be upon me. Amen.',
+    latinTitle: 'Oratio vespertina',
+    latinText:
+      'Iesu Christe, Deus meus, Te adoro et gratias ago Tibi pro omnibus gratiis quas mihi hodie dedisti.\nTibi offero somnum meum et omnia momenta huius noctis, et Te rogo ut me sine peccato custodias.\nIdeo me pono intra latus Tuum sacrum et sub pallium Dominae nostrae, Matris meae.\nAngeli Tui sancti stent circa me et me in pace custodiant; et benedictio Tua sit super me. Amen.'
+  },
   'guardian-angel-collect': {
     title: 'Let us pray',
     text: 'Almighty and eternal God, who hast created me in Thy image, though unworthy that I am, and hast assigned Thy holy Angel as my guardian: grant me, Thy servant, by his guidance and protection, happily to pass over the dangers of every evil, both of soul and of body, and after the course of this life to come to eternal joy. Through Christ our Lord. Amen.',
@@ -1591,6 +1598,12 @@ export const devotions = [
     category: 'prayers',
     title: 'Guardian Angel Prayer',
     steps: [{ type: 'prayer', id: 'guardian-angel' }]
+  },
+  {
+    id: 'evening-prayer',
+    category: 'prayers',
+    title: 'The Evening Prayer',
+    steps: [{ type: 'prayer', id: 'evening-prayer' }]
   },
   {
     id: 'divine-mercy',
