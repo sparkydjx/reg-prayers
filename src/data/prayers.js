@@ -327,10 +327,10 @@ export const prayers = {
   },
   'benedict-exorcism': {
     title: 'Prayer of St. Benedict',
-    text: 'May the holy Cross be my light!\nLet not the dragon be my guide!\nBegone, Satan!\nSuggest not to me thy vain things!\nThe cup thou profferest me is evil.\nDrink thou thy poison!',
+    text: 'Begone, Satan! Never tempt me with your vanities; what you offer is evil — drink the poison yourself.',
     latinTitle: 'Oratio Sancti Benedicti',
     latinText:
-      'Crux sacra sit mihi lux!\nNon draco sit mihi dux!\nVade retro, Satana!\nNumquam suade mihi vana!\nSunt mala quae libas.\nIpse venena bibas!'
+      'Vade retro, Satana! Numquam suade mihi vana; sunt mala quae libas — ipse venena bibas.'
   },
   'souls-sunday': {
     title: 'Sunday',
