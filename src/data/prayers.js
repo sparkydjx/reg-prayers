@@ -603,6 +603,13 @@ export const prayers = {
     latinText:
       'Iesu Christe, Deus meus, Te adoro et gratias ago Tibi pro omnibus gratiis quas mihi hodie dedisti.\nTibi offero somnum meum et omnia momenta huius noctis, et Te rogo ut me sine peccato custodias.\nIdeo me pono intra latus Tuum sacrum et sub pallium Dominae nostrae, Matris meae.\nAngeli Tui sancti stent circa me et me in pace custodiant; et benedictio Tua sit super me. Amen.'
   },
+  'unity-prayer': {
+    title: 'The Unity Prayer',
+    text: 'My adorable Jesus, may our feet journey together.\nMay our hands gather in unity.\nMay our hearts beat in unison.\nMay our souls be in harmony.\nMay our thoughts be as one.\nMay our ears listen to the silence together.\nMay our glances profoundly penetrate each other.\nMay our lips pray together to gain mercy from the Eternal Father.\nAmen.',
+    latinTitle: 'Oratio unionis',
+    latinText:
+      'O mi Iesu adorate! Pedes nostri una ambulent.\nManus nostrae una colligant.\nCorda nostra una palpitent.\nAnimi nostri una sentiant.\nCogitationes mentis nostrae concordent.\nAures nostrae una in silentium intendentes fiant.\nOculi nostri alii in alios speciant et conspectus nostri coalescant.\nLabia nostra una precentur Patrem aeternum misereri nostri.\nAmen.'
+  },
   'guardian-angel-collect': {
     title: 'Let us pray',
     text: 'Almighty and eternal God, who hast created me in Thy image, though unworthy that I am, and hast assigned Thy holy Angel as my guardian: grant me, Thy servant, by his guidance and protection, happily to pass over the dangers of every evil, both of soul and of body, and after the course of this life to come to eternal joy. Through Christ our Lord. Amen.',
@@ -1604,6 +1611,12 @@ export const devotions = [
     category: 'prayers',
     title: 'The Evening Prayer',
     steps: [{ type: 'prayer', id: 'evening-prayer' }]
+  },
+  {
+    id: 'unity-prayer',
+    category: 'prayers',
+    title: 'The Unity Prayer',
+    steps: [{ type: 'prayer', id: 'unity-prayer' }]
   },
   {
     id: 'divine-mercy',
