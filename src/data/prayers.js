@@ -95,6 +95,13 @@ export const prayers = {
     latinText:
       '1. Quicumque hanc coronulam recitaverit, magnam misericordiam in hora mortis accipiet.\n2. Etiamsi peccator esset maxime obduratus, si hanc coronulam vel semel recitaverit, gratiam ex infinita misericordia mea acciperet.\n3. Animae quae hanc coronulam dicunt misericordia mea in vita et praesertim in hora mortis complectentur.\n4. O quantas gratias animabus quae hanc coronulam dicunt concedam. Ipsae profunditates tenerae misericordiae meae propter eos qui coronulam dicunt commoventur.\n5. In hora mortis eorum omnem animam quae hanc coronulam dixerit ut propriam gloriam meam defendo.\n6. Cum alii eam pro moriente dicunt, eadem est indulgentia.\n7. Cum haec coronula ad lectum morientis dicitur, ira Dei placatur, et misericordia inscrutabilis animam involvit.\n8. Placet mihi omnia quae a me coronulam dicendo petunt concedere.\n9. Cum peccatores obdurati eam dicunt, animas eorum pace implebo, et hora mortis eorum felix erit.\n10. Cum hanc coronulam coram morientibus dicunt, inter Patrem meum et morientem stabo, non ut Iudex iustus, sed ut Salvator misericors.'
   },
+  'unity-prayer-promise': {
+    title: 'The Promise of the Unity Prayer',
+    text: 'This prayer is an instrument in your hands.\nBy collaborating with Me, Satan will be blinded by it; and because of his blindness, souls will not be led into sin.',
+    latinTitle: 'Promissum Orationis unionis',
+    latinText:
+      'Haec oratio instrumentum est in manibus tuis.\nMecum collaborando, Satanas ea excaecabitur; et propter caecitatem eius animae in peccatum non inducentur.'
+  },
   'mercy-opening': {
     title: 'Opening prayer',
     text: 'You expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us.',
@@ -1999,6 +2006,19 @@ export const devotions = [
         latinText: 'Promissa Iesu Sanctae Faustinae pro iis qui Coronulam Divinae Misericordiae orant.'
       },
       { type: 'prayer', id: 'mercy-chaplet-promises' }
+    ]
+  },
+  {
+    id: 'unity-prayer-promise',
+    category: 'literature',
+    title: 'The Promise of the Unity Prayer',
+    steps: [
+      {
+        type: 'note',
+        text: 'Promise of Jesus to Elizabeth Kindelmann for those who pray the Unity Prayer.',
+        latinText: 'Promissum Iesu Elisabethae Kindelmann pro iis qui Orationem unionis orant.'
+      },
+      { type: 'prayer', id: 'unity-prayer-promise' }
     ]
   }
 ]
