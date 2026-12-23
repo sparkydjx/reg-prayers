@@ -69,6 +69,13 @@ export const prayers = {
     latinText:
       'Superbia: inordinatum propriae excellentiae desiderium.\nAvaritia: inordinatum bonorum temporalium desiderium.\nLuxuria: inordinatum carnalis voluptatis desiderium.\nIra: inordinatum vindictae desiderium.\nGula: inordinatum edendi bibendique desiderium.\nInvidia: tristitia de alieno bono.\nAcedia: taedium quod Dei amorem et servitium negligit.'
   },
+  'seven-virtues': {
+    title: 'The Seven Virtues',
+    text: 'Faith: the theological virtue by which we believe in God and believe all that He has said and revealed to us, and that Holy Church proposes for our belief, because He is truth itself.\nHope: the theological virtue by which we desire the kingdom of heaven and eternal life as our happiness, placing our trust in Christ\'s promises and relying not on our own strength, but on the help of the grace of the Holy Spirit.\nCharity: the theological virtue by which we love God above all things for His own sake, and our neighbor as ourselves for the love of God.\nPrudence: the virtue that disposes practical reason to discern our true good in every circumstance and to choose the right means of achieving it.\nJustice: the moral virtue that consists in the constant and firm will to give their due to God and neighbor.\nFortitude: the moral virtue that ensures firmness in difficulties and constancy in the pursuit of the good.\nTemperance: the moral virtue that moderates the attraction of pleasures and provides balance in the use of created goods.',
+    latinTitle: 'Septem virtutes',
+    latinText:
+      'Fides: virtus theologalis qua in Deum credimus atque omnia quae Ipse nobis dixit et revelavit quaeque Ecclesia nobis credenda proponit, quia Ille est ipsa veritas.\nSpes: virtus theologalis qua, tamquam nostram felicitatem, Regnum caelorum et vitam appetimus aeternam, nostram fiduciam in Christi collocantes promissionibus et nitentes non nostris viribus, sed auxilio gratiae Spiritus Sancti.\nCaritas: virtus theologalis qua Deum super omnia propter Se Ipsum et proximum nostrum tamquam nosmetipsos propter Dei diligimus amorem.\nPrudentia: virtus quae practicam disponit rationem ad nostrum verum bonum in omnibus discernendum adiunctis et ad iusta seligenda media ad illud efficiendum.\nIustitia: virtus moralis quae in constanti et firma consistit voluntate Deo et proximo tribuendi id, quod illis debetur.\nFortitudo: virtus moralis quae firmitatem in difficultatibus praestat et constantiam in bono prosequendo.\nTemperantia: virtus moralis quae voluptatum moderatur allectationem atque in bonorum creatorum usu praebet aequilibrium.'
+  },
   'gifts-of-the-holy-spirit': {
     title: 'The Seven Gifts of the Holy Spirit',
     text: 'Wisdom\nUnderstanding\nCounsel\nFortitude\nKnowledge\nPiety\nFear of the Lord',
@@ -1961,6 +1968,20 @@ export const devotions = [
         latinText: 'Septem peccata capitalia quoque dicuntur, praecipui peccandi fontes.'
       },
       { type: 'prayer', id: 'deadly-sins' }
+    ]
+  },
+  {
+    id: 'seven-virtues',
+    category: 'literature',
+    title: 'The Seven Virtues',
+    steps: [
+      {
+        type: 'note',
+        text: 'The three theological virtues, faith, hope, and charity, and the four cardinal virtues, prudence, justice, fortitude, and temperance.',
+        latinText:
+          'Tres virtutes theologales, fides, spes et caritas, et quattuor virtutes cardinales, prudentia, iustitia, fortitudo et temperantia.'
+      },
+      { type: 'prayer', id: 'seven-virtues' }
     ]
   },
   {
