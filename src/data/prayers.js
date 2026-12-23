@@ -666,6 +666,13 @@ export const prayers = {
     latinText:
       'Deus, qui animae famulae tuae Teresiae a Iesu Infante Spiritum Amoris tui incendisti, concede ut te quoque amemus et te multum amari faciamus. Amen.'
   },
+  'jude-litany-collect': {
+    title: 'Let us pray',
+    text: 'O God, who through Thy blessed Apostle Jude Thaddeus hast brought us unto the knowledge of Thy Name: grant us both to celebrate his eternal glory by making progress in virtue, and by celebrating his glory to advance in virtue. Through our Lord Jesus Christ, Thy Son, who with Thee and the Holy Spirit liveth and reigneth, one God, world without end. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Deus, qui nos per beatum Apostolum tuum Iudam Thaddaeum ad agnitionem tui nominis venire tribuisti: da nobis eius gloriam sempiternam et proficiendo celebrare, et celebrando proficere. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum. Amen.'
+  },
   'angelus-collect': {
     title: 'Let us pray',
     text: 'Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.',
@@ -1519,6 +1526,229 @@ function theresaLitanySteps() {
   ]
 }
 
+/** @type {Array<[string, string, string, string]>} */
+const judeLitanyPetitions = [
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, have mercy.', 'Christ, have mercy.', 'Christe, eleison.', 'Christe, eleison.'],
+  ['Lord, have mercy.', 'Lord, have mercy.', 'Kyrie, eleison.', 'Kyrie, eleison.'],
+  ['Christ, hear us.', 'Christ, hear us.', 'Christe, audi nos.', 'Christe, audi nos.'],
+  ['Christ, graciously hear us.', 'Christ, graciously hear us.', 'Christe, exaudi nos.', 'Christe, exaudi nos.'],
+  ['God the Father of Heaven,', 'have mercy on us.', 'Pater de caelis, Deus,', 'miserere nobis.'],
+  ['God the Son, Redeemer of the world,', 'have mercy on us.', 'Fili, Redemptor mundi, Deus,', 'miserere nobis.'],
+  ['God the Holy Spirit,', 'have mercy on us.', 'Spiritus Sancte, Deus,', 'miserere nobis.'],
+  ['Holy Trinity, one God,', 'have mercy on us.', 'Sancta Trinitas, unus Deus,', 'miserere nobis.'],
+  ['Saint Jude, relative of Jesus and Mary,', 'pray for us.', 'Sancte Iuda, propinque Iesu et Mariae,', 'ora pro nobis.'],
+  [
+    'Saint Jude, while on earth deemed worthy to see Jesus and Mary, and to enjoy their company,',
+    'pray for us.',
+    'Sancte Iuda, qui in terra Iesum et Mariam videre eorumque consortio frui meruisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, raised to the dignity of an Apostle,',
+    'pray for us.',
+    'Sancte Iuda, ad dignitatem Apostoli evecte,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who hadst the honor of beholding thy Divine Master humble Himself to wash thy feet,',
+    'pray for us.',
+    'Sancte Iuda, qui honorem habuisti videndi Magistrum tuum divinum se humiliantem ut pedes tuos lavaret,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who at the Last Supper didst receive the Holy Eucharist from the hands of Jesus,',
+    'pray for us.',
+    'Sancte Iuda, qui in Cena novissima Sanctissimam Eucharistiam e manibus Iesu accepisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who after the profound grief which the death of thy beloved Master caused thee, hadst the consolation of beholding Him risen from the dead, and of assisting at His glorious Ascension,',
+    'pray for us.',
+    'Sancte Iuda, qui post profundum dolorem quem mors dilecti Magistri tui tibi attulit, solacium habuisti Eum a mortuis resuscitatum videndi et gloriosae eius Ascensioni assistendi,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who wast filled with the Holy Spirit on the day of Pentecost,',
+    'pray for us.',
+    'Sancte Iuda, qui die Pentecostes Spiritu Sancto repletus es,',
+    'ora pro nobis.'
+  ],
+  ['Saint Jude, who didst preach the Gospel in Persia,', 'pray for us.', 'Sancte Iuda, qui Evangelium in Perside praedicasti,', 'ora pro nobis.'],
+  [
+    'Saint Jude, who didst convert many people to the Faith,',
+    'pray for us.',
+    'Sancte Iuda, qui multos populos ad Fidem convertisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst perform wonderful miracles in the power of the Holy Spirit,',
+    'pray for us.',
+    'Sancte Iuda, qui mirabilia in virtute Spiritus Sancti fecisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst restore an idolatrous king to health of both soul and body,',
+    'pray for us.',
+    'Sancte Iuda, qui regem idololatram sanitati animae et corporis restituisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst impose silence on demons, and didst confound their oracles,',
+    'pray for us.',
+    'Sancte Iuda, qui daemonibus silentium imposuisti eorumque oracula confudisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst foretell to a weak prince an honorable peace with his powerful enemy,',
+    'pray for us.',
+    'Sancte Iuda, qui principi infirmo pacem honorabilem cum potente eius inimico praedixisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst take from deadly serpents the power of injuring man,',
+    'pray for us.',
+    'Sancte Iuda, qui serpentibus letiferis potestatem homini nocendi abstulisti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who, disregarding the threats of the impious, didst courageously preach the doctrine of Christ,',
+    'pray for us.',
+    'Sancte Iuda, qui minas impiorum contemnens doctrinam Christi fortiter praedicasti,',
+    'ora pro nobis.'
+  ],
+  [
+    'Saint Jude, who didst gloriously suffer martyrdom for the love of thy Divine Master,',
+    'pray for us.',
+    'Sancte Iuda, qui pro amore Magistri tui divini martyrium gloriose passus es,',
+    'ora pro nobis.'
+  ],
+  ['Blessed Apostle,', 'with confidence we invoke thee.', 'Beate Apostole,', 'cum fiducia te invocamus.'],
+  ['Blessed Apostle,', 'with confidence we invoke thee.', 'Beate Apostole,', 'cum fiducia te invocamus.'],
+  ['Blessed Apostle,', 'with confidence we invoke thee.', 'Beate Apostole,', 'cum fiducia te invocamus.'],
+  [
+    'Saint Jude, help of the hopeless,',
+    'aid me in my distress.',
+    'Sancte Iuda, auxilium desperantium,',
+    'adiuva me in angustiis meis.'
+  ],
+  [
+    'Saint Jude, help of the hopeless,',
+    'aid me in my distress.',
+    'Sancte Iuda, auxilium desperantium,',
+    'adiuva me in angustiis meis.'
+  ],
+  [
+    'Saint Jude, help of the hopeless,',
+    'aid me in my distress.',
+    'Sancte Iuda, auxilium desperantium,',
+    'adiuva me in angustiis meis.'
+  ],
+  [
+    'That by thy intercession, both priests and people of the Church may obtain an ardent zeal for the Faith of Jesus Christ,',
+    'we beseech thee, hear us.',
+    'Ut intercessione tua et sacerdotes et populus Ecclesiae ardentem zelum Fidei Iesu Christi obtineant,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That thou wouldst defend our Sovereign Pontiff and obtain peace and unity for the Holy Church,',
+    'we beseech thee, hear us.',
+    'Ut Summum Pontificem nostrum defendere et pacem atque unitatem Sanctae Ecclesiae obtinere digneris,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That all heathen and unbelievers may be converted to the true Faith,',
+    'we beseech thee, hear us.',
+    'Ut omnes gentes et increduli ad veram Fidem convertantur,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That faith, hope, and charity may increase in our hearts,',
+    'we beseech thee, hear us.',
+    'Ut fides, spes, et caritas in cordibus nostris augeantur,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That we may be delivered from all evil thoughts and from all the snares of the devil,',
+    'we beseech thee, hear us.',
+    'Ut ab omnibus malis cogitationibus et ab omnibus insidiis diaboli liberemur,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That thou wouldst vouchsafe to aid and protect all those who honor thee,',
+    'we beseech thee, hear us.',
+    'Ut omnes qui te honorant adiuvare et protegere digneris,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That thou wouldst preserve us from all sin and from all occasions of sin,',
+    'we beseech thee, hear us.',
+    'Ut nos ab omni peccato et ab omnibus peccati occasionibus custodire digneris,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'That thou wouldst defend us at the hour of death, against the fury of the devil and of his evil spirits,',
+    'we beseech thee, hear us.',
+    'Ut nos in hora mortis contra furorem diaboli et spirituum eius malignorum defendere digneris,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'Pray for us, that before death we may expiate all our sins by sincere repentance and the worthy reception of the holy sacraments,',
+    'we beseech thee, hear us.',
+    'Ora pro nobis, ut ante mortem omnia peccata nostra sincera paenitentia et digna sanctorum sacramentorum susceptione expiemus,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'Pray for us, that we may appease the Divine justice, and obtain a favorable judgment,',
+    'we beseech thee, hear us.',
+    'Ora pro nobis, ut iustitiam divinam placemus et iudicium favorabile obtineamus,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'Pray for us, that we may be admitted into the company of the blessed, to rejoice in the presence of our God forever,',
+    'we beseech thee, hear us.',
+    'Ora pro nobis, ut in societatem beatorum admittamur, in conspectu Dei nostri in aeternum gavisuri,',
+    'te rogamus, audi nos.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'spare us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'parce nobis, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'graciously hear us, O Lord.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'exaudi nos, Domine.'
+  ],
+  [
+    'Lamb of God, who takest away the sins of the world,',
+    'have mercy on us.',
+    'Agnus Dei, qui tollis peccata mundi,',
+    'miserere nobis.'
+  ],
+  [
+    'Saint Jude, pray for us,',
+    'and for all who invoke thy aid.',
+    'Sancte Iuda, ora pro nobis,',
+    'et pro omnibus qui auxilium tuum invocant.'
+  ]
+]
+
+function judeLitanySteps() {
+  return [
+    ...judeLitanyPetitions.map(([leader, response, latinLeader, latinResponse]) => ({
+      type: 'dialogue',
+      leader,
+      response,
+      latinLeader,
+      latinResponse
+    })),
+    { type: 'prayer', id: 'jude-litany-collect' }
+  ]
+}
+
 /** @type {(Devotion & { category: DevotionCategory })[]} */
 export const devotions = [
   {
@@ -1813,6 +2043,20 @@ export const devotions = [
           'Ad devotionem privatam. Festum Sanctae Teresiae a Iesu Infante die prima Octobris agitur.'
       },
       ...theresaLitanySteps()
+    ]
+  },
+  {
+    id: 'jude-litany',
+    category: 'litany',
+    title: 'Litany of Saint Jude',
+    steps: [
+      {
+        type: 'note',
+        text: 'For private devotion. The feast of St. Jude is October 28, kept with St. Simon.',
+        latinText:
+          'Ad devotionem privatam. Festum Sancti Iudae die vigesima octava Octobris agitur, una cum Sancto Simone.'
+      },
+      ...judeLitanySteps()
     ]
   },
   {
