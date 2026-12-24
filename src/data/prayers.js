@@ -2136,7 +2136,7 @@ const novenaSummaries = {
     summary:
       'The traditional novena for the seven gifts of the Holy Spirit. Each day has a verse of the Golden Sequence, a meditation, and a prayer, then the Act of Consecration. It may be made at any time, and is especially kept in the nine days before Pentecost.',
     latinSummary:
-      'Traditionalis novena pro septem donis Spiritus Sancti. Quisque dies versum Sequentiae aureae, meditationem, et orationem habet, deinde Actum consecrationis. Quovis tempore fieri potest, et praesertim per novem dies ante Pentecosten servatur.'
+      'Novena traditionalis pro septem donis Spiritus Sancti. Quisque dies versum Sequentiae aureae, meditationem, et orationem habet, deinde Actum consecrationis. Quovis tempore fieri potest, et praesertim per novem dies ante Pentecosten servatur.'
   },
   'christmas-novena': {
     summary:
