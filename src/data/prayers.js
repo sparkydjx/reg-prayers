@@ -749,6 +749,96 @@ export const prayers = {
     latinTitle: 'Oratio pro Alexandro Serenelli',
     latinText:
       'Humiliter peto ut Ecclesia Tua ad gloriam altarium suorum elevet Alexandrum Serenelli, qui sanctam paenitentis vitam duxit, et per eius intercessionem concedas sequentes petitiones, si sint secundum Sanctissimam Voluntatem Tuam: (hic petitiones tuas memorato).\nPer Christum Dominum nostrum.\nAmen.'
+  },
+  'michael-chaplet-invocation': {
+    title: 'Opening invocation',
+    text: 'O God, come to my assistance.\nO Lord, make haste to help me.',
+    latinTitle: 'Invocatio initialis',
+    latinText: 'Deus, in adiutorium meum intende.\nDomine, ad adiuvandum me festina.'
+  },
+  'michael-seraphim': {
+    title: 'Seraphim',
+    text: 'By the intercession of Saint Michael and the celestial choir of Seraphim, may the Lord make us worthy to burn with the fire of perfect charity. Amen.',
+    latinTitle: 'Seraphim',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Seraphim, Dominus nos dignos faciat qui igne perfectae caritatis ardeamus. Amen.'
+  },
+  'michael-cherubim': {
+    title: 'Cherubim',
+    text: 'By the intercession of Saint Michael and the celestial choir of Cherubim, may the Lord grant us the grace to leave the ways of sin and run in the paths of Christian perfection. Amen.',
+    latinTitle: 'Cherubim',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Cherubim, Dominus nobis gratiam concedat vias peccati relinquere et in semitis perfectionis christianae currere. Amen.'
+  },
+  'michael-thrones': {
+    title: 'Thrones',
+    text: 'By the intercession of Saint Michael and the celestial choir of Thrones, may the Lord infuse into our hearts a true and sincere spirit of humility. Amen.',
+    latinTitle: 'Throni',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Thronorum, Dominus cordibus nostris spiritum verae sinceraeque humilitatis infundat. Amen.'
+  },
+  'michael-dominations': {
+    title: 'Dominations',
+    text: 'By the intercession of Saint Michael and the celestial choir of Dominations, may the Lord give us grace to govern our senses and overcome any unruly passions. Amen.',
+    latinTitle: 'Dominationes',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Dominationum, Dominus nobis gratiam det sensus nostros regere et passiones inordinatas vincere. Amen.'
+  },
+  'michael-virtues': {
+    title: 'Virtues',
+    text: 'By the intercession of Saint Michael and the celestial choir of Virtues, may the Lord preserve us from evil and from falling into temptation. Amen.',
+    latinTitle: 'Virtutes',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Virtutum, Dominus nos a malo servet et ne in tentationem cadamus. Amen.'
+  },
+  'michael-powers': {
+    title: 'Powers',
+    text: 'By the intercession of Saint Michael and the celestial choir of Powers, may the Lord protect our souls against the snares and temptations of the devil. Amen.',
+    latinTitle: 'Potestates',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Potestatum, Dominus animas nostras contra insidias et tentationes diaboli custodiat. Amen.'
+  },
+  'michael-principalities': {
+    title: 'Principalities',
+    text: 'By the intercession of Saint Michael and the celestial choir of Principalities, may God fill our souls with a true spirit of obedience. Amen.',
+    latinTitle: 'Principatus',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Principatuum, Deus animas nostras vero spiritu oboedientiae impleat. Amen.'
+  },
+  'michael-archangels': {
+    title: 'Archangels',
+    text: 'By the intercession of Saint Michael and the celestial choir of Archangels, may the Lord give us perseverance in faith and in all good works, that we may attain the glory of Heaven. Amen.',
+    latinTitle: 'Archangeli',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Archangelorum, Dominus nobis perseverantiam in fide et in omnibus operibus bonis concedat, ut gloriam caeli consequamur. Amen.'
+  },
+  'michael-angels': {
+    title: 'Angels',
+    text: 'By the intercession of Saint Michael and the celestial choir of Angels, may the Lord grant us to be protected by them in this mortal life and conducted in the life to come to Heaven. Amen.',
+    latinTitle: 'Angeli',
+    latinText:
+      'Per intercessionem Sancti Michaelis et caelestis chori Angelorum, Dominus concedat ut ab eis in hac vita mortali protegamur et in vita futura ad caelum perducamur. Amen.'
+  },
+  'michael-chaplet-antiphon': {
+    title: 'Antiphon',
+    text: 'O glorious Prince Saint Michael, chief and commander of the heavenly hosts, guardian of souls, vanquisher of rebel spirits, servant in the house of the Divine King and our admirable conductor, thou who dost shine with excellence and superhuman virtue, deliver us from all evil, who turn to thee with confidence, and enable us by thy gracious protection to serve God more and more faithfully every day.',
+    latinTitle: 'Antiphona',
+    latinText:
+      'O gloriose Princeps, Sancte Michael, dux et praeposite caelestium exercituum, custos animarum, victor spirituum rebellium, minister in domo Regis divini et ductor noster admirabilis, qui excellentia et virtute superhumana fulges: libera nos ab omni malo, qui ad te cum fiducia confugimus, et praesidio tuo propitio fac ut Deo quotidie fidelius serviamus.'
+  },
+  'michael-chaplet-versicle': {
+    title: 'Versicle',
+    text: 'Pray for us, O glorious Saint Michael, Prince of the Church of Jesus Christ.\nThat we may be made worthy of His promises.',
+    latinTitle: 'Versiculus',
+    latinText:
+      'Ora pro nobis, gloriose Sancte Michael, Princeps Ecclesiae Iesu Christi.\nUt digni efficiamur promissionibus eius.'
+  },
+  'michael-chaplet-collect': {
+    title: 'Let us pray',
+    text: 'Almighty and eternal God, who in Thy marvelous goodness and pity didst, for the common salvation of man, choose the glorious Archangel Michael to be the Prince of Thy Church: make us worthy, we pray Thee, to be delivered by his beneficent protection from all our enemies, that at the hour of our death none of them may approach to harm us, and that by the same Archangel Michael we may be introduced into the presence of Thy high and heavenly Majesty. Through the merits of Jesus Christ our Lord. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Omnipotens et aeterne Deus, qui mirabili bonitate tua et misericordi pietate, ad communem hominum salutem, gloriosissimum Archangelum Michaelem Principem Ecclesiae tuae constituisti: fac nos dignos, quaesumus, ut eius benefico praesidio ab omnibus inimicis nostris liberemur, ne quis eorum in hora mortis nostrae nobis nocere possit, et ut ab eodem Archangelo Michaele in conspectum sublimis et caelestis maiestatis tuae introducamur. Per merita Iesu Christi Domini nostri. Amen.'
   }
 }
 
@@ -2029,6 +2119,121 @@ export const devotions = [
     ]
   },
   {
+    id: 'saint-michael-chaplet',
+    category: 'rosary-chaplet',
+    title: 'Chaplet of Saint Michael',
+    steps: [
+      {
+        type: 'note',
+        text: 'Nine salutations in honor of the nine choirs of angels. After each salutation, pray one Our Father and three Hail Marys.',
+        latinText:
+          'Novem salutationes in honorem novem chororum angelorum. Post quamque salutationem, semel Pater noster et ter Ave Maria dicantur.'
+      },
+      { type: 'section', title: 'Opening', latinTitle: 'Initium' },
+      { type: 'prayer', id: 'sign-of-the-cross' },
+      { type: 'prayer', id: 'michael-chaplet-invocation' },
+      { type: 'prayer', id: 'glory-be' },
+      { type: 'section', title: 'First salutation: Seraphim', latinTitle: 'Salutatio prima: Seraphim' },
+      { type: 'prayer', id: 'michael-seraphim' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Second salutation: Cherubim', latinTitle: 'Salutatio secunda: Cherubim' },
+      { type: 'prayer', id: 'michael-cherubim' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Third salutation: Thrones', latinTitle: 'Salutatio tertia: Throni' },
+      { type: 'prayer', id: 'michael-thrones' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Fourth salutation: Dominations', latinTitle: 'Salutatio quarta: Dominationes' },
+      { type: 'prayer', id: 'michael-dominations' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Fifth salutation: Virtues', latinTitle: 'Salutatio quinta: Virtutes' },
+      { type: 'prayer', id: 'michael-virtues' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Sixth salutation: Powers', latinTitle: 'Salutatio sexta: Potestates' },
+      { type: 'prayer', id: 'michael-powers' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Seventh salutation: Principalities', latinTitle: 'Salutatio septima: Principatus' },
+      { type: 'prayer', id: 'michael-principalities' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Eighth salutation: Archangels', latinTitle: 'Salutatio octava: Archangeli' },
+      { type: 'prayer', id: 'michael-archangels' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Ninth salutation: Angels', latinTitle: 'Salutatio nona: Angeli' },
+      { type: 'prayer', id: 'michael-angels' },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary three times.',
+        latinText: 'Haec eadem Ave Maria ter dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'section', title: 'Closing', latinTitle: 'Conclusio' },
+      {
+        type: 'note',
+        text: 'Pray one Our Father in honor of Saint Michael, one in honor of Saint Gabriel, one in honor of Saint Raphael, and one in honor of our Guardian Angel.',
+        latinText:
+          'Semel Pater noster dicatur in honorem Sancti Michaelis, semel in honorem Sancti Gabrielis, semel in honorem Sancti Raphaelis, et semel in honorem Angeli Custodis nostri.'
+      },
+      { type: 'prayer', id: 'our-father' },
+      { type: 'prayer', id: 'michael-chaplet-antiphon' },
+      {
+        type: 'dialogue',
+        leader: 'Pray for us, O glorious Saint Michael, Prince of the Church of Jesus Christ.',
+        response: 'That we may be made worthy of His promises.',
+        latinLeader: 'Ora pro nobis, gloriose Sancte Michael, Princeps Ecclesiae Iesu Christi.',
+        latinResponse: 'Ut digni efficiamur promissionibus eius.'
+      },
+      { type: 'prayer', id: 'michael-chaplet-collect' }
+    ]
+  },
+  {
     id: 'act-of-contrition',
     category: 'prayers',
     title: 'Act of Contrition',
@@ -2803,7 +3008,12 @@ export function isDevotionCategory(id) {
  * @returns {DevotionCategory}
  */
 export function categoryForDevotion(id) {
-  if (id === 'rosary' || id.startsWith('rosary-') || id === 'divine-mercy') {
+  if (
+    id === 'rosary' ||
+    id.startsWith('rosary-') ||
+    id === 'divine-mercy' ||
+    id === 'saint-michael-chaplet'
+  ) {
     return 'rosary-chaplet'
   }
   if (id === 'purgatory' || id.startsWith('purgatory-')) {
