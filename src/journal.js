@@ -1,3 +1,5 @@
+import { categoryForDevotion, getDevotion } from './data/prayers.js'
+
 const JOURNAL_KEY = 'reg-prayers-journal'
 
 /**
@@ -75,7 +77,8 @@ export function getStats(now = new Date()) {
   const byCategory = {}
 
   for (const entry of entries) {
-    byCategory[entry.category] = (byCategory[entry.category] || 0) + 1
+    const category = currentCategory(entry)
+    byCategory[category] = (byCategory[category] || 0) + 1
     const existing = byDevotionMap[entry.id]
     if (existing) {
       existing.count += 1
@@ -84,7 +87,7 @@ export function getStats(now = new Date()) {
       byDevotionMap[entry.id] = {
         id: entry.id,
         title: entry.title,
-        category: entry.category,
+        category: currentCategory(entry),
         count: 1
       }
     }
@@ -154,6 +157,15 @@ function newEntryKey() {
     return crypto.randomUUID()
   }
   return `entry-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
+/**
+ * Prefer the devotion's current library section so counts stay accurate after a
+ * section is split or renamed. Unknown ids keep the category stored at log time.
+ * @param {JournalEntry} entry
+ */
+function currentCategory(entry) {
+  return getDevotion(entry.id) ? categoryForDevotion(entry.id) : entry.category
 }
 
 /**

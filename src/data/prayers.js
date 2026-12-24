@@ -850,7 +850,7 @@ export const prayers = {
  * @typedef {{ id: string, title: string, summary?: string, latinSummary?: string, steps: Array<PrayerStep | DialogueStep | SectionStep | NoteStep> }} Devotion
  */
 
-/** @typedef {'prayers' | 'litany' | 'rosary-chaplet' | 'literature'} DevotionCategory */
+/** @typedef {'prayers' | 'litany' | 'novena' | 'rosary-chaplet' | 'literature'} DevotionCategory */
 /** @typedef {DevotionCategory | 'data'} AppSection */
 
 const soulsLitanyMercy = {
@@ -2386,7 +2386,7 @@ export const devotions = [
   },
   {
     id: 'benedict-novena',
-    category: 'litany',
+    category: 'novena',
     title: 'Novena to St. Benedict',
     ...summaryFor('benedict-novena'),
     steps: [
@@ -2409,7 +2409,7 @@ export const devotions = [
   },
   {
     id: 'jude-novena',
-    category: 'litany',
+    category: 'novena',
     title: 'Novena to St. Jude',
     ...summaryFor('jude-novena'),
     steps: [
@@ -2432,7 +2432,7 @@ export const devotions = [
   },
   {
     id: 'theresa-novena',
-    category: 'litany',
+    category: 'novena',
     title: 'Novena to Saint Theresa the Little Rose',
     ...summaryFor('theresa-novena'),
     steps: [
@@ -2455,7 +2455,7 @@ export const devotions = [
   },
   {
     id: 'grace-novena',
-    category: 'litany',
+    category: 'novena',
     title: 'Novena of Grace (St. Francis Xavier)',
     ...summaryFor('grace-novena'),
     steps: [
@@ -2861,7 +2861,7 @@ function buildPentecost(dayId) {
 
   return {
     id: `pentecost-${day.id}`,
-    category: 'litany',
+    category: 'novena',
     title: 'Pentecost Novena',
     ...summaryFor('pentecost'),
     setBase: 'pentecost',
@@ -2917,7 +2917,7 @@ function buildChristmasNovena(dayId) {
 
   return {
     id: `christmas-novena-${day.id}`,
-    category: 'litany',
+    category: 'novena',
     title: 'Christmas Novena',
     ...summaryFor('christmas-novena'),
     setBase: 'christmas-novena',
@@ -2964,7 +2964,7 @@ function buildDiscernmentNovena(dayId) {
 
   return {
     id: `discernment-novena-${day.id}`,
-    category: 'litany',
+    category: 'novena',
     title: 'Novena for Discernment',
     ...summaryFor('discernment-novena'),
     setBase: 'discernment-novena',
@@ -2981,7 +2981,8 @@ function buildDiscernmentNovena(dayId) {
 /** @type {{ id: AppSection, label: string }[]} */
 export const sections = [
   { id: 'prayers', label: 'Prayers' },
-  { id: 'litany', label: 'Litany / Novena' },
+  { id: 'litany', label: 'Litanies' },
+  { id: 'novena', label: 'Novenas' },
   { id: 'rosary-chaplet', label: 'Rosary / Chaplet' },
   { id: 'literature', label: 'Literature' },
   { id: 'data', label: 'Data' }
@@ -3000,7 +3001,13 @@ export function isSection(id) {
  * @returns {id is DevotionCategory}
  */
 export function isDevotionCategory(id) {
-  return id === 'prayers' || id === 'litany' || id === 'rosary-chaplet' || id === 'literature'
+  return (
+    id === 'prayers' ||
+    id === 'litany' ||
+    id === 'novena' ||
+    id === 'rosary-chaplet' ||
+    id === 'literature'
+  )
 }
 
 /**
@@ -3020,13 +3027,13 @@ export function categoryForDevotion(id) {
     return 'prayers'
   }
   if (id === 'pentecost' || id.startsWith('pentecost-')) {
-    return 'litany'
+    return 'novena'
   }
   if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
-    return 'litany'
+    return 'novena'
   }
   if (id === 'discernment-novena' || id.startsWith('discernment-novena-')) {
-    return 'litany'
+    return 'novena'
   }
   const found = devotions.find((devotion) => devotion.id === id)
   return found?.category || 'prayers'
@@ -3052,19 +3059,19 @@ export function listDevotions(category = 'prayers') {
     {
       id: 'pentecost',
       title: 'Pentecost Novena',
-      category: /** @type {DevotionCategory} */ ('litany'),
+      category: /** @type {DevotionCategory} */ ('novena'),
       ...summaryFor('pentecost')
     },
     {
       id: 'christmas-novena',
       title: 'Christmas Novena',
-      category: /** @type {DevotionCategory} */ ('litany'),
+      category: /** @type {DevotionCategory} */ ('novena'),
       ...summaryFor('christmas-novena')
     },
     {
       id: 'discernment-novena',
       title: 'Novena for Discernment',
-      category: /** @type {DevotionCategory} */ ('litany'),
+      category: /** @type {DevotionCategory} */ ('novena'),
       ...summaryFor('discernment-novena')
     },
     {
