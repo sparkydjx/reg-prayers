@@ -18,6 +18,39 @@ const sections = [
   { id: 'closing', label: 'Close', aria: 'Closing' }
 ]
 
+const michaelSections = [
+  { id: 'opening', label: 'Opening', aria: 'Opening' },
+  { id: 'salutation-0', label: '1', aria: 'Salutation 1' },
+  { id: 'salutation-1', label: '2', aria: 'Salutation 2' },
+  { id: 'salutation-2', label: '3', aria: 'Salutation 3' },
+  { id: 'salutation-3', label: '4', aria: 'Salutation 4' },
+  { id: 'salutation-4', label: '5', aria: 'Salutation 5' },
+  { id: 'salutation-5', label: '6', aria: 'Salutation 6' },
+  { id: 'salutation-6', label: '7', aria: 'Salutation 7' },
+  { id: 'salutation-7', label: '8', aria: 'Salutation 8' },
+  { id: 'salutation-8', label: '9', aria: 'Salutation 9' },
+  { id: 'closing', label: 'Close', aria: 'Closing' }
+]
+
+const michaelChoirs = [
+  'michael-seraphim',
+  'michael-cherubim',
+  'michael-thrones',
+  'michael-dominations',
+  'michael-virtues',
+  'michael-powers',
+  'michael-principalities',
+  'michael-archangels',
+  'michael-angels'
+]
+
+const michaelIntentions = [
+  { en: 'In honor of Saint Michael', la: 'In honorem Sancti Michaelis' },
+  { en: 'In honor of Saint Gabriel', la: 'In honorem Sancti Gabrielis' },
+  { en: 'In honor of Saint Raphael', la: 'In honorem Sancti Raphaelis' },
+  { en: 'In honor of our Guardian Angel', la: 'In honorem Angeli Custodis nostri' }
+]
+
 const rosaryCopy = {
   group: 'Place in the rosary',
   reset: 'Reset the rosary to the beginning',
@@ -30,6 +63,13 @@ const chapletCopy = {
   reset: 'Reset the chaplet to the beginning',
   doneKicker: 'Closing',
   doneTitle: 'The Divine Mercy Chaplet is complete'
+}
+
+const michaelCopy = {
+  group: 'Place in the chaplet',
+  reset: 'Reset the chaplet to the beginning',
+  doneKicker: 'Closing',
+  doneTitle: 'The Chaplet of Saint Michael is complete'
 }
 
 /** @type {{ move: (delta: number) => void, restart: () => void } | null} */
@@ -60,7 +100,7 @@ export function leaveRosary() {
  */
 export function mountRosary(root, devotion, lang) {
   const set = devotion.activeSet
-  mountSession(root, set.id, buildBeads(set), lang, rosaryCopy)
+  mountSession(root, set.id, buildBeads(set), lang, rosaryCopy, sections)
 }
 
 /**
@@ -68,7 +108,15 @@ export function mountRosary(root, devotion, lang) {
  * @param {'en' | 'la' | 'both'} lang
  */
 export function mountChaplet(root, lang) {
-  mountSession(root, 'divine-mercy', buildMercyBeads(), lang, chapletCopy)
+  mountSession(root, 'divine-mercy', buildMercyBeads(), lang, chapletCopy, sections)
+}
+
+/**
+ * @param {HTMLElement} root
+ * @param {'en' | 'la' | 'both'} lang
+ */
+export function mountMichaelChaplet(root, lang) {
+  mountSession(root, 'saint-michael-chaplet', buildMichaelBeads(), lang, michaelCopy, michaelSections)
 }
 
 /**
@@ -77,8 +125,9 @@ export function mountChaplet(root, lang) {
  * @param {Bead[]} beads
  * @param {'en' | 'la' | 'both'} lang
  * @param {{ group: string, reset: string, doneKicker: string, doneTitle: string }} copy
+ * @param {{ id: string, label: string, aria: string }[]} placeSections
  */
-function mountSession(root, placeId, beads, lang, copy) {
+function mountSession(root, placeId, beads, lang, copy, placeSections) {
   let index = loadIndex(placeId, beads.length)
 
   const api = {
@@ -108,14 +157,31 @@ function mountSession(root, placeId, beads, lang, copy) {
 
   function draw() {
     if (session !== api) return
-    root.innerHTML = markup(beads, index, lang, copy)
+    root.innerHTML = markup(beads, index, lang, copy, placeSections)
     bind()
+    scheduleReveal()
+  }
+
+  function scheduleReveal() {
+    const run = () => {
+      if (session !== api) return
+      revealPrayer()
+    }
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (session !== api) return
-        revealPrayer()
-      })
+      requestAnimationFrame(run)
     })
+    // The sheet animation transforms .app, which makes the fixed prayer bar
+    // sit in page flow until the animation ends. Reveal again once it does.
+    const sheet = root.closest('.app')
+    if (sheet instanceof HTMLElement) {
+      const onEnd = (event) => {
+        if (event.target !== sheet) return
+        sheet.removeEventListener('animationend', onEnd)
+        run()
+      }
+      sheet.addEventListener('animationend', onEnd)
+    }
+    document.fonts?.ready?.then(run)
   }
 
   function revealPrayer() {
@@ -262,17 +328,62 @@ function buildMercyBeads() {
   return beads
 }
 
+function buildMichaelBeads() {
+  /** @type {Bead[]} */
+  const beads = []
+  const push = (bead) => {
+    beads.push(bead)
+  }
+
+  push({ section: 'opening', prayerId: 'sign-of-the-cross', kind: 'cross' })
+  push({ section: 'opening', prayerId: 'michael-chaplet-invocation', kind: 'opening' })
+  push({ section: 'opening', prayerId: 'glory-be', kind: 'glory' })
+
+  michaelChoirs.forEach((mysteryId, decade) => {
+    const section = `salutation-${decade}`
+    push({ section, prayerId: mysteryId, kind: 'salutation', decade, mysteryId })
+    push({ section, prayerId: 'our-father', kind: 'our-father', decade, mysteryId })
+    for (let repeat = 1; repeat <= 3; repeat += 1) {
+      push({
+        section,
+        prayerId: 'hail-mary',
+        kind: 'hail-mary',
+        decade,
+        mysteryId,
+        repeat,
+        repeatTotal: 3
+      })
+    }
+  })
+
+  michaelIntentions.forEach((intention, position) => {
+    push({
+      section: 'closing',
+      prayerId: 'our-father',
+      kind: 'our-father',
+      repeat: position + 1,
+      repeatTotal: 4,
+      intention
+    })
+  })
+  push({ section: 'closing', prayerId: 'michael-chaplet-antiphon', kind: 'closing' })
+  push({ section: 'closing', prayerId: 'michael-chaplet-versicle', kind: 'closing' })
+  push({ section: 'closing', prayerId: 'michael-chaplet-collect', kind: 'closing' })
+  return beads
+}
+
 /**
  * @param {Bead[]} beads
  * @param {number} index
  * @param {'en' | 'la' | 'both'} lang
  * @param {{ group: string, reset: string, doneKicker: string, doneTitle: string }} copy
+ * @param {{ id: string, label: string, aria: string }[]} placeSections
  */
-function markup(beads, index, lang, copy) {
+function markup(beads, index, lang, copy, placeSections) {
   const finished = index >= beads.length
   const bead = finished ? null : beads[index]
   const sectionId = bead?.section || 'closing'
-  const sectionButtons = sections
+  const sectionButtons = placeSections
     .map((section) => {
       const pressed = section.id === sectionId
       return `
@@ -296,7 +407,10 @@ function markup(beads, index, lang, copy) {
       const current = position === index
       const done = position < index
       const large =
-        item.kind === 'our-father' || item.kind === 'creed' || item.kind === 'eternal-father'
+        item.kind === 'our-father' ||
+        item.kind === 'creed' ||
+        item.kind === 'eternal-father' ||
+        item.kind === 'salutation'
           ? ' rosary-bead--large'
           : ''
       const mark = item.kind === 'cross' ? '<span aria-hidden="true">†</span>' : ''
@@ -321,7 +435,7 @@ function markup(beads, index, lang, copy) {
   return `
     <div class="rosary" data-rosary-index="${index}">
       <div class="lang rosary-sections" role="group" aria-label="${escapeHtml(copy.group)}">${sectionButtons}</div>
-      <div class="rosary-beads" role="group" aria-label="${escapeHtml(sectionLabel(sectionId))}">${beadButtons}</div>
+      <div class="rosary-beads" role="group" aria-label="${escapeHtml(sectionLabel(sectionId, placeSections))}">${beadButtons}</div>
       ${finished ? doneMarkup(copy) : prayerMarkup(bead, lang)}
       <div class="rosary-nav">
         <button type="button" data-rosary="prev"${index === 0 ? ' disabled' : ''}>Previous</button>
@@ -341,7 +455,7 @@ function prayerMarkup(bead, lang) {
   const prayer = prayers[bead.prayerId]
   if (!prayer) return ''
   const intention = intentionLine(bead, lang)
-  const mystery = bead.kind === 'mystery' ? '' : mysteryLine(bead, lang)
+  const mystery = bead.kind === 'mystery' || bead.kind === 'salutation' ? '' : mysteryLine(bead, lang)
   const body = lang === 'both' ? bothPrayer(prayer) : singlePrayer(prayer, lang)
   return `
     <article class="rosary-prayer" aria-live="polite">
@@ -375,15 +489,18 @@ function kicker(bead) {
   if (bead.section === 'closing') {
     return bead.repeat ? `Closing · ${bead.repeat} of ${bead.repeatTotal}` : 'Closing'
   }
-  const decade = `Decade ${bead.decade + 1} of 5`
-  return bead.repeat ? `${decade} · ${bead.repeat} of ${bead.repeatTotal}` : decade
+  const group = bead.section.startsWith('salutation-')
+    ? `Salutation ${bead.decade + 1} of 9`
+    : `Decade ${bead.decade + 1} of 5`
+  return bead.repeat ? `${group} · ${bead.repeat} of ${bead.repeatTotal}` : group
 }
 
 /**
  * @param {string} sectionId
+ * @param {{ id: string, aria: string }[]} placeSections
  */
-function sectionLabel(sectionId) {
-  return sections.find((section) => section.id === sectionId)?.aria || 'Rosary'
+function sectionLabel(sectionId, placeSections) {
+  return placeSections.find((section) => section.id === sectionId)?.aria || 'Rosary'
 }
 
 /**
@@ -511,7 +628,7 @@ function readPlaces() {
  * @typedef {object} Bead
  * @property {string} section
  * @property {string} prayerId
- * @property {'cross' | 'creed' | 'our-father' | 'hail-mary' | 'glory' | 'fatima' | 'mystery' | 'closing' | 'opening' | 'blood' | 'eternal-father' | 'passion' | 'holy-god'} kind
+ * @property {'cross' | 'creed' | 'our-father' | 'hail-mary' | 'glory' | 'fatima' | 'mystery' | 'salutation' | 'closing' | 'opening' | 'blood' | 'eternal-father' | 'passion' | 'holy-god'} kind
  * @property {number} [decade]
  * @property {string} [mysteryId]
  * @property {number} [repeat]
