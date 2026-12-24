@@ -694,7 +694,7 @@ export const prayers = {
  * @typedef {{ type: 'dialogue', leader: string, response: string, latinLeader: string, latinResponse: string }} DialogueStep
  * @typedef {{ type: 'section', title: string, latinTitle: string }} SectionStep
  * @typedef {{ type: 'note', text: string, latinText: string }} NoteStep
- * @typedef {{ id: string, title: string, steps: Array<PrayerStep | DialogueStep | SectionStep | NoteStep> }} Devotion
+ * @typedef {{ id: string, title: string, summary?: string, latinSummary?: string, steps: Array<PrayerStep | DialogueStep | SectionStep | NoteStep> }} Devotion
  */
 
 /** @typedef {'prayers' | 'litany' | 'rosary-chaplet' | 'literature'} DevotionCategory */
@@ -1749,6 +1749,57 @@ function judeLitanySteps() {
   ]
 }
 
+/**
+ * Brief purpose and traditional promises for each novena.
+ * @type {Record<string, { summary: string, latinSummary: string }>}
+ */
+const novenaSummaries = {
+  'benedict-novena': {
+    summary:
+      'For protection in daily dangers, strength against temptation, and help in the trials of life. St. Benedict is invoked as a shield against the enemies of the soul, that we may live and die faithful to God.',
+    latinSummary:
+      'Ad protectionem in periculis cotidianis, robur contra tentationes, et auxilium in vitae tribulationibus. Sanctus Benedictus invocatur ut scutum contra inimicos animae, ut fideles Deo vivamus et moriamur.'
+  },
+  'jude-novena': {
+    summary:
+      'For difficult cases and needs that seem almost without hope. St. Jude is invoked as patron of things almost despaired of, that God may grant visible help, consolation, and hope.',
+    latinSummary:
+      'Pro causis difficilibus et necessitatibus quae fere desperatae videntur. Sanctus Iudas invocatur ut patronus rerum fere desperatarum, ut Deus auxilium visibile, consolationem, et spem concedat.'
+  },
+  'theresa-novena': {
+    summary:
+      'For a particular grace through the Little Flower. She promised to spend her heaven doing good on earth and to let fall a shower of roses, meaning the graces she obtains from God.',
+    latinSummary:
+      'Ad gratiam particularem per Parvam Florem. Promisit se caelum in benefaciendo terrae impensuram et imbrem rosarum demissuram, scilicet gratias quas a Deo impetrat.'
+  },
+  'grace-novena': {
+    summary:
+      'To obtain graces through St. Francis Xavier, above all the grace of living and dying in God\'s grace, and any favor that is for God\'s glory and the good of the soul. Tradition holds that he promised his protection to those who seek his help for nine days.',
+    latinSummary:
+      'Ad gratias per Sanctum Franciscum Xaverium impetrandas, imprimis gratiam vivendi et moriendi in gratia Dei, et omne beneficium quod ad gloriam Dei et bonum animae pertinet. Traditio tenet eum protectionem suam promisisse iis qui per novem dies auxilium eius petunt.'
+  },
+  pentecost: {
+    summary:
+      'The Church\'s first novena, recalling the nine days Mary and the Apostles prayed for the coming of the Holy Spirit. It prepares the heart for Pentecost and asks for His seven gifts: wisdom, understanding, counsel, fortitude, knowledge, piety, and fear of the Lord.',
+    latinSummary:
+      'Prima Ecclesiae novena, novem dies commemorans quibus Maria et Apostoli adventum Spiritus Sancti oraverunt. Cor ad Pentecosten praeparat et septem dona eius petit: sapientiam, intellectum, consilium, fortitudinem, scientiam, pietatem, et timorem Domini.'
+  },
+  'christmas-novena': {
+    summary:
+      'Nine days of preparation for the Nativity of the Lord. Each day\'s prayer calls on Christ, in the spirit of the Advent O Antiphons, to come, teach, redeem, and save His people.',
+    latinSummary:
+      'Novem dies praeparationis ad Nativitatem Domini. Oratio cuiusque diei Christum invocat, ad mentem Antiphonarum O Adventus, ut veniat, doceat, redimat, et populum suum salvet.'
+  }
+}
+
+/**
+ * @param {string} id
+ * @returns {{ summary?: string, latinSummary?: string }}
+ */
+function summaryFor(id) {
+  return novenaSummaries[id] || {}
+}
+
 /** @type {(Devotion & { category: DevotionCategory })[]} */
 export const devotions = [
   {
@@ -2063,6 +2114,7 @@ export const devotions = [
     id: 'benedict-novena',
     category: 'litany',
     title: 'Novena to St. Benedict',
+    ...summaryFor('benedict-novena'),
     steps: [
       {
         type: 'note',
@@ -2085,6 +2137,7 @@ export const devotions = [
     id: 'jude-novena',
     category: 'litany',
     title: 'Novena to St. Jude',
+    ...summaryFor('jude-novena'),
     steps: [
       {
         type: 'note',
@@ -2107,6 +2160,7 @@ export const devotions = [
     id: 'theresa-novena',
     category: 'litany',
     title: 'Novena to Saint Theresa the Little Rose',
+    ...summaryFor('theresa-novena'),
     steps: [
       {
         type: 'note',
@@ -2129,6 +2183,7 @@ export const devotions = [
     id: 'grace-novena',
     category: 'litany',
     title: 'Novena of Grace (St. Francis Xavier)',
+    ...summaryFor('grace-novena'),
     steps: [
       {
         type: 'note',
@@ -2534,6 +2589,7 @@ function buildPentecost(dayId) {
     id: `pentecost-${day.id}`,
     category: 'litany',
     title: 'Pentecost Novena',
+    ...summaryFor('pentecost'),
     setBase: 'pentecost',
     setsLabel: 'Day',
     sets: pentecostDays,
@@ -2589,6 +2645,7 @@ function buildChristmasNovena(dayId) {
     id: `christmas-novena-${day.id}`,
     category: 'litany',
     title: 'Christmas Novena',
+    ...summaryFor('christmas-novena'),
     setBase: 'christmas-novena',
     setsLabel: 'December',
     sets: christmasNovenaDays,
@@ -2648,14 +2705,15 @@ export function categoryForDevotion(id) {
 
 /**
  * @param {DevotionCategory} [category]
- * @returns {{ id: string, title: string, category: DevotionCategory }[]}
+ * @returns {{ id: string, title: string, category: DevotionCategory, summary?: string, latinSummary?: string }[]}
  */
 export function listDevotions(category = 'prayers') {
   const items = [
-    ...devotions.map(({ id, title, category: itemCategory }) => ({
+    ...devotions.map(({ id, title, category: itemCategory, summary, latinSummary }) => ({
       id,
       title,
-      category: itemCategory
+      category: itemCategory,
+      ...(summary ? { summary, latinSummary } : {})
     })),
     {
       id: 'purgatory',
@@ -2665,12 +2723,14 @@ export function listDevotions(category = 'prayers') {
     {
       id: 'pentecost',
       title: 'Pentecost Novena',
-      category: /** @type {DevotionCategory} */ ('litany')
+      category: /** @type {DevotionCategory} */ ('litany'),
+      ...summaryFor('pentecost')
     },
     {
       id: 'christmas-novena',
       title: 'Christmas Novena',
-      category: /** @type {DevotionCategory} */ ('litany')
+      category: /** @type {DevotionCategory} */ ('litany'),
+      ...summaryFor('christmas-novena')
     },
     {
       id: 'rosary',
