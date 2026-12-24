@@ -45,6 +45,19 @@ function currentSection() {
 }
 
 /**
+ * @param {{ summary?: string, latinSummary?: string }} devotion
+ * @param {'en' | 'la' | 'both'} [lang]
+ */
+function summaryMarkup(devotion, lang = 'en') {
+  if (!devotion.summary) return ''
+  const english = `<p class="devotion-summary">${escapeHtml(devotion.summary)}</p>`
+  if (lang === 'en' || !devotion.latinSummary) return english
+  const latin = `<p class="devotion-summary">${escapeHtml(devotion.latinSummary)}</p>`
+  if (lang === 'la') return latin
+  return `<div class="bilingual devotion-summary-pair"><div>${english}</div><div>${latin}</div></div>`
+}
+
+/**
  * @param {{ id: string, title: string, category?: string, activeSet?: { title?: string, label?: string } }} devotion
  */
 function journalMeta(devotion) {
@@ -136,6 +149,11 @@ function renderHome(sectionId = currentSection()) {
             <span class="prayer-title-row">
               <span>${escapeHtml(devotion.title)}</span>
             </span>
+            ${
+              devotion.summary
+                ? `<span class="prayer-summary">${escapeHtml(devotion.summary)}</span>`
+                : ''
+            }
           </button>
         </li>
       `
@@ -594,6 +612,7 @@ function renderDevotion(devotion) {
       <button type="button" class="back" id="back">${escapeHtml(backLabel)}</button>
       ${tabNav(sectionId)}
       <h1>${escapeHtml(devotion.title)}</h1>
+      ${summaryMarkup(devotion, lang)}
       ${mysteryControl(devotion)}
       ${languageControl(lang)}
       ${prayedControl()}
@@ -644,5 +663,8 @@ function render() {
   renderHome()
 }
 
-window.addEventListener('hashchange', render)
+window.addEventListener('hashchange', () => {
+  window.scrollTo(0, 0)
+  render()
+})
 render()
