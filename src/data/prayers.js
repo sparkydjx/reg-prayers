@@ -507,6 +507,201 @@ export const prayers = {
     latinText:
       'Veni, o Sancte Consolator, et da nobis gustum rerum caelestium. Produce in animabus nostris flores et fructus virtutis, ut, omni suavitate et gaudio in bono prosequendo repleti, ad aeternam beatitudinem perveniamus.'
   },
+  'holy-spirit-consecration': {
+    title: 'Act of Consecration to the Holy Spirit',
+    text: 'On my knees before the great multitude of heavenly witnesses, I offer myself, soul and body, to Thee, Eternal Spirit of God. I adore the brightness of Thy purity, the unerring keenness of Thy justice, and the might of Thy love. Thou art the Strength and Light of my soul. In Thee I live and move and am. I desire never to grieve Thee by unfaithfulness to grace, and I pray with all my heart to be kept from the smallest sin against Thee. Mercifully guard my every thought and grant that I may always watch for Thy light, and listen to Thy voice, and follow Thy gracious inspirations. I cling to Thee and give myself to Thee and ask Thee, by Thy compassion, to watch over me in my weakness. Holding the pierced Feet of Jesus, and looking at His five wounds, and trusting in His Precious Blood, and adoring His opened side and stricken Heart, I implore Thee, Adorable Spirit, Helper of my infirmity, so to keep me in Thy grace that I may never sin against Thee. Give me grace, O Holy Spirit, Spirit of the Father and the Son, to say to Thee always and everywhere, "Speak, Lord, for Thy servant heareth." Amen.',
+    latinTitle: 'Actus consecrationis Spiritui Sancto',
+    latinText:
+      'Genibus flexis coram magna multitudine testium caelestium, offero meipsum, animam et corpus, Tibi, aeterne Spiritus Dei. Adoro splendorem puritatis Tuae, infallibilem aciem iustitiae Tuae, et potentiam amoris Tui. Tu es fortitudo et lumen animae meae. In Te vivo, et moveor, et sum. Cupio numquam Te contristare infidelitate erga gratiam, et toto corde oro ut a minimo peccato contra Te custodiar. Misericorditer custodi omnem cogitationem meam, et concede ut semper lumen Tuum attendam, vocem Tuam audiam, et inspirationes Tuas gratiosas sequar. Tibi adhaereo et meipsum Tibi trado, et Te rogo, per compassionem Tuam, ut super me in infirmitate mea vigiles. Tenens perforatos pedes Iesu, et intuens quinque vulnera Eius, et confidens in pretioso Sanguine Eius, et adorans apertum latus et percussum Cor Eius, Te imploro, Spiritus adorande, adiutor infirmitatis meae, ut ita me in gratia Tua custodias ut numquam contra Te peccem. Da mihi gratiam, o Sancte Spiritus, Spiritus Patris et Filii, ut Tibi semper et ubique dicam: "Loquere, Domine, quia servus Tuus audit." Amen.'
+  },
+  'holy-spirit-seven-gifts': {
+    title: 'Prayer for the Seven Gifts of the Holy Spirit',
+    text: 'O Lord Jesus Christ, Who, before ascending into heaven, didst promise to send the Holy Spirit to finish Thy work in the souls of Thy Apostles and Disciples, deign to grant the same Holy Spirit to me that He may perfect in my soul the work of Thy grace and Thy love. Grant me the Spirit of Wisdom that I may despise the perishable things of this world and aspire only after the things that are eternal; the Spirit of Understanding to enlighten my mind with the light of Thy divine truth; the Spirit of Counsel that I may ever choose the surest way of pleasing God and gaining heaven; the Spirit of Fortitude that I may bear my cross with Thee and that I may overcome with courage all the obstacles that oppose my salvation; the Spirit of Knowledge that I may know God and know myself and grow perfect in the science of the Saints; the Spirit of Piety that I may find the service of God sweet and amiable; the Spirit of Fear that I may be filled with a loving reverence towards God and may dread in any way to displease Him. Mark me, dear Lord, with the sign of Thy true disciples and animate me in all things with Thy Spirit. Amen.',
+    latinTitle: 'Oratio pro septem donis Spiritus Sancti',
+    latinText:
+      'Domine Iesu Christe, qui, antequam in caelum ascenderes, promisisti Te missurum Spiritum Sanctum ad perficiendum opus Tuum in animabus Apostolorum et discipulorum Tuorum, dignare eundem Spiritum Sanctum mihi concedere, ut in anima mea opus gratiae et amoris Tui perficiat. Da mihi Spiritum Sapientiae, ut res perituras huius mundi despiciam et ad ea tantum quae aeterna sunt aspirem; Spiritum Intellectus, ut mentem meam luce divinae veritatis Tuae illuminet; Spiritum Consilii, ut semper viam certissimam Deo placendi et caelum assequendi eligam; Spiritum Fortitudinis, ut crucem meam Tecum feram et omnia obstacula quae saluti meae opponuntur fortiter superem; Spiritum Scientiae, ut Deum et meipsum cognoscam et in scientia Sanctorum perficiar; Spiritum Pietatis, ut servitium Dei dulce et amabile inveniam; Spiritum Timoris, ut pia et amanti reverentia erga Deum implear et quovis modo Ei displicere timeam. Signa me, care Domine, signo verorum discipulorum Tuorum, et in omnibus Spiritu Tuo me anima. Amen.'
+  },
+  'holy-spirit-verse-1': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Holy Spirit! Lord of Light!\nFrom Thy clear celestial height,\nThy pure beaming radiance give!',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.'
+  },
+  'holy-spirit-verse-2': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Come, Thou Father of the poor!\nCome, with treasures which endure!\nCome, Thou Light of all that live!',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Veni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.'
+  },
+  'holy-spirit-verse-3': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Thou, of all consolers best,\nVisiting the troubled breast,\nDost refreshing peace bestow.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Consolator optime,\ndulcis hospes animae,\ndulce refrigerium.'
+  },
+  'holy-spirit-verse-4': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Thou in toil art comfort sweet;\nPleasant coolness in the heat;\nSolace in the midst of woe.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'In labore requies,\nin aestu temperies,\nin fletu solatium.'
+  },
+  'holy-spirit-verse-5': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Light immortal! Light Divine!\nVisit Thou these hearts of Thine,\nAnd our inmost being fill!',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'O lux beatissima,\nreple cordis intima\ntuorum fidelium.'
+  },
+  'holy-spirit-verse-6': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'If Thou take Thy grace away,\nNothing pure in man will stay;\nAll his good is turned to ill.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Sine tuo numine,\nnihil est in homine,\nnihil est innoxium.'
+  },
+  'holy-spirit-verse-7': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Heal our wounds, our strength renew;\nOn our dryness pour Thy dew;\nWash the stains of guilt away.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Lava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.'
+  },
+  'holy-spirit-verse-8': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Bend the stubborn heart and will;\nMelt the frozen, warm the chill;\nGuide the steps that go astray.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText: 'Flecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.'
+  },
+  'holy-spirit-verse-9': {
+    title: 'Veni, Sancte Spiritus',
+    text: 'Thou on those who evermore\nThee confess and Thee adore,\nIn Thy sevenfold gifts descend:\nGive them comfort when they die;\nGive them life with Thee on high;\nGive them joys which never end.',
+    latinTitle: 'Veni, Sancte Spiritus',
+    latinText:
+      'Da tuis fidelibus,\nin te confidentibus,\nsacrum septenarium.\nDa virtutis meritum,\nda salutis exitum,\nda perenne gaudium.'
+  },
+  'holy-spirit-meditation-1': {
+    title: '',
+    text: 'Only one thing is important — eternal salvation. Only one thing, therefore, is to be feared — sin. Sin is the result of ignorance, weakness, and indifference. The Holy Spirit is the Spirit of Light, of Strength, and of Love. With His sevenfold gifts He enlightens the mind, strengthens the will, and inflames the heart with love of God. To ensure our salvation we ought to invoke the Divine Spirit daily, for "The Spirit helpeth our infirmity. We know not what we should pray for as we ought. But the Spirit Himself asketh for us."',
+    latinTitle: '',
+    latinText:
+      'Una tantum res magni momenti est: salus aeterna. Una igitur res timenda est: peccatum. Peccatum ex ignorantia, infirmitate et indifferentia oritur. Spiritus Sanctus est Spiritus lucis, fortitudinis et amoris. Septenis donis suis mentem illuminat, voluntatem confirmat, et cor amore Dei inflammat. Ad salutem nostram tutandam Spiritum divinum cotidie invocare debemus, quia "Spiritus adiuvat infirmitatem nostram. Nam quid oremus, sicut oportet, nescimus; sed ipse Spiritus postulat pro nobis."'
+  },
+  'holy-spirit-meditation-2': {
+    title: '',
+    text: 'The gift of Fear fills us with a sovereign respect for God, and makes us dread nothing so much as to offend Him by sin. It is a fear that arises, not from the thought of hell, but from sentiments of reverence and filial submission to our heavenly Father. It is the fear that is the beginning of wisdom, detaching us from worldly pleasures that could in any way separate us from God. "They that fear the Lord will prepare their hearts, and in His sight will sanctify their souls."',
+    latinTitle: '',
+    latinText:
+      'Donum timoris nos summa erga Deum reverentia implet, et facit ut nihil tantopere timeamus quam Eum peccato offendere. Timor hic non ex cogitatione gehennae oritur, sed ex sensu reverentiae et filialis submissionis erga Patrem nostrum caelestem. Hic est timor qui initium sapientiae est, nos a voluptatibus mundanis avellens quae quoquo modo a Deo nos separare possent. "Qui timent Dominum praeparabunt corda sua, et in conspectu illius sanctificabunt animas suas."'
+  },
+  'holy-spirit-meditation-3': {
+    title: '',
+    text: 'The gift of Piety begets in our hearts a filial affection for God as our most loving Father. It inspires us to love and respect for His sake persons and things consecrated to Him, as well as those who are vested with His authority, His Blessed Mother and the Saints, the Church and its visible Head, our parents and superiors, our country and its rulers. He who is filled with the gift of Piety finds the practice of his religion, not a burdensome duty, but a delightful service. Where there is love, there is no labor.',
+    latinTitle: '',
+    latinText:
+      'Donum pietatis in cordibus nostris filialem affectum erga Deum, Patrem nostrum amantissimum, gignit. Propter Eum nos inspirat ad amandas et honorandas personas et res Ei consecratas, eosque qui auctoritate Eius praediti sunt: beatam Matrem Eius et Sanctos, Ecclesiam et visibile Caput eius, parentes et superiores nostros, patriam et rectores eius. Qui dono pietatis repletus est, religionis suae exercitium non onerosum officium, sed iucundum servitium invenit. Ubi amor est, labor non est.'
+  },
+  'holy-spirit-meditation-4': {
+    title: '',
+    text: 'By the gift of Fortitude the soul is strengthened against natural fear, and supported to the end in the performance of duty. Fortitude imparts to the will an impulse and energy which move it to undertake without hesitancy the most arduous tasks, to face dangers, to trample under foot human respect, and to endure without complaint the slow martyrdom of even lifelong tribulation. "He that shall persevere unto the end, he shall be saved."',
+    latinTitle: '',
+    latinText:
+      'Dono fortitudinis anima contra timorem naturalem roboratur, et usque in finem in officio praestando sustinetur. Fortitudo voluntati impulsum et vim tribuit, quibus sine haesitatione opera arduissima aggrediatur, pericula adeat, respectum humanum pedibus conculcet, et sine querela lentum martyrium tribulationis etiam per totam vitam perferat. "Qui perseveraverit usque in finem, hic salvus erit."'
+  },
+  'holy-spirit-meditation-5': {
+    title: '',
+    text: 'The gift of Knowledge enables the soul to evaluate created things at their true worth — in their relation to God. Knowledge unmasks the pretense of creatures, reveals their emptiness, and points out their only true purpose as instruments in the service of God. It shows us the loving care of God even in adversity, and directs us to glorify Him in every circumstance of life. Guided by its light, we put first things first, and prize the friendship of God beyond all else. "Knowledge is a fountain of life to him that possesseth it."',
+    latinTitle: '',
+    latinText:
+      'Donum scientiae animam idoneam reddit ad res creatas vero pretio aestimandas, scilicet in relatione earum ad Deum. Scientia simulationem creaturarum detegit, inanitatem earum revelat, et unicum verum finem earum ostendit, ut instrumenta sint in servitio Dei. Amantem Dei curam etiam in adversis nobis ostendit, et nos dirigit ut Eum in omni vitae adiuncto glorificemus. Luce eius ducti, prima primo loco ponimus, et amicitiam Dei prae omnibus aestimamus. "Scientia fons vitae est possidenti eam."'
+  },
+  'holy-spirit-meditation-6': {
+    title: '',
+    text: 'Understanding, as a gift of the Holy Spirit, helps us to grasp the meaning of the truths of our holy religion. By faith we know them, but by Understanding we learn to appreciate and relish them. It enables us to penetrate the inner meaning of revealed truths and through them to be quickened to newness of life. Our faith ceases to be sterile and inactive, but inspires a mode of life that bears eloquent testimony to the faith that is in us; we begin to "walk worthy of God in all things pleasing, and increasing in the knowledge of God."',
+    latinTitle: '',
+    latinText:
+      'Intellectus, ut donum Spiritus Sancti, nos adiuvat ad sensum veritatum sanctae religionis nostrae percipiendum. Fide eas cognoscimus, sed Intellectu eas aestimare et sapere discimus. Nos idoneos reddit ad interiorem sensum veritatum revelatarum penetrandum, et per eas ad novitatem vitae vivificandos. Fides nostra sterilis et iners esse desinit, sed vitae rationem inspirat quae eloquens testimonium fidei quae in nobis est perhibet; incipimus "ambulare digne Deo per omnia placentes, et crescentes in scientia Dei."'
+  },
+  'holy-spirit-meditation-7': {
+    title: '',
+    text: 'The gift of Counsel endows the soul with supernatural prudence, enabling it to judge promptly and rightly what must be done, especially in difficult circumstances. Counsel applies the principles furnished by Knowledge and Understanding to the innumerable concrete cases that confront us in the course of our daily duty as parents, teachers, public servants, and Christian citizens. Counsel is supernatural common sense, a priceless treasure in the quest of salvation. "Above all these things, pray to the Most High, that He may direct thy way in truth."',
+    latinTitle: '',
+    latinText:
+      'Donum consilii animam prudentia supernaturali ditat, ut prompte et recte iudicet quid agendum sit, praesertim in adiunctis difficilibus. Consilium principia a Scientia et Intellectu praebita applicat innumeris casibus concretis qui nobis occurrunt in cotidiano officio parentum, magistrorum, ministrorum publicorum, et civium christianorum. Consilium est sensus communis supernaturalis, thesaurus inaestimabilis in salute quaerenda. "Super haec omnia ora Altissimum, ut dirigat in veritate viam tuam."'
+  },
+  'holy-spirit-meditation-8': {
+    title: '',
+    text: 'Embodying all the other gifts, as charity embraces all the other virtues, Wisdom is the most perfect of the gifts. Of Wisdom it is written "all good things came to me with her, and innumerable riches through her hands." It is the gift of Wisdom that strengthens our faith, fortifies hope, perfects charity, and promotes the practice of virtue in the highest degree. Wisdom enlightens the mind to discern and relish things divine, in the appreciation of which earthly joys lose their savor, whilst the Cross of Christ yields a divine sweetness according to the words of the Savior: "Take up thy cross and follow me, for my yoke is sweet and my burden light."',
+    latinTitle: '',
+    latinText:
+      'Omnia cetera dona complectens, sicut caritas ceteras virtutes amplectitur, Sapientia donorum perfectissimum est. De Sapientia scriptum est: "Venerunt mihi omnia bona pariter cum illa, et innumerabilis honestas per manus illius." Donum Sapientiae fidem nostram confirmat, spem roborat, caritatem perficit, et virtutis exercitium summo gradu promovet. Sapientia mentem illuminat ad res divinas discernendas et sapiendas, quarum aestimatione gaudia terrena saporem amittunt, dum Crux Christi dulcedinem divinam praebet, secundum verba Salvatoris: "Tolle crucem tuam et sequere me, iugum enim meum suave est et onus meum leve."'
+  },
+  'holy-spirit-meditation-9': {
+    title: '',
+    text: 'The gifts of the Holy Spirit perfect the supernatural virtues by enabling us to practice them with greater docility to divine inspiration. As we grow in the knowledge and love of God under the direction of the Holy Spirit, our service becomes more sincere and generous, the practice of virtue more perfect. Such acts of virtue leave the heart filled with joy and consolation and are known as Fruits of the Holy Spirit. These Fruits in turn render the practice of virtue more attractive and become a powerful incentive for still greater efforts in the service of God, to serve Whom is to reign.',
+    latinTitle: '',
+    latinText:
+      'Dona Spiritus Sancti virtutes supernaturales perficiunt, nos idoneos reddendo ad eas maiore docilitate inspirationi divinae exercendas. Dum in cognitione et amore Dei sub ductu Spiritus Sancti crescimus, servitium nostrum sincerius et generosius fit, et virtutis exercitium perfectius. Tales actus virtutis cor gaudio et consolatione repletum relinquunt, et Fructus Spiritus Sancti vocantur. Hi Fructus vicissim virtutis exercitium iucundius reddunt, et validum incitamentum fiunt ad maiores etiam conatus in servitio Dei, cui servire regnare est.'
+  },
+  'holy-spirit-day-1': {
+    title: 'First Day',
+    text: 'Almighty and eternal God, Who hast vouchsafed to regenerate us by water and the Holy Spirit, and hast given us forgiveness of all sins, vouchsafe to send forth from heaven upon us Thy sevenfold Spirit, the Spirit of Wisdom and Understanding, the Spirit of Counsel and Fortitude, the Spirit of Knowledge and Piety, and fill us with the Spirit of Holy Fear. Amen.',
+    latinTitle: 'Dies prima',
+    latinText:
+      'Omnipotens sempiterne Deus, qui regenerare dignatus es nos ex aqua et Spiritu Sancto, quique dedisti nobis remissionem omnium peccatorum: emitte in nos septiformem Spiritum tuum Sanctum de caelis, Spiritum sapientiae et intellectus, Spiritum consilii et fortitudinis, Spiritum scientiae et pietatis, et adimple nos Spiritu timoris tui. Amen.'
+  },
+  'holy-spirit-day-2': {
+    title: 'Second Day',
+    text: 'Come, O blessed Spirit of Holy Fear, penetrate my inmost heart, that I may set Thee, my Lord and God, before my face forever; help me to shun all things that can offend Thee, and make me worthy to appear before the pure eyes of Thy Divine Majesty in heaven, where Thou livest and reignest in the unity of the ever Blessed Trinity, God, world without end. Amen.',
+    latinTitle: 'Dies secunda',
+    latinText:
+      'Veni, o beate Spiritus sancti Timoris, penetra intima cordis mei, ut Te, Dominum et Deum meum, coram facie mea in aeternum ponam; adiuva me ut omnia quae Te offendere possunt fugiam, et fac me dignum qui coram puris oculis divinae Maiestatis Tuae in caelo appaream, ubi vivis et regnas in unitate semper benedictae Trinitatis, Deus, in saecula saeculorum. Amen.'
+  },
+  'holy-spirit-day-3': {
+    title: 'Third Day',
+    text: 'Come, O Blessed Spirit of Piety, possess my heart. Enkindle therein such a love for God, that I may find satisfaction only in His service, and for His sake lovingly submit to all legitimate authority. Amen.',
+    latinTitle: 'Dies tertia',
+    latinText:
+      'Veni, o benedicte Spiritus Pietatis, posside cor meum. Accende in eo talem amorem Dei, ut satisfactionem solum in servitio Eius inveniam, et propter Eum omni legitimae auctoritati amanter me subiciam. Amen.'
+  },
+  'holy-spirit-day-4': {
+    title: 'Fourth Day',
+    text: 'Come, O Blessed Spirit of Fortitude, uphold my soul in time of trouble and adversity, sustain my efforts after holiness, strengthen my weakness, give me courage against all the assaults of my enemies, that I may never be overcome and separated from Thee, my God and greatest Good. Amen.',
+    latinTitle: 'Dies quarta',
+    latinText:
+      'Veni, o benedicte Spiritus Fortitudinis, sustine animam meam tempore tribulationis et adversitatis, sustenta conatus meos ad sanctitatem, confirma infirmitatem meam, da mihi fortitudinem contra omnes impetus inimicorum meorum, ut numquam vincar et a Te, Deo meo et summo Bono, separer. Amen.'
+  },
+  'holy-spirit-day-5': {
+    title: 'Fifth Day',
+    text: 'Come, O Blessed Spirit of Knowledge, and grant that I may perceive the will of the Father; show me the nothingness of earthly things, that I may realize their vanity and use them only for Thy glory and my own salvation, looking ever beyond them to Thee, and Thy eternal rewards. Amen.',
+    latinTitle: 'Dies quinta',
+    latinText:
+      'Veni, o benedicte Spiritus Scientiae, et concede ut voluntatem Patris percipiam; ostende mihi nihilum rerum terrenarum, ut vanitatem earum agnoscam eisque utar solum ad gloriam Tuam et salutem meam, semper ultra eas ad Te et ad aeterna praemia Tua respiciens. Amen.'
+  },
+  'holy-spirit-day-6': {
+    title: 'Sixth Day',
+    text: 'Come, O Spirit of Understanding, and enlighten our minds, that we may know and believe all the mysteries of salvation; and may merit at last to see the eternal light in Thy Light; and in the light of glory to have a clear vision of Thee and the Father and the Son. Amen.',
+    latinTitle: 'Dies sexta',
+    latinText:
+      'Veni, o Spiritus Intellectus, et mentes nostras illumina, ut omnia mysteria salutis cognoscamus et credamus; et tandem mereamur aeternam lucem in Luce Tua videre; et in luce gloriae claram visionem Tui et Patris et Filii habere. Amen.'
+  },
+  'holy-spirit-day-7': {
+    title: 'Seventh Day',
+    text: 'Come, O Spirit of Counsel, help and guide me in all my ways, that I may always do Thy holy will. Incline my heart to that which is good; turn it away from all that is evil, and direct me by the straight path of Thy commandments to that goal of eternal life for which I long. Amen.',
+    latinTitle: 'Dies septima',
+    latinText:
+      'Veni, o Spiritus Consilii, adiuva et dirige me in omnibus viis meis, ut semper sanctam voluntatem Tuam faciam. Inclina cor meum ad id quod bonum est; averte illud ab omni malo, et dirige me per rectam semitam mandatorum Tuorum ad metam vitae aeternae quam desidero. Amen.'
+  },
+  'holy-spirit-day-8': {
+    title: 'Eighth Day',
+    text: 'Come, O Spirit of Wisdom, and reveal to my soul the mysteries of heavenly things, their exceeding greatness, power and beauty. Teach me to love them above and beyond all the passing joys and satisfactions of earth. Help me to attain them and possess them for ever. Amen.',
+    latinTitle: 'Dies octava',
+    latinText:
+      'Veni, o Spiritus Sapientiae, et revela animae meae mysteria rerum caelestium, earum excellentem magnitudinem, potentiam et pulchritudinem. Doce me ea amare supra et ultra omnia caduca gaudia et satisfactiones terrae. Adiuva me ut ea assequar et in aeternum possideam. Amen.'
+  },
+  'holy-spirit-day-9': {
+    title: 'Ninth Day',
+    text: 'Come, O Divine Spirit, fill my heart with Thy heavenly fruits, Thy charity, joy, peace, patience, benignity, goodness, faith, mildness, and temperance, that I may never weary in the service of God, but by continued faithful submission to Thy inspiration may merit to be united eternally with Thee in the love of the Father and the Son. Amen.',
+    latinTitle: 'Dies nona',
+    latinText:
+      'Veni, o divine Spiritus, imple cor meum fructibus Tuis caelestibus, caritate, gaudio, pace, patientia, benignitate, bonitate, fide, mansuetudine et temperantia, ut numquam in servitio Dei fatiger, sed continua et fideli submissione inspirationi Tuae merear Tecum in aeternum uniri in amore Patris et Filii. Amen.'
+  },
   'christmas-dec-16': {
     title: 'December 16',
     text: 'O Shepherd that rulest Israel, Thou that leadest Joseph like a sheep, come to guide and comfort us.',
@@ -1937,6 +2132,12 @@ const novenaSummaries = {
     latinSummary:
       'Prima Ecclesiae novena, novem dies commemorans quibus Maria et Apostoli adventum Spiritus Sancti oraverunt. Cor ad Pentecosten praeparat et septem dona eius petit: sapientiam, intellectum, consilium, fortitudinem, scientiam, pietatem, et timorem Domini.'
   },
+  'holy-spirit-novena': {
+    summary:
+      'The traditional novena for the seven gifts of the Holy Spirit. Each day has a verse of the Golden Sequence, a meditation, and a prayer, then the Act of Consecration. It may be made at any time, and is especially kept in the nine days before Pentecost.',
+    latinSummary:
+      'Novena traditionalis pro septem donis Spiritus Sancti. Quisque dies versum Sequentiae aureae, meditationem, et orationem habet, deinde Actum consecrationis. Quovis tempore fieri potest, et praesertim per novem dies ante Pentecosten servatur.'
+  },
   'christmas-novena': {
     summary:
       'Nine days of preparation for the Nativity of the Lord. Each day\'s prayer calls on Christ, in the spirit of the Advent O Antiphons, to come, teach, redeem, and save His people.',
@@ -2875,6 +3076,133 @@ function buildPentecost(dayId) {
   }
 }
 
+const holySpiritNovenaDays = [
+  {
+    id: 'day-1',
+    label: '1',
+    verseId: 'holy-spirit-verse-1',
+    meditationId: 'holy-spirit-meditation-1',
+    prayerId: 'holy-spirit-day-1',
+    meditationTitle: 'The Holy Spirit',
+    latinMeditationTitle: 'Spiritus Sanctus'
+  },
+  {
+    id: 'day-2',
+    label: '2',
+    verseId: 'holy-spirit-verse-2',
+    meditationId: 'holy-spirit-meditation-2',
+    prayerId: 'holy-spirit-day-2',
+    meditationTitle: 'The Gift of Fear',
+    latinMeditationTitle: 'Donum timoris'
+  },
+  {
+    id: 'day-3',
+    label: '3',
+    verseId: 'holy-spirit-verse-3',
+    meditationId: 'holy-spirit-meditation-3',
+    prayerId: 'holy-spirit-day-3',
+    meditationTitle: 'The Gift of Piety',
+    latinMeditationTitle: 'Donum pietatis'
+  },
+  {
+    id: 'day-4',
+    label: '4',
+    verseId: 'holy-spirit-verse-4',
+    meditationId: 'holy-spirit-meditation-4',
+    prayerId: 'holy-spirit-day-4',
+    meditationTitle: 'The Gift of Fortitude',
+    latinMeditationTitle: 'Donum fortitudinis'
+  },
+  {
+    id: 'day-5',
+    label: '5',
+    verseId: 'holy-spirit-verse-5',
+    meditationId: 'holy-spirit-meditation-5',
+    prayerId: 'holy-spirit-day-5',
+    meditationTitle: 'The Gift of Knowledge',
+    latinMeditationTitle: 'Donum scientiae'
+  },
+  {
+    id: 'day-6',
+    label: '6',
+    verseId: 'holy-spirit-verse-6',
+    meditationId: 'holy-spirit-meditation-6',
+    prayerId: 'holy-spirit-day-6',
+    meditationTitle: 'The Gift of Understanding',
+    latinMeditationTitle: 'Donum intellectus'
+  },
+  {
+    id: 'day-7',
+    label: '7',
+    verseId: 'holy-spirit-verse-7',
+    meditationId: 'holy-spirit-meditation-7',
+    prayerId: 'holy-spirit-day-7',
+    meditationTitle: 'The Gift of Counsel',
+    latinMeditationTitle: 'Donum consilii'
+  },
+  {
+    id: 'day-8',
+    label: '8',
+    verseId: 'holy-spirit-verse-8',
+    meditationId: 'holy-spirit-meditation-8',
+    prayerId: 'holy-spirit-day-8',
+    meditationTitle: 'The Gift of Wisdom',
+    latinMeditationTitle: 'Donum sapientiae'
+  },
+  {
+    id: 'day-9',
+    label: '9',
+    verseId: 'holy-spirit-verse-9',
+    meditationId: 'holy-spirit-meditation-9',
+    prayerId: 'holy-spirit-day-9',
+    meditationTitle: 'The Fruits of the Holy Spirit',
+    latinMeditationTitle: 'Fructus Spiritus Sancti'
+  }
+]
+
+const holySpiritNovenaClosing = [
+  {
+    type: 'note',
+    text: 'Then say one Our Father, one Hail Mary, and seven Glory Bes.',
+    latinText: 'Deinde semel dicantur Pater noster et Ave Maria, et septies Gloria Patri.'
+  },
+  { type: 'prayer', id: 'our-father' },
+  { type: 'prayer', id: 'hail-mary' },
+  { type: 'prayer', id: 'glory-be' },
+  { type: 'prayer', id: 'holy-spirit-consecration' },
+  { type: 'prayer', id: 'holy-spirit-seven-gifts' }
+]
+
+/**
+ * @param {string} dayId
+ */
+function buildHolySpiritNovena(dayId) {
+  const day = holySpiritNovenaDays.find((item) => item.id === dayId)
+  if (!day) return undefined
+  const prayer = prayers[/** @type {keyof typeof prayers} */ (day.prayerId)]
+
+  return {
+    id: `holy-spirit-novena-${day.id}`,
+    category: 'novena',
+    title: 'Novena to the Holy Spirit',
+    ...summaryFor('holy-spirit-novena'),
+    setBase: 'holy-spirit-novena',
+    setsLabel: 'Day',
+    sets: holySpiritNovenaDays,
+    activeSet: {
+      ...day,
+      note: `${prayer.title}. ${day.meditationTitle}. Said once a day for nine days. It may be made at any time, and is especially kept from the Friday after Ascension to the Saturday before Pentecost.`
+    },
+    steps: [
+      { type: 'prayer', id: day.verseId },
+      { type: 'section', title: day.meditationTitle, latinTitle: day.latinMeditationTitle },
+      { type: 'prayer', id: day.meditationId },
+      { type: 'prayer', id: day.prayerId },
+      ...holySpiritNovenaClosing
+    ]
+  }
+}
+
 const christmasNovenaDays = [
   { id: 'dec-16', label: '16', prayerId: 'christmas-dec-16', monthDay: 16 },
   { id: 'dec-17', label: '17', prayerId: 'christmas-dec-17', monthDay: 17 },
@@ -3029,6 +3357,9 @@ export function categoryForDevotion(id) {
   if (id === 'pentecost' || id.startsWith('pentecost-')) {
     return 'novena'
   }
+  if (id === 'holy-spirit-novena' || id.startsWith('holy-spirit-novena-')) {
+    return 'novena'
+  }
   if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
     return 'novena'
   }
@@ -3055,6 +3386,12 @@ export function listDevotions(category = 'prayers') {
       id: 'purgatory',
       title: 'Prayers for the Souls in Purgatory',
       category: /** @type {DevotionCategory} */ ('prayers')
+    },
+    {
+      id: 'holy-spirit-novena',
+      title: 'Novena to the Holy Spirit',
+      category: /** @type {DevotionCategory} */ ('novena'),
+      ...summaryFor('holy-spirit-novena')
     },
     {
       id: 'pentecost',
@@ -3099,6 +3436,11 @@ export function getDevotion(id) {
   if (id === 'pentecost' || id.startsWith('pentecost-')) {
     const dayId = id === 'pentecost' ? pentecostDays[0].id : id.slice('pentecost-'.length)
     return buildPentecost(dayId)
+  }
+  if (id === 'holy-spirit-novena' || id.startsWith('holy-spirit-novena-')) {
+    const dayId =
+      id === 'holy-spirit-novena' ? holySpiritNovenaDays[0].id : id.slice('holy-spirit-novena-'.length)
+    return buildHolySpiritNovena(dayId)
   }
   if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
     const dayId =
