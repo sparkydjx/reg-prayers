@@ -568,6 +568,69 @@ export const prayers = {
     latinTitle: 'Die vigesima quarta Decembris',
     latinText: 'Qui sedes super Cherubim, Deus virtutum, veni, ostende faciem tuam, et salvi erimus.'
   },
+  'discernment-day-1': {
+    title: 'First Day',
+    text: 'O my God, Thou who art the God of wisdom and of counsel, Thou who readest in my heart the sincere will to please Thee alone, and to govern myself with regard to my choice of a state of life, entirely in conformity with Thy most holy desire; grant me, by the intercession of the most blessed Virgin, my Mother, and of my holy patrons, especially of St. Joseph and St. Aloysius, the grace to know what state I ought to choose, and when known to embrace it, so that in it I may be able to pursue and increase Thy glory, work out my salvation, and merit that heavenly reward which Thou hast promised to those who do Thy holy will. Amen.',
+    latinTitle: 'Dies prima',
+    latinText:
+      'Deus meus, qui es Deus sapientiae et consilii, qui legis in corde meo sinceram voluntatem Tibi soli placendi, et me in electione status vitae omnino conformandi sanctissimo desiderio Tuo: concede mihi, per intercessionem beatissimae Virginis, Matris meae, et sanctorum patronorum meorum, praesertim Sancti Ioseph et Sancti Aloisii, gratiam cognoscendi quem statum eligere debeam, eumque cognitum amplectendi, ut in eo gloriam Tuam quaerere et augere, salutem meam operari, et caeleste illud praemium mereri possim, quod promisisti iis qui sanctam voluntatem Tuam faciunt. Amen.'
+  },
+  'discernment-day-2': {
+    title: 'Second Day',
+    text: 'Almighty God, Whose wise and amiable providence watches over every human event, deign to be my light and my counsel in all my undertakings, particularly in the choice of a state of life. I know that on this important step my sanctification and salvation may in a great measure depend. I know that I am incapable of discerning what may be best for me; therefore I cast myself into Thy arms, beseeching Thee, my God, Who hast sent me into this world only to love and serve Thee, to direct by Thy grace every action of my life to the glorious end of my creation. I renounce most sincerely every other wish than to fulfil Thy designs on my soul, whatever they may be; and I beseech Thee to give me the grace to be imbued with the spirit of Christ and to qualify myself for any state of life to which Thy adorable providence may call me. O my God! whenever it may become my duty to make a choice, do Thou be my light and my counsel, and mercifully deign to make the way known to me wherein I should walk, for I have lifted up my soul to Thee. Preserve me from listening to the suggestions of self-love, or worldly prudence, in prejudice to Thy holy inspirations. Let Thy good Spirit lead me into the right way, and let Thy adorable providence place me, not where I may naturally feel inclined to go, but where all things may be most conducive to Thy glory and to the good of my soul. Mary, Mother of Good Counsel, Seat of Wisdom, Help of Christians, pray for me. Amen.',
+    latinTitle: 'Dies secunda',
+    latinText:
+      'Omnipotens Deus, cuius sapiens et amabilis providentia omnem humanum eventum custodit, dignare esse lux mea et consilium meum in omnibus inceptis meis, praesertim in electione status vitae. Scio ab hoc gravi gradu sanctificationem et salutem meam magna ex parte pendere posse. Scio me non posse discernere quid mihi optimum sit; ideo me in brachia Tua proicio, obsecrans Te, Deus meus, qui me in hunc mundum misisti tantum ut Te amem et Tibi serviam, ut gratia Tua omnem actionem vitae meae ad gloriosum finem creationis meae dirigas. Sincerissime renuntio omni alii desiderio nisi ut consilia Tua de anima mea impleam, quaecumque illa fuerint; et Te obsecro ut mihi gratiam des spiritu Christi imbui et me idoneum reddere ad quemlibet vitae statum ad quem adoranda providentia Tua me vocaverit. O Deus meus, quotiescumque officium mihi fuerit eligendi, Tu esto lux mea et consilium meum, et misericorditer dignare viam mihi notam facere in qua ambulare debeam, quia ad Te levavi animam meam. Serva me ne suggestionibus amoris proprii aut prudentiae mundanae aurem praebeam, in praeiudicium sanctarum inspirationum Tuarum. Spiritus Tuus bonus deducat me in viam rectam, et adoranda providentia Tua me collocet, non ubi naturaliter inclinatus sim ire, sed ubi omnia maxime conducant gloriae Tuae et bono animae meae. Maria, Mater Boni Consilii, Sedes Sapientiae, Auxilium Christianorum, ora pro me. Amen.'
+  },
+  'discernment-day-3': {
+    title: 'Third Day',
+    text: 'Great Saint Joseph, who wast so docile to the leading of the Holy Spirit, obtain for me grace to know to what state Providence has destined me. Do not permit me to err in this important choice, upon which depends my happiness in this world, and perhaps my eternal salvation, but obtain for me, that, enlightened concerning the Divine Will, and being faithful in following it, I may walk in the way that the Lord has determined for me, which will conduct me to a blessed eternity. Amen.',
+    latinTitle: 'Dies tertia',
+    latinText:
+      'Magne Sancte Ioseph, qui Spiritui Sancto ducenti tam docilis fuisti, impetra mihi gratiam cognoscendi ad quem statum Providentia me destinaverit. Ne sinas me errare in hac gravi electione, a qua pendet felicitas mea in hoc mundo, et fortasse salus mea aeterna; sed impetra mihi ut, de Divina Voluntate illuminatus et in ea sequenda fidelis, ambulem in via quam Dominus mihi constituit, quae me ad beatam aeternitatem perducet. Amen.'
+  },
+  'discernment-day-4': {
+    title: 'Fourth Day',
+    text: 'Most glorious Virgin, chosen by the Eternal Counsel to be the Mother of the Eternal Word made Man, treasure-house of divine graces and advocate of sinners; I, the most unworthy of thy servants, have recourse to thee, begging of thee to be my guide and counsellor in this vale of tears. Obtain for me, through the most Precious Blood of thy Divine Son, forgiveness of my sins, and the salvation of my soul with all the means necessary to secure it. Obtain for Holy Church triumph over her enemies and the extension of the Kingdom of Jesus Christ over the whole earth. Amen.\nAh sweet Mother, it is sufficient for me to tell thee my need and difficulty, for thy loving heart always longs to help thy children. Remember the Holy Ghost has made thee the Mother of Good Counsel in order that we might find in thee a guardian and a guide. Turn to me then, I beseech thee, and listen to my prayer. Show me how to act in this matter, for the glory of God and the good of my soul. Amen.',
+    latinTitle: 'Dies quarta',
+    latinText:
+      'Gloriosissima Virgo, ab aeterno Consilio electa ut esses Mater aeterni Verbi incarnati, thesaurus gratiarum divinarum et advocata peccatorum; ego, indignissimus servorum tuorum, ad te confugio, te rogans ut sis dux et consiliaria mea in hac lacrimarum valle. Impetra mihi, per pretiosissimum Sanguinem divini Filii tui, veniam peccatorum meorum, et salutem animae meae cum omnibus mediis ad eam consequendam necessariis. Impetra Sanctae Ecclesiae triumphum de inimicis eius et extensionem Regni Iesu Christi per universum orbem. Amen.\nO dulcis Mater, satis mihi est tibi necessitatem et difficultatem meam narrare, quia amans cor tuum semper filios tuos adiuvare desiderat. Memento Spiritum Sanctum te Matrem Boni Consilii fecisse, ut in te custodem et ducem inveniremus. Convertere ergo ad me, te obsecro, et audi orationem meam. Ostende mihi quomodo in hac re agere debeam, ad gloriam Dei et bonum animae meae. Amen.'
+  },
+  'discernment-day-5': {
+    title: 'Fifth Day',
+    text: 'Come, O Creator Spirit blest!\nAnd in our souls take up Thy rest;\nCome, with Thy grace and heavenly aid,\nTo fill the hearts which Thou hast made.\nGreat Paraclete! to Thee we cry:\nO highest gift of God most high!\nO fount of life! O fire of love!\nAnd sweet anointing from above!\nThou in Thy sevenfold gifts art known;\nThee, Finger of God\'s hand, we own;\nThe promise of the Father, Thou!\nWho dost the tongue with power endow.\nKindle our senses from above,\nAnd make our hearts o\'erflow with love;\nWith patience firm, and virtue high,\nThe weakness of our flesh supply.\nFar from us drive the foe we dread,\nAnd grant us Thy true peace instead;\nSo shall we not, with Thee for guide,\nTurn from the path of life aside.\nOh, may Thy grace on us bestow\nThe Father and the Son to know;\nAnd Thee, through endless times confessed,\nOf both the eternal Spirit blest.\nAll glory, while the ages run,\nBe to the Father and the Son\nWho rose from death; the same to Thee,\nO Holy Ghost, eternally. Amen.',
+    latinTitle: 'Dies quinta',
+    latinText:
+      'Veni, Creator Spiritus,\nmentes tuorum visita,\nimple superna gratia\nquae tu creasti pectora.\nQui diceris Paraclitus,\naltissimi donum Dei,\nfons vivus, ignis, caritas,\net spiritalis unctio.\nTu septiformis munere,\ndigitus paternae dexterae,\nTu rite promissum Patris,\nsermone ditans guttura.\nAccende lumen sensibus,\ninfunde amorem cordibus,\ninfirma nostri corporis\nvirtute firmans perpeti.\nHostem repellas longius\npacemque dones protinus;\nductore sic te praevio\nvitemus omne noxium.\nPer Te sciamus da Patrem,\nnoscamus atque Filium,\nTeque utriusque Spiritum\ncredamus omni tempore.\nDeo Patri sit gloria,\net Filio, qui a mortuis\nsurrexit, ac Paraclito,\nin saeculorum saecula. Amen.'
+  },
+  'discernment-day-6': {
+    title: 'Sixth Day',
+    text: 'O merciful God, grant that I may eagerly desire, carefully search out, truthfully acknowledge, and ever perfectly fulfil all things which are pleasing to Thee. Order, O my God, all my state and grant me to know what Thou dost require me to do, and give me to do it as is fitting and profitable to my soul. Grant, O Lord my God, that I may not fail either in prosperity or adversity, that I be not lifted up by the one or cast down by the other. Let me joy in nothing but what leads to Thee, nor grieve for anything but what leads away from Thee; let me neither seek to please, nor fear to displease any but Thee alone. May all transitory things grow vile in my eyes, O Lord, and may all that is eternal be dear to me. May all joy be irksome to me that is without Thee, nor may I desire anything that is apart from Thee. May all labour and toil delight me which is for Thee, and all rest be weariness which is not in Thee. Grant me, O Lord, continually to lift up my heart towards Thee, and to bring sorrowfully to mind my many shortcomings with full purpose of amendment. Make me, O Lord, obedient without demur, poor without repining, chaste without stain, patient without murmur, humble without pretence, joyous without frivolity, fearful without abjectness, truthful without disguise, given to good works without presumption, faithful to rebuke my neighbour without arrogance, and ever careful to edify him by word and example without pretension. Give me, O Lord, an ever watchful heart, which no subtle speculation may lure from Thee. Give me a noble heart, which no unworthy affection can draw downwards to the earth. Give me an upright heart, which no insincere intention can warp aside. Give me a firm heart, which no tribulation can crush or quell. Give me a free heart, which no perverted or impetuous affection can claim for its own. Bestow on me, O Lord, my God, understanding to know Thee, diligence to seek Thee, wisdom to find Thee, a life and conversation which may please Thee, perseverance in waiting patiently for Thee, and a hope which may embrace Thee at the last. Grant me to be pierced with compunction by Thy sorrows through true repentance, to improve all Thy gifts and benefits during this my pilgrimage through Thy grace, and so in glory to rejoice together with Thee in the heavenly country. Who livest and reignest God, for ever and ever. Amen.',
+    latinTitle: 'Dies sexta',
+    latinText:
+      'Concede mihi, misericors Deus, quae Tibi sunt placita, ardenter concupiscere, prudenter investigare, veraciter agnoscere, et perfecte adimplere ad laudem et gloriam nominis Tui. Ordina, Deus meus, statum meum: et quod a me requiris, ut faciam, tribue ut sciam; et da exsequi sicut oportet et expedit animae meae. Da mihi, Domine Deus meus, inter prospera et adversa non deficere, ut in illis non extollar, et in istis non deprimar. De nullo gaudeam vel doleam, nisi quod ducat ad Te, vel abducat a Te. Nulli placere appetam, vel displicere timeam nisi Tibi. Vilescant mihi, Domine, omnia transitoria, et cara mihi sint omnia aeterna. Taedeat me gaudii quod est sine Te, nec aliud cupiam quod est extra Te. Delectet me, Domine, labor, qui est pro Te; et taediosa sit mihi omnis quies, quae est sine Te. Da mihi, Deus meus, cor meum ad Te dirigere, et in defectione mea cum emendationis proposito constanter dolere. Fac me, Domine Deus meus, oboedientem sine contradictione, pauperem sine deiectione, castum sine corruptione, patientem sine murmuratione, humilem sine fictione, hilarem sine dissolutione, maturum sine gravedine, agilem sine levitate, timentem Te sine desperatione, veracem sine duplicitate, operantem bona sine praesumptione, proximum corripere sine elatione, ipsum aedificare verbo et exemplo sine simulatione. Da mihi, Domine Deus, cor pervigil, quod nulla abducat a Te curiosa cogitatio: da nobile, quod nulla deorsum trahat indigna affectio: da rectum, quod nulla seorsum obliquet sinistra intentio: da firmum, quod nulla frangat tribulatio: da liberum, quod nulla sibi vindicet violenta affectio. Largire mihi, Domine Deus meus, intellectum Te cognoscentem, diligentiam Te quaerentem, sapientiam Te invenientem, conversationem Tibi placentem, perseverantiam fidenter Te exspectantem, et fiduciam Te finaliter amplectentem. Da Tuis poenis hic affligi per paenitentiam, Tuis beneficiis in via uti per gratiam, Tuis gaudiis in patria perfrui per gloriam: Qui vivis et regnas Deus per omnia saecula saeculorum. Amen.'
+  },
+  'discernment-day-7': {
+    title: 'Seventh Day',
+    text: 'Take, O Lord, all my liberty. Receive my memory, understanding, and entire will. Thou hast bestowed on me whatever I have or possess: I give all back to Thee, and deliver it to Thee to be entirely subject to Thy will. Only grant me Thy love and Thy grace, and I am rich enough and ask for nothing more. Amen.',
+    latinTitle: 'Dies septima',
+    latinText:
+      'Suscipe, Domine, universam meam libertatem. Accipe memoriam, intellectum atque voluntatem omnem. Quidquid habeo vel possideo mihi largitus es: id Tibi totum restituo, ac Tuae prorsus voluntati trado gubernandum. Amorem Tui solum cum gratia Tua mihi dones, et dives sum satis, nec aliud quidquam ultra posco. Amen.'
+  },
+  'discernment-day-8': {
+    title: 'Eighth Day',
+    text: 'Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided. Inspired with this confidence, I fly unto thee, O Virgin of virgins, my Mother; to thee I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy clemency hear and answer me. Amen.\nO Lord Almighty, Who permittest evil to draw good therefrom, hear our humble prayers, and grant that we remain faithful to Thee unto death. Grant us also, through the intercession of most holy Mary, the strength ever to conform ourselves to Thy most holy will. Amen.',
+    latinTitle: 'Dies octava',
+    latinText:
+      'Memorare, o piissima Virgo Maria, non esse auditum a saeculo, quemquam ad tua currentem praesidia, tua implorantem auxilia, tua petentem suffragia, esse derelictum. Ego tali animatus confidentia, ad te, Virgo virginum, Mater, curro, ad te venio, coram te gemens peccator assisto. Noli, Mater Verbi, verba mea despicere; sed audi propitia et exaudi. Amen.\nDomine omnipotens, qui mala permittis ut ex eis bonum elicias, exaudi humiles preces nostras, et concede ut Tibi fideles usque ad mortem maneamus. Da nobis quoque, per intercessionem sanctissimae Mariae, robur ut nos semper sanctissimae voluntati Tuae conformemus. Amen.'
+  },
+  'discernment-day-9': {
+    title: 'Ninth Day',
+    text: 'Grant me, most kind Jesus, Thy grace, that it may abide with me, labor with me, and persevere with me to the end. Grant me ever to desire and to will that which is the more acceptable to Thee, and pleases Thee best. May Thy will be mine, and my will ever follow Thine, and be in closest accord with it. May it be my one care to will and to be unwilling in union with Thee, and may I be unable to will or not will anything but what Thou wiliest or wiliest not.\nMay the most just, most high, and most adorable will of God be in all things done, praised, and magnified forever. Amen.',
+    latinTitle: 'Dies nona',
+    latinText:
+      'Concede mihi, benignissime Iesu, gratiam Tuam, ut mecum maneat, mecum laboret, et mecum usque in finem perseveret. Da mihi semper desiderare et velle id quod Tibi acceptius est et magis placet. Voluntas Tua sit mea, et voluntas mea semper sequatur Tuam, et cum ea artissime concordet. Sit mihi una cura velle et nolle in unione Tecum, et non possim velle aut nolle quidquam nisi quod Tu vis aut non vis.\nIustissima, altissima, et adorabilissima voluntas Dei in omnibus fiat, laudetur, et magnificetur in aeternum. Amen.'
+  },
   'souls-short': {
     title: 'Prayers for Souls in Purgatory (short)',
     text: 'Eternal Father, I offer Thee the Most Precious Blood of Thy Divine Son, Jesus, in union with the Masses said throughout the world today, for all the holy souls in purgatory, for sinners everywhere, for sinners in the universal Church, those in my own home and within my family. Amen.',
@@ -1789,6 +1852,12 @@ const novenaSummaries = {
       'Nine days of preparation for the Nativity of the Lord. Each day\'s prayer calls on Christ, in the spirit of the Advent O Antiphons, to come, teach, redeem, and save His people.',
     latinSummary:
       'Novem dies praeparationis ad Nativitatem Domini. Oratio cuiusque diei Christum invocat, ad mentem Antiphonarum O Adventus, ut veniat, doceat, redimat, et populum suum salvet.'
+  },
+  'discernment-novena': {
+    summary:
+      'To know and follow God\'s will in a vocation, marriage, work, or other serious decision. Traditional prayers ask for light, counsel, and the grace to embrace whatever God requires.',
+    latinSummary:
+      'Ad voluntatem Dei cognoscendam et sequendam in vocatione, matrimonio, opere, aut alia gravi electione. Traditionales orationes lucem, consilium, et gratiam petunt amplectendi quidquid Deus requirit.'
   }
 }
 
@@ -2657,6 +2726,53 @@ function buildChristmasNovena(dayId) {
   }
 }
 
+const discernmentNovenaDays = [
+  { id: 'day-1', label: '1', prayerId: 'discernment-day-1' },
+  { id: 'day-2', label: '2', prayerId: 'discernment-day-2' },
+  { id: 'day-3', label: '3', prayerId: 'discernment-day-3' },
+  { id: 'day-4', label: '4', prayerId: 'discernment-day-4' },
+  { id: 'day-5', label: '5', prayerId: 'discernment-day-5' },
+  { id: 'day-6', label: '6', prayerId: 'discernment-day-6' },
+  { id: 'day-7', label: '7', prayerId: 'discernment-day-7' },
+  { id: 'day-8', label: '8', prayerId: 'discernment-day-8' },
+  { id: 'day-9', label: '9', prayerId: 'discernment-day-9' }
+]
+
+const discernmentNovenaClosing = [
+  {
+    type: 'note',
+    text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+    latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+  },
+  { type: 'prayer', id: 'our-father' },
+  { type: 'prayer', id: 'hail-mary' },
+  { type: 'prayer', id: 'glory-be' }
+]
+
+/**
+ * @param {string} dayId
+ */
+function buildDiscernmentNovena(dayId) {
+  const day = discernmentNovenaDays.find((item) => item.id === dayId)
+  if (!day) return undefined
+  const prayer = prayers[/** @type {keyof typeof prayers} */ (day.prayerId)]
+
+  return {
+    id: `discernment-novena-${day.id}`,
+    category: 'litany',
+    title: 'Novena for Discernment',
+    ...summaryFor('discernment-novena'),
+    setBase: 'discernment-novena',
+    setsLabel: 'Day',
+    sets: discernmentNovenaDays,
+    activeSet: {
+      ...day,
+      note: `${prayer.title}. Said once a day for nine days, whenever a decision must be brought before God.`
+    },
+    steps: [{ type: 'prayer', id: day.prayerId }, ...discernmentNovenaClosing]
+  }
+}
+
 /** @type {{ id: AppSection, label: string }[]} */
 export const sections = [
   { id: 'prayers', label: 'Prayers' },
@@ -2699,6 +2815,9 @@ export function categoryForDevotion(id) {
   if (id === 'christmas-novena' || id.startsWith('christmas-novena-')) {
     return 'litany'
   }
+  if (id === 'discernment-novena' || id.startsWith('discernment-novena-')) {
+    return 'litany'
+  }
   const found = devotions.find((devotion) => devotion.id === id)
   return found?.category || 'prayers'
 }
@@ -2733,6 +2852,12 @@ export function listDevotions(category = 'prayers') {
       ...summaryFor('christmas-novena')
     },
     {
+      id: 'discernment-novena',
+      title: 'Novena for Discernment',
+      category: /** @type {DevotionCategory} */ ('litany'),
+      ...summaryFor('discernment-novena')
+    },
+    {
       id: 'rosary',
       title: 'Holy Rosary',
       category: /** @type {DevotionCategory} */ ('rosary-chaplet')
@@ -2762,6 +2887,10 @@ export function getDevotion(id) {
     const dayId =
       id === 'christmas-novena' ? christmasNovenaDayForToday() : id.slice('christmas-novena-'.length)
     return buildChristmasNovena(dayId)
+  }
+  if (id === 'discernment-novena' || id.startsWith('discernment-novena-')) {
+    const dayId = id === 'discernment-novena' ? discernmentNovenaDays[0].id : id.slice('discernment-novena-'.length)
+    return buildDiscernmentNovena(dayId)
   }
   return devotions.find((devotion) => devotion.id === id)
 }
