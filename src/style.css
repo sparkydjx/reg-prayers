@@ -175,8 +175,8 @@ h1::after {
 }
 
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
   margin: 1rem 0 0.15rem;
   padding: 0.4rem 0 0.65rem;
@@ -194,6 +194,7 @@ h1::after {
   font-family: 'Cinzel', 'Times New Roman', serif;
   font-size: 0.88rem;
   letter-spacing: 0.04em;
+  text-align: center;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -947,12 +948,7 @@ p {
 
 @media (max-width: 42rem) {
   .tabs {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-  }
-
-  .tabs .tab:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 
   .tab {
