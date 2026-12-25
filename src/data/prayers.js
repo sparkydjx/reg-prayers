@@ -2275,6 +2275,12 @@ export const devotions = [
     steps: [{ type: 'prayer', id: 'unity-prayer' }]
   },
   {
+    id: 'holy-spirit-seven-gifts',
+    category: 'prayers',
+    title: 'Prayer for the Seven Gifts of the Holy Spirit',
+    steps: [{ type: 'prayer', id: 'holy-spirit-seven-gifts' }]
+  },
+  {
     id: 'divine-mercy',
     category: 'rosary-chaplet',
     title: 'Divine Mercy Chaplet',
