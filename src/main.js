@@ -16,8 +16,19 @@ import {
   markPrayed,
   removeEntry
 } from './journal.js'
+import {
+  SACRAMENT_KINDS,
+  clearSacramentLog,
+  getSacramentStats,
+  isSacramentKind,
+  logSacrament,
+  parseDatetimeLocal,
+  removeSacramentEntry,
+  toDatetimeLocalValue
+} from './sacraments.js'
 
 const DATA_EDIT_KEY = 'reg-prayers-data-edit'
+const SACRAMENT_EDIT_KEY = 'reg-prayers-mass-confession-edit'
 import { leaveRosary, mountChaplet, mountMichaelChaplet, mountRosary } from './rosary.js'
 
 registerSW({ immediate: true })
@@ -38,7 +49,7 @@ function currentSection() {
   const hash = location.hash.replace(/^#/, '')
   if (isSection(hash)) return hash
   const saved = localStorage.getItem(SECTION_KEY)
-  if (saved === 'data') return 'data'
+  if (saved === 'data' || saved === 'mass-confession') return saved
   return isDevotionCategory(saved || '')
     ? /** @type {import('./data/prayers.js').DevotionCategory} */ (saved)
     : 'prayers'
@@ -135,6 +146,10 @@ function renderHome(sectionId = currentSection()) {
   leaveRosary()
   if (sectionId === 'data') {
     renderData()
+    return
+  }
+  if (sectionId === 'mass-confession') {
+    renderMassConfession()
     return
   }
 
@@ -253,7 +268,7 @@ function renderData() {
   const stats = getStats()
   const editing = dataEditMode()
   const categoryRows = sections
-    .filter((section) => section.id !== 'data')
+    .filter((section) => isDevotionCategory(section.id))
     .map((section) => {
       const count = stats.byCategory[section.id] || 0
       return `
@@ -475,6 +490,313 @@ function bindDataConfirms(editing, stats) {
       clearJournal()
       localStorage.setItem(DATA_EDIT_KEY, '0')
       renderData()
+    })
+  }
+}
+
+function sacramentEditMode() {
+  return localStorage.getItem(SACRAMENT_EDIT_KEY) === '1'
+}
+
+function renderMassConfession() {
+  leaveRosary()
+  localStorage.setItem(SECTION_KEY, 'mass-confession')
+  const stats = getSacramentStats()
+  const editing = sacramentEditMode()
+  const whenValue = toDatetimeLocalValue()
+
+  const historyRows = stats.entries.length
+    ? stats.entries
+        .map((entry) => {
+          const title = SACRAMENT_KINDS[entry.kind].title
+          const remove = editing
+            ? `<button type="button" class="entry-remove" data-remove-sacrament="${escapeHtml(entry.key)}" aria-label="Remove ${escapeHtml(title)} on ${escapeHtml(formatWhen(entry.at))}">Remove</button>`
+            : ''
+          return `
+            <li class="${editing ? 'data-entry--editing' : ''}">
+              <span>${escapeHtml(title)}</span>
+              <div class="data-entry-meta">
+                <time datetime="${escapeHtml(entry.at)}">${escapeHtml(formatWhen(entry.at))}</time>
+                ${remove}
+              </div>
+            </li>
+          `
+        })
+        .join('')
+    : `<li class="empty">No Masses or Confessions logged yet.</li>`
+
+  const lastMass = stats.lastMass ? formatWhen(stats.lastMass.at) : 'None yet'
+  const lastConfession = stats.lastConfession ? formatWhen(stats.lastConfession.at) : 'None yet'
+
+  app.innerHTML = `
+    <main class="app">
+      <header class="brand">
+        ${celticCrossMark()}
+        <p class="brand-eyebrow">Celtic Abbey · Anno Domini M</p>
+        <h1 class="brand-title">Mass / Confession</h1>
+      </header>
+      ${tabNav('mass-confession')}
+      <p class="data-lead">A quiet ledger of the Masses you attend and the Confessions you make. Times are saved on this device.</p>
+      <div class="log-when">
+        <label for="sacrament-when">When</label>
+        <input id="sacrament-when" type="datetime-local" value="${escapeHtml(whenValue)}" />
+        <p class="log-error" id="sacrament-when-error" hidden>Choose a valid time that is not in the future.</p>
+      </div>
+      ${sacramentLogControl('mass')}
+      ${sacramentLogControl('confession')}
+      <section class="stats-grid" aria-label="Summary">
+        <div class="stat">
+          <p class="stat-value">${stats.massMonth}</p>
+          <p class="stat-label">Masses this month</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">${stats.confessionYear}</p>
+          <p class="stat-label">Confessions this year</p>
+        </div>
+        <div class="stat stat--wide">
+          <p class="stat-value stat-value--when">${escapeHtml(lastMass)}</p>
+          <p class="stat-label">Last Mass</p>
+        </div>
+        <div class="stat stat--wide">
+          <p class="stat-value stat-value--when">${escapeHtml(lastConfession)}</p>
+          <p class="stat-label">Last Confession</p>
+        </div>
+      </section>
+      <section class="data-block">
+        <div class="data-block-head">
+          <h2>History</h2>
+          <div class="data-confirm">
+            <button type="button" class="edit-toggle" id="toggle-sacrament-edit"${stats.entries.length ? '' : ' disabled'} aria-pressed="${editing}" aria-expanded="false" aria-controls="sacrament-edit-confirm">
+              ${editing ? 'Done' : 'Edit'}
+            </button>
+            <div class="prayed-confirm data-confirm-panel" id="sacrament-edit-confirm" hidden>
+              <p class="prayed-confirm-prompt">${
+                editing
+                  ? 'Finish editing Mass and Confession entries?'
+                  : 'Show remove controls for Mass and Confession entries?'
+              }</p>
+              <div class="prayed-confirm-actions">
+                <button type="button" class="prayed-confirm-yes" id="sacrament-edit-yes">Confirm</button>
+                <button type="button" class="prayed-confirm-no" id="sacrament-edit-no">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="data-list data-list--recent">${historyRows}</ul>
+      </section>
+      <div class="data-actions">
+        <div class="data-confirm data-confirm--block">
+          <button type="button" class="danger" id="clear-sacraments"${stats.total ? '' : ' disabled'} aria-expanded="false" aria-controls="sacrament-clear-confirm">Clear Mass and Confession history</button>
+          <div class="prayed-confirm data-confirm-panel" id="sacrament-clear-confirm" hidden>
+            <p class="prayed-confirm-prompt">Clear all Mass and Confession timestamps from this device?</p>
+            <div class="prayed-confirm-actions">
+              <button type="button" class="prayed-confirm-yes" id="sacrament-clear-yes">Confirm</button>
+              <button type="button" class="prayed-confirm-no" id="sacrament-clear-no">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  `
+
+  bindSectionTabs()
+  bindMassConfessionControls(editing, stats)
+
+  app.querySelectorAll('[data-remove-sacrament]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.getAttribute('data-remove-sacrament')
+      if (!key) return
+      removeSacramentEntry(key)
+      if (!getSacramentStats().entries.length) localStorage.setItem(SACRAMENT_EDIT_KEY, '0')
+      renderMassConfession()
+    })
+  })
+}
+
+/**
+ * @param {'mass' | 'confession'} kind
+ */
+function sacramentLogControl(kind) {
+  const meta = SACRAMENT_KINDS[kind]
+  return `
+    <div class="prayed">
+      <button type="button" class="prayed-btn" id="log-${kind}" aria-expanded="false" aria-controls="log-${kind}-confirm">
+        <span class="prayed-label">${escapeHtml(meta.logLabel)}</span>
+      </button>
+      <div class="prayed-confirm" id="log-${kind}-confirm" hidden>
+        <p class="prayed-confirm-prompt">${escapeHtml(meta.confirmPrompt)}</p>
+        <div class="prayed-confirm-actions">
+          <button type="button" class="prayed-confirm-yes" id="log-${kind}-yes">Confirm</button>
+          <button type="button" class="prayed-confirm-no" id="log-${kind}-no">Cancel</button>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+/**
+ * @param {boolean} editing
+ * @param {ReturnType<typeof getSacramentStats>} stats
+ */
+function bindMassConfessionControls(editing, stats) {
+  const whenInput = app.querySelector('#sacrament-when')
+  const whenError = app.querySelector('#sacrament-when-error')
+  const massButton = app.querySelector('#log-mass')
+  const massConfirm = app.querySelector('#log-mass-confirm')
+  const massYes = app.querySelector('#log-mass-yes')
+  const massNo = app.querySelector('#log-mass-no')
+  const confessionButton = app.querySelector('#log-confession')
+  const confessionConfirm = app.querySelector('#log-confession-confirm')
+  const confessionYes = app.querySelector('#log-confession-yes')
+  const confessionNo = app.querySelector('#log-confession-no')
+  const editButton = app.querySelector('#toggle-sacrament-edit')
+  const editConfirm = app.querySelector('#sacrament-edit-confirm')
+  const editYes = app.querySelector('#sacrament-edit-yes')
+  const editNo = app.querySelector('#sacrament-edit-no')
+  const clearButton = app.querySelector('#clear-sacraments')
+  const clearConfirm = app.querySelector('#sacrament-clear-confirm')
+  const clearYes = app.querySelector('#sacrament-clear-yes')
+  const clearNo = app.querySelector('#sacrament-clear-no')
+
+  /**
+   * @param {HTMLButtonElement | null} button
+   * @param {HTMLElement | null} panel
+   */
+  const closePanel = (button, panel) => {
+    if (panel instanceof HTMLElement) panel.hidden = true
+    if (button instanceof HTMLButtonElement) button.setAttribute('aria-expanded', 'false')
+  }
+
+  const closeAllPanels = () => {
+    closePanel(massButton instanceof HTMLButtonElement ? massButton : null, massConfirm instanceof HTMLElement ? massConfirm : null)
+    closePanel(
+      confessionButton instanceof HTMLButtonElement ? confessionButton : null,
+      confessionConfirm instanceof HTMLElement ? confessionConfirm : null
+    )
+    closePanel(editButton instanceof HTMLButtonElement ? editButton : null, editConfirm instanceof HTMLElement ? editConfirm : null)
+    closePanel(clearButton instanceof HTMLButtonElement ? clearButton : null, clearConfirm instanceof HTMLElement ? clearConfirm : null)
+  }
+
+  /**
+   * @param {HTMLButtonElement | null} button
+   * @param {HTMLElement | null} panel
+   * @param {HTMLButtonElement | null} focusTarget
+   */
+  const openPanel = (button, panel, focusTarget) => {
+    closeAllPanels()
+    if (!(panel instanceof HTMLElement) || !(button instanceof HTMLButtonElement)) return
+    panel.hidden = false
+    button.setAttribute('aria-expanded', 'true')
+    if (focusTarget instanceof HTMLButtonElement) focusTarget.focus()
+  }
+
+  const hideWhenError = () => {
+    if (whenError instanceof HTMLElement) whenError.hidden = true
+  }
+
+  /**
+   * @returns {Date | null}
+   */
+  const chosenWhen = () => {
+    if (!(whenInput instanceof HTMLInputElement) || !whenInput.value) return new Date()
+    const parsed = parseDatetimeLocal(whenInput.value)
+    if (!parsed || parsed.getTime() > Date.now() + 60 * 1000) return null
+    return parsed
+  }
+
+  if (whenInput instanceof HTMLInputElement) {
+    whenInput.addEventListener('input', hideWhenError)
+  }
+
+  /**
+   * @param {'mass' | 'confession'} kind
+   * @param {Element | null} button
+   * @param {Element | null} confirm
+   * @param {Element | null} yes
+   * @param {Element | null} no
+   */
+  const bindLog = (kind, button, confirm, yes, no) => {
+    if (
+      !(button instanceof HTMLButtonElement) ||
+      !(confirm instanceof HTMLElement) ||
+      !(yes instanceof HTMLButtonElement) ||
+      !(no instanceof HTMLButtonElement)
+    ) {
+      return
+    }
+
+    button.addEventListener('click', () => {
+      hideWhenError()
+      if (confirm.hidden) openPanel(button, confirm, yes)
+      else closePanel(button, confirm)
+    })
+
+    no.addEventListener('click', () => {
+      closePanel(button, confirm)
+      button.focus()
+    })
+
+    yes.addEventListener('click', () => {
+      const when = chosenWhen()
+      if (!when) {
+        if (whenError instanceof HTMLElement) whenError.hidden = false
+        closePanel(button, confirm)
+        if (whenInput instanceof HTMLInputElement) whenInput.focus()
+        return
+      }
+      if (!isSacramentKind(kind)) return
+      logSacrament(kind, when)
+      renderMassConfession()
+    })
+  }
+
+  bindLog('mass', massButton, massConfirm, massYes, massNo)
+  bindLog('confession', confessionButton, confessionConfirm, confessionYes, confessionNo)
+
+  if (
+    editButton instanceof HTMLButtonElement &&
+    editConfirm instanceof HTMLElement &&
+    editYes instanceof HTMLButtonElement &&
+    editNo instanceof HTMLButtonElement
+  ) {
+    editButton.addEventListener('click', () => {
+      if (editButton.disabled) return
+      if (editConfirm.hidden) openPanel(editButton, editConfirm, editYes)
+      else closePanel(editButton, editConfirm)
+    })
+
+    editNo.addEventListener('click', () => {
+      closePanel(editButton, editConfirm)
+      editButton.focus()
+    })
+
+    editYes.addEventListener('click', () => {
+      localStorage.setItem(SACRAMENT_EDIT_KEY, editing ? '0' : '1')
+      renderMassConfession()
+    })
+  }
+
+  if (
+    clearButton instanceof HTMLButtonElement &&
+    clearConfirm instanceof HTMLElement &&
+    clearYes instanceof HTMLButtonElement &&
+    clearNo instanceof HTMLButtonElement
+  ) {
+    clearButton.addEventListener('click', () => {
+      if (!stats.total || clearButton.disabled) return
+      if (clearConfirm.hidden) openPanel(clearButton, clearConfirm, clearYes)
+      else closePanel(clearButton, clearConfirm)
+    })
+
+    clearNo.addEventListener('click', () => {
+      closePanel(clearButton, clearConfirm)
+      clearButton.focus()
+    })
+
+    clearYes.addEventListener('click', () => {
+      clearSacramentLog()
+      localStorage.setItem(SACRAMENT_EDIT_KEY, '0')
+      renderMassConfession()
     })
   }
 }
