@@ -175,8 +175,8 @@ h1::after {
 }
 
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin: 1rem 0 0.15rem;
   padding: 0.4rem 0 0.65rem;
@@ -186,6 +186,7 @@ h1::after {
 .tab {
   font: inherit;
   cursor: pointer;
+  flex: 1 1 calc((100% - 0.8rem) / 3);
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--stone-mid);
   border-radius: 0.15rem;
@@ -258,6 +259,46 @@ h1::after {
 
 .devotion-summary-pair .devotion-summary {
   margin-top: 0;
+}
+
+.log-when {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.15rem;
+}
+
+.log-when label {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.log-when input {
+  font: inherit;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--stone-mid);
+  border-radius: 0.15rem;
+  background: rgba(228, 215, 182, 0.55);
+  color: var(--ink);
+}
+
+.log-when input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.log-error {
+  margin: 0;
+  color: var(--crimson);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.log-error[hidden] {
+  display: none;
 }
 
 .prayed {
@@ -391,6 +432,13 @@ h1::after {
   color: var(--enamel);
 }
 
+.stat-value--when {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
 .stat-label {
   margin-top: 0.35rem;
   font-family: 'Cinzel', 'Times New Roman', serif;
@@ -496,14 +544,18 @@ h1::after {
   gap: 0.45rem 0.65rem;
 }
 
-.data-list button[data-devotion] {
+.data-list button[data-devotion],
+.data-list--recent li > span {
   font: inherit;
+  color: var(--ink);
+  text-align: left;
+}
+
+.data-list button[data-devotion] {
   cursor: pointer;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink);
-  text-align: left;
 }
 
 .data-list button[data-devotion]:hover {
@@ -947,11 +999,8 @@ p {
 }
 
 @media (max-width: 42rem) {
-  .tabs {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .tab {
+    flex-basis: calc((100% - 0.4rem) / 2);
     padding: 0.5rem 0.4rem;
     font-size: 0.78rem;
     letter-spacing: 0.02em;

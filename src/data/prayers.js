@@ -1047,7 +1047,7 @@ export const prayers = {
  */
 
 /** @typedef {'prayers' | 'litany' | 'novena' | 'rosary-chaplet' | 'literature'} DevotionCategory */
-/** @typedef {DevotionCategory | 'data'} AppSection */
+/** @typedef {DevotionCategory | 'data' | 'mass-confession'} AppSection */
 
 const soulsLitanyMercy = {
   response: 'My Jesus, mercy!',
@@ -3327,6 +3327,7 @@ export const sections = [
   { id: 'novena', label: 'Novenas' },
   { id: 'rosary-chaplet', label: 'Rosary / Chaplet' },
   { id: 'literature', label: 'Literature' },
+  { id: 'mass-confession', label: 'Mass / Confession' },
   { id: 'data', label: 'Data' }
 ]
 
