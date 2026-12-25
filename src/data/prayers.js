@@ -78,9 +78,10 @@ export const prayers = {
   },
   'gifts-of-the-holy-spirit': {
     title: 'The Seven Gifts of the Holy Spirit',
-    text: 'Wisdom\nUnderstanding\nCounsel\nFortitude\nKnowledge\nPiety\nFear of the Lord',
+    text: 'Wisdom: the gift that helps us love the things of God and order our whole life to Him.\nUnderstanding: the gift that helps us grasp the meaning of the truths of the faith.\nCounsel: the gift that helps us know what to do, especially when the choice is difficult.\nFortitude: the gift of courage and strength to do what is right, even when it is hard.\nKnowledge: the gift that helps us see created things at their true worth, in their relation to God.\nPiety: the gift that gives us a child\'s love for God as our Father.\nFear of the Lord: the gift of reverence for God, so that we dread nothing so much as offending Him by sin.',
     latinTitle: 'Septem dona Spiritus Sancti',
-    latinText: 'Sapientia\nIntellectus\nConsilium\nFortitudo\nScientia\nPietas\nTimor Domini'
+    latinText:
+      'Sapientia: donum quo res Dei amamus et totam vitam nostram ad Eum ordinamus.\nIntellectus: donum quo sensum veritatum fidei percipimus.\nConsilium: donum quo scimus quid agendum sit, praesertim cum electio difficilis est.\nFortitudo: donum roboris et animi ad id quod rectum est faciendum, etiam cum difficile est.\nScientia: donum quo res creatas vero pretio aestimamus, in relatione earum ad Deum.\nPietas: donum quo Deum, Patrem nostrum, filiali amore diligimus.\nTimor Domini: donum reverentiae erga Deum, ut nihil tantopere timeamus quam Eum peccato offendere.'
   },
   sacraments: {
     title: 'The Seven Sacraments',
@@ -2762,7 +2763,14 @@ export const devotions = [
     id: 'gifts-of-the-holy-spirit',
     category: 'literature',
     title: 'The Seven Gifts of the Holy Spirit',
-    steps: [{ type: 'prayer', id: 'gifts-of-the-holy-spirit' }]
+    steps: [
+      {
+        type: 'note',
+        text: 'Gifts that help us follow the Holy Spirit readily, and that complete and perfect the virtues.',
+        latinText: 'Dona quae nos adiuvant ut Spiritum Sanctum prompte sequamur, quaeque virtutes complent et perficiunt.'
+      },
+      { type: 'prayer', id: 'gifts-of-the-holy-spirit' }
+    ]
   },
   {
     id: 'sacraments',

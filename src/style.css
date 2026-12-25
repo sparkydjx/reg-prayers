@@ -958,11 +958,15 @@ p {
     text-align: center;
   }
 
+  .app--both .bilingual,
+  .app--both .column-labels,
   .rosary .bilingual,
   .rosary .column-labels {
     grid-template-columns: 1fr;
   }
 
+  .app--both .bilingual > div + div,
+  .app--both .column-labels span + span,
   .rosary .bilingual > div + div,
   .rosary .column-labels span + span {
     margin-top: 0.85rem;
@@ -970,6 +974,15 @@ p {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--rule);
+  }
+
+  .app--both .lines .bilingual.line > div + div {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+  }
+
+  .app--both .column-labels {
+    display: none;
   }
 
   .rosary .bilingual h2 {
