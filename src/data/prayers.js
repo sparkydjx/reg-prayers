@@ -8,7 +8,7 @@ export const prayers = {
   },
   'our-father': {
     title: 'Our Father',
-    text: 'Our Father, who art in heaven, hallowed be Thy name: Thy kingdom come: Thy will be done on earth as it is in heaven. Give us this day our daily bread: and forgive us our trespasses as we forgive those who trespass against us. And do not lead us into temptation, but deliver us from the evil one. Amen.',
+    text: 'Our Father, who art in heaven, hallowed be Thy name: Thy kingdom come: Thy will be done on earth as it is in heaven. Give us this day our daily bread: and forgive us our trespasses as we forgive those who trespass against us. And do not lead us into temptation, but deliver us from evil. Amen.',
     latinTitle: 'Pater Noster',
     latinText:
       'Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum, fiat voluntas tua, sicut in caelo, et in terra. Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.'
