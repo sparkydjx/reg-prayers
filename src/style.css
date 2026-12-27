@@ -228,9 +228,15 @@ h1::after {
 
 .prayer-title-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.25rem 0.75rem;
+}
+
+.prayer-title-row > span:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .prayer-summary {
@@ -679,6 +685,40 @@ p {
     linear-gradient(180deg, rgba(212, 180, 90, 0.2), rgba(196, 180, 142, 0.55)),
     var(--parchment);
   border-color: var(--gold);
+}
+
+.prayer-list button:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.prayer-list button.prayer-prayed {
+  background: linear-gradient(180deg, #184832, var(--enamel));
+  border-color: var(--gold);
+  color: var(--parchment-lit);
+  box-shadow: inset 0 0 0 1px rgba(176, 141, 58, 0.45);
+}
+
+.prayer-list button.prayer-prayed:hover {
+  background: linear-gradient(180deg, #24543c, var(--moss));
+  border-color: var(--gold-lit);
+}
+
+.prayer-list button.prayer-prayed .prayer-summary {
+  color: rgba(228, 215, 182, 0.86);
+}
+
+.prayed-today {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-lit);
+  white-space: nowrap;
 }
 
 .prayer-list button:active,

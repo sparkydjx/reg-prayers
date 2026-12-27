@@ -56,6 +56,36 @@ export function clearJournal() {
 }
 
 /**
+ * Devotion ids marked prayed on the local calendar day.
+ * List buttons such as `rosary` or `purgatory` also match their set/day ids.
+ * @param {Date} [now]
+ * @returns {Set<string>}
+ */
+export function prayedTodayIds(now = new Date()) {
+  const today = dayKey(now)
+  /** @type {Set<string>} */
+  const ids = new Set()
+  for (const entry of readEntries()) {
+    if (dayKey(new Date(entry.at)) === today) ids.add(entry.id)
+  }
+  return ids
+}
+
+/**
+ * @param {string} listId
+ * @param {Set<string>} [prayedIds]
+ */
+export function wasPrayedToday(listId, prayedIds = prayedTodayIds()) {
+  if (!listId) return false
+  if (prayedIds.has(listId)) return true
+  const prefix = `${listId}-`
+  for (const id of prayedIds) {
+    if (id.startsWith(prefix)) return true
+  }
+  return false
+}
+
+/**
  * @param {Date} [now]
  */
 export function getStats(now = new Date()) {

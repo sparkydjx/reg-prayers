@@ -14,7 +14,9 @@ import {
   formatWhen,
   getStats,
   markPrayed,
-  removeEntry
+  prayedTodayIds,
+  removeEntry,
+  wasPrayedToday
 } from './journal.js'
 import {
   SACRAMENT_KINDS,
@@ -156,13 +158,16 @@ function renderHome(sectionId = currentSection()) {
   localStorage.setItem(SECTION_KEY, sectionId)
   const title = sectionLabel(sectionId)
 
+  const prayedIds = prayedTodayIds()
   const items = listDevotions(sectionId)
-    .map(
-      (devotion) => `
+    .map((devotion) => {
+      const prayed = wasPrayedToday(devotion.id, prayedIds)
+      return `
         <li>
-          <button type="button" data-devotion="${devotion.id}">
+          <button type="button" data-devotion="${devotion.id}"${prayed ? ' class="prayer-prayed"' : ''}>
             <span class="prayer-title-row">
               <span>${escapeHtml(devotion.title)}</span>
+              ${prayed ? '<span class="prayed-today">Prayed today</span>' : ''}
             </span>
             ${
               devotion.summary
@@ -172,7 +177,7 @@ function renderHome(sectionId = currentSection()) {
           </button>
         </li>
       `
-    )
+    })
     .join('')
 
   app.innerHTML = `
@@ -987,8 +992,46 @@ function render() {
   renderHome()
 }
 
+function msUntilNextLocalDay() {
+  const now = new Date()
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  return Math.max(50, next.getTime() - now.getTime() + 50)
+}
+
+/** @type {ReturnType<typeof setTimeout> | undefined} */
+let dayResetTimer
+
+function scheduleDayReset() {
+  clearTimeout(dayResetTimer)
+  dayResetTimer = setTimeout(() => {
+    refreshIfDayChanged()
+    scheduleDayReset()
+  }, msUntilNextLocalDay())
+}
+
+function localDayStamp(date = new Date()) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+}
+
+let shownDay = localDayStamp()
+
+function refreshIfDayChanged() {
+  const today = localDayStamp()
+  if (today === shownDay) return
+  shownDay = today
+  render()
+}
+
 window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
   render()
+  shownDay = localDayStamp()
 })
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return
+  refreshIfDayChanged()
+  scheduleDayReset()
+})
+scheduleDayReset()
 render()
+shownDay = localDayStamp()
