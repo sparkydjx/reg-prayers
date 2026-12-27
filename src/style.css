@@ -231,12 +231,12 @@ h1::after {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.35rem 0.75rem;
+  gap: 0.25rem 0.75rem;
 }
 
 .prayer-title-row > span:first-child {
   min-width: 0;
-  flex: 1 1 8rem;
+  flex: 1 1 auto;
 }
 
 .prayer-summary {
@@ -710,7 +710,7 @@ p {
 }
 
 .prayed-today {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   margin-left: auto;
   font-family: 'Cinzel', 'Times New Roman', serif;
   font-size: 0.72rem;
