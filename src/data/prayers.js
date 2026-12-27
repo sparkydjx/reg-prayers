@@ -347,6 +347,13 @@ export const prayers = {
     latinText:
       'Crux sacra sit mihi lux; non draco sit mihi dux. Vade retro, Satana; numquam suade mihi vana. Sunt mala quae libas; ipse venena bibas.'
   },
+  'prayer-of-command': {
+    title: 'Prayer of Command',
+    text: 'In His Name and by the power of His Cross and Blood, I ask Jesus to bind any evil spirits, forces and powers of the earth, air, fire, or water, of the netherworld and the satanic forces of nature.\nBy the power of the Holy Spirit and by His authority, I ask Jesus Christ to break any curses, hexes, or spells and send them back to where they came from, if it be His Holy Will.\nI beseech Thee Lord Jesus to protect us by pouring Thy Precious Blood on us (my family, etc.), which Thou hast shed for us and I ask Thee to command that any departing spirits leave quietly, without disturbance, and go straight to Thy Cross to dispose of as Thou sees fit.\nI ask Thee to bind any demonic interaction, interplay or communications.\nI place N. (person, place or thing) under the protection of the Blood of Jesus Christ which He shed for us. Amen.',
+    latinTitle: 'Oratio mandati',
+    latinText:
+      'In nomine Eius et virtute Crucis et Sanguinis Eius, rogo Iesum ut alliget quoslibet spiritus malignos, vires et potestates terrae, aeris, ignis, aut aquae, inferorum et vires satanicas naturae.\nVirtute Spiritus Sancti et auctoritate Eius, rogo Iesum Christum ut frangat quaslibet maledictiones, maleficia, aut incantationes et eas remittat unde venerunt, si sancta Eius voluntas sit.\nTe, Domine Iesu, obsecro ut nos protegas, Sanguinem Tuum pretiosum super nos (familiam meam, etc.) effundens, quem pro nobis effudisti, et Te rogo ut praecipias spiritus quoslibet discedentes quiete, sine perturbatione, abire et recta ad Crucem Tuam pergere, ut de eis disponas prout Tibi videtur.\nTe rogo ut alliges quamlibet daemonicam actionem mutuam, implicationem, aut communicationem.\nN. (personam, locum, aut rem) sub protectione Sanguinis Iesu Christi pono, quem pro nobis effudit. Amen.'
+  },
   'souls-sunday': {
     title: 'Sunday',
     text: 'O Lord God almighty, I pray Thee, by the Precious Blood which Thy divine Son Jesus shed in the garden, deliver the souls in purgatory, and especially that soul amongst them all which is most destitute of spiritual aid; and vouchsafe to bring it to Thy glory, there to praise and bless Thee for ever. Amen.',
@@ -2221,6 +2228,12 @@ export const devotions = [
       },
       { type: 'prayer', id: 'benedict-exorcism' }
     ]
+  },
+  {
+    id: 'prayer-of-command',
+    category: 'prayers',
+    title: 'Prayer of Command',
+    steps: [{ type: 'prayer', id: 'prayer-of-command' }]
   },
   {
     id: 'anima-christi',
