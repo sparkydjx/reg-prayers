@@ -2606,107 +2606,6 @@ export const devotions = [
     ]
   },
   {
-    id: 'benedict-novena',
-    category: 'novena',
-    title: 'Novena to St. Benedict',
-    ...summaryFor('benedict-novena'),
-    steps: [
-      {
-        type: 'note',
-        text: 'Said once a day for nine days. The feast of St. Benedict is March 21, and is also kept on July 11.',
-        latinText:
-          'Semel in die per novem dies dicitur. Festum Sancti Benedicti die vigesima prima Martii agitur, et die undecima Iulii quoque celebratur.'
-      },
-      { type: 'prayer', id: 'benedict-novena' },
-      {
-        type: 'note',
-        text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
-        latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
-      },
-      { type: 'prayer', id: 'our-father' },
-      { type: 'prayer', id: 'hail-mary' },
-      { type: 'prayer', id: 'glory-be' }
-    ]
-  },
-  {
-    id: 'jude-novena',
-    category: 'novena',
-    title: 'Novena to St. Jude',
-    ...summaryFor('jude-novena'),
-    steps: [
-      {
-        type: 'note',
-        text: 'Said once a day for nine days. The feast of St. Jude is October 28, kept with St. Simon.',
-        latinText:
-          'Semel in die per novem dies dicitur. Festum Sancti Iudae die vigesima octava Octobris agitur, una cum Sancto Simone.'
-      },
-      { type: 'prayer', id: 'jude-novena' },
-      {
-        type: 'note',
-        text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
-        latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
-      },
-      { type: 'prayer', id: 'our-father' },
-      { type: 'prayer', id: 'hail-mary' },
-      { type: 'prayer', id: 'glory-be' }
-    ]
-  },
-  {
-    id: 'theresa-novena',
-    category: 'novena',
-    title: 'Novena to Saint Theresa the Little Rose',
-    ...summaryFor('theresa-novena'),
-    steps: [
-      {
-        type: 'note',
-        text: 'Said once a day for nine days. The feast of Saint Theresa of the Child Jesus is October 1.',
-        latinText:
-          'Semel in die per novem dies dicitur. Festum Sanctae Teresiae a Iesu Infante die prima Octobris agitur.'
-      },
-      { type: 'prayer', id: 'theresa-novena' },
-      {
-        type: 'note',
-        text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
-        latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
-      },
-      { type: 'prayer', id: 'our-father' },
-      { type: 'prayer', id: 'hail-mary' },
-      { type: 'prayer', id: 'glory-be' }
-    ]
-  },
-  {
-    id: 'grace-novena',
-    category: 'novena',
-    title: 'Novena of Grace (St. Francis Xavier)',
-    ...summaryFor('grace-novena'),
-    steps: [
-      {
-        type: 'note',
-        text: 'Said once a day for nine days, traditionally March 4 to March 12, the anniversary of St. Francis Xavier\'s canonization. It may also be made before his feast on December 3.',
-        latinText:
-          'Semel in die per novem dies dicitur, tradito more a die quarta ad duodecimam Martii, in anniversario canonizationis Sancti Francisci Xaverii. Ante festum eius die tertia Decembris quoque fieri potest.'
-      },
-      { type: 'prayer', id: 'grace-novena' },
-      {
-        type: 'dialogue',
-        leader: 'Pray for us, St. Francis Xavier.',
-        response: 'That we may be made worthy of the promises of Christ.',
-        latinLeader: 'Ora pro nobis, Sancte Francisce Xaveri.',
-        latinResponse: 'Ut digni efficiamur promissionibus Christi.'
-      },
-      { type: 'prayer', id: 'grace-novena-collect' },
-      {
-        type: 'note',
-        text: 'Then say three Our Fathers and three Hail Marys, in memory of St. Francis Xavier\'s devotion to the Holy Trinity, and ten Glory Bes, in thanksgiving for the graces of his ten years as a missionary.',
-        latinText:
-          'Deinde ter dicantur Pater noster et Ave Maria, in memoriam devotionis Sancti Francisci Xaverii erga Sanctissimam Trinitatem, et decies Gloria Patri, in gratiarum actione pro gratiis decem annorum eius apostolatus.'
-      },
-      { type: 'prayer', id: 'our-father' },
-      { type: 'prayer', id: 'hail-mary' },
-      { type: 'prayer', id: 'glory-be' }
-    ]
-  },
-  {
     id: 'apostles-creed',
     category: 'literature',
     title: "The Apostles' Creed",
@@ -3333,6 +3232,113 @@ function buildDiscernmentNovena(dayId) {
   }
 }
 
+const repeatingNovenaDays = [
+  { id: 'day-1', label: '1' },
+  { id: 'day-2', label: '2' },
+  { id: 'day-3', label: '3' },
+  { id: 'day-4', label: '4' },
+  { id: 'day-5', label: '5' },
+  { id: 'day-6', label: '6' },
+  { id: 'day-7', label: '7' },
+  { id: 'day-8', label: '8' },
+  { id: 'day-9', label: '9' }
+]
+
+const repeatingNovenaClosing = [
+  {
+    type: 'note',
+    text: 'Then say one Our Father, one Hail Mary, and one Glory Be.',
+    latinText: 'Deinde semel dicantur Pater noster, Ave Maria, et Gloria Patri.'
+  },
+  { type: 'prayer', id: 'our-father' },
+  { type: 'prayer', id: 'hail-mary' },
+  { type: 'prayer', id: 'glory-be' }
+]
+
+/** @type {Record<string, { title: string, note: string, latinNote: string, steps: Devotion['steps'] }>} */
+const repeatingNovenas = {
+  'benedict-novena': {
+    title: 'Novena to St. Benedict',
+    note: 'Said once a day for nine days. The feast of St. Benedict is March 21, and is also kept on July 11.',
+    latinNote:
+      'Semel in die per novem dies dicitur. Festum Sancti Benedicti die vigesima prima Martii agitur, et die undecima Iulii quoque celebratur.',
+    steps: [{ type: 'prayer', id: 'benedict-novena' }, ...repeatingNovenaClosing]
+  },
+  'jude-novena': {
+    title: 'Novena to St. Jude',
+    note: 'Said once a day for nine days. The feast of St. Jude is October 28, kept with St. Simon.',
+    latinNote:
+      'Semel in die per novem dies dicitur. Festum Sancti Iudae die vigesima octava Octobris agitur, una cum Sancto Simone.',
+    steps: [{ type: 'prayer', id: 'jude-novena' }, ...repeatingNovenaClosing]
+  },
+  'theresa-novena': {
+    title: 'Novena to Saint Theresa the Little Rose',
+    note: 'Said once a day for nine days. The feast of Saint Theresa of the Child Jesus is October 1.',
+    latinNote:
+      'Semel in die per novem dies dicitur. Festum Sanctae Teresiae a Iesu Infante die prima Octobris agitur.',
+    steps: [{ type: 'prayer', id: 'theresa-novena' }, ...repeatingNovenaClosing]
+  },
+  'grace-novena': {
+    title: 'Novena of Grace (St. Francis Xavier)',
+    note: 'Said once a day for nine days, traditionally March 4 to March 12, the anniversary of St. Francis Xavier\'s canonization. It may also be made before his feast on December 3.',
+    latinNote:
+      'Semel in die per novem dies dicitur, tradito more a die quarta ad duodecimam Martii, in anniversario canonizationis Sancti Francisci Xaverii. Ante festum eius die tertia Decembris quoque fieri potest.',
+    steps: [
+      { type: 'prayer', id: 'grace-novena' },
+      {
+        type: 'dialogue',
+        leader: 'Pray for us, St. Francis Xavier.',
+        response: 'That we may be made worthy of the promises of Christ.',
+        latinLeader: 'Ora pro nobis, Sancte Francisce Xaveri.',
+        latinResponse: 'Ut digni efficiamur promissionibus Christi.'
+      },
+      { type: 'prayer', id: 'grace-novena-collect' },
+      {
+        type: 'note',
+        text: 'Then say three Our Fathers and three Hail Marys, in memory of St. Francis Xavier\'s devotion to the Holy Trinity, and ten Glory Bes, in thanksgiving for the graces of his ten years as a missionary.',
+        latinText:
+          'Deinde ter dicantur Pater noster et Ave Maria, in memoriam devotionis Sancti Francisci Xaverii erga Sanctissimam Trinitatem, et decies Gloria Patri, in gratiarum actione pro gratiis decem annorum eius apostolatus.'
+      },
+      { type: 'prayer', id: 'our-father' },
+      { type: 'prayer', id: 'hail-mary' },
+      { type: 'prayer', id: 'glory-be' }
+    ]
+  }
+}
+
+/**
+ * @param {string} id
+ */
+function isRepeatingNovenaId(id) {
+  return Object.keys(repeatingNovenas).some((baseId) => id === baseId || id.startsWith(`${baseId}-`))
+}
+
+/**
+ * @param {string} baseId
+ * @param {string} dayId
+ */
+function buildRepeatingNovena(baseId, dayId) {
+  const config = repeatingNovenas[baseId]
+  const day = repeatingNovenaDays.find((item) => item.id === dayId)
+  if (!config || !day) return undefined
+
+  return {
+    id: `${baseId}-${day.id}`,
+    category: 'novena',
+    title: config.title,
+    ...summaryFor(baseId),
+    setBase: baseId,
+    setsLabel: 'Day',
+    sets: repeatingNovenaDays,
+    activeSet: {
+      ...day,
+      note: config.note,
+      latinNote: config.latinNote
+    },
+    steps: config.steps
+  }
+}
+
 /** @type {{ id: AppSection, label: string }[]} */
 export const sections = [
   { id: 'prayers', label: 'Prayers' },
@@ -3394,6 +3400,9 @@ export function categoryForDevotion(id) {
   if (id === 'discernment-novena' || id.startsWith('discernment-novena-')) {
     return 'novena'
   }
+  if (isRepeatingNovenaId(id)) {
+    return 'novena'
+  }
   const found = devotions.find((devotion) => devotion.id === id)
   return found?.category || 'prayers'
 }
@@ -3415,6 +3424,12 @@ export function listDevotions(category = 'prayers') {
       title: 'Prayers for the Souls in Purgatory',
       category: /** @type {DevotionCategory} */ ('prayers')
     },
+    ...Object.entries(repeatingNovenas).map(([id, config]) => ({
+      id,
+      title: config.title,
+      category: /** @type {DevotionCategory} */ ('novena'),
+      ...summaryFor(id)
+    })),
     {
       id: 'holy-spirit-novena',
       title: 'Novena to the Holy Spirit',
@@ -3478,6 +3493,12 @@ export function getDevotion(id) {
   if (id === 'discernment-novena' || id.startsWith('discernment-novena-')) {
     const dayId = id === 'discernment-novena' ? discernmentNovenaDays[0].id : id.slice('discernment-novena-'.length)
     return buildDiscernmentNovena(dayId)
+  }
+  if (isRepeatingNovenaId(id)) {
+    const baseId = Object.keys(repeatingNovenas).find((item) => id === item || id.startsWith(`${item}-`))
+    if (!baseId) return undefined
+    const dayId = id === baseId ? repeatingNovenaDays[0].id : id.slice(baseId.length + 1)
+    return buildRepeatingNovena(baseId, dayId)
   }
   return devotions.find((devotion) => devotion.id === id)
 }
