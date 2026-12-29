@@ -837,6 +837,14 @@ p {
   font-size: 1.05rem;
 }
 
+.days-pair {
+  margin-top: 0.75rem;
+}
+
+.days-pair .days {
+  margin: 0;
+}
+
 .section {
   margin-top: 1.75rem;
 }

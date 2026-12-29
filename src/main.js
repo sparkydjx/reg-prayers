@@ -898,7 +898,7 @@ function languageControl(lang) {
   `
 }
 
-function mysteryControl(devotion) {
+function mysteryControl(devotion, lang = 'en') {
   if (!devotion.sets) return ''
   const buttons = devotion.sets
     .map(
@@ -909,12 +909,19 @@ function mysteryControl(devotion) {
       `
     )
     .join('')
-  const detail = devotion.activeSet.note
+  const english = devotion.activeSet.note
     ? devotion.activeSet.note
     : `${devotion.activeSet.title}. Traditionally prayed on ${devotion.activeSet.days}.`
+  const latin = devotion.activeSet.latinNote || ''
+  const detail =
+    lang === 'la' && latin
+      ? `<p class="days">${escapeHtml(latin)}</p>`
+      : lang === 'both' && latin
+        ? `<div class="bilingual days-pair"><div><p class="days">${escapeHtml(english)}</p></div><div><p class="days">${escapeHtml(latin)}</p></div></div>`
+        : `<p class="days">${escapeHtml(english)}</p>`
   return `
     <div class="lang" role="group" aria-label="${escapeHtml(devotion.setsLabel || 'Mysteries')}">${buttons}</div>
-    <p class="days">${escapeHtml(detail)}</p>
+    ${detail}
   `
 }
 
@@ -941,7 +948,7 @@ function renderDevotion(devotion) {
       ${tabNav(sectionId)}
       <h1>${escapeHtml(devotion.title)}</h1>
       ${summaryMarkup(devotion, lang)}
-      ${mysteryControl(devotion)}
+      ${mysteryControl(devotion, lang)}
       ${languageControl(lang)}
       ${prayedControl()}
       ${body}
