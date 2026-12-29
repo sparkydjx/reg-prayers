@@ -1042,3 +1042,10 @@ document.addEventListener('visibilitychange', () => {
 scheduleDayReset()
 render()
 shownDay = localDayStamp()
+app?.setAttribute('data-ready', '1')
+document.getElementById('boot-status')?.remove()
+try {
+  sessionStorage.removeItem('reg-prayers-boot-recover')
+} catch {
+  // Private mode can block sessionStorage; the app can still open.
+}
