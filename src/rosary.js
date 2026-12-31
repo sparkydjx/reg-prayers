@@ -72,6 +72,35 @@ const michaelCopy = {
   doneTitle: 'The Chaplet of Saint Michael is complete'
 }
 
+const sevenSorrowsSections = [
+  { id: 'opening', label: 'Opening', aria: 'Opening' },
+  { id: 'sorrow-0', label: '1', aria: 'First Sorrow' },
+  { id: 'sorrow-1', label: '2', aria: 'Second Sorrow' },
+  { id: 'sorrow-2', label: '3', aria: 'Third Sorrow' },
+  { id: 'sorrow-3', label: '4', aria: 'Fourth Sorrow' },
+  { id: 'sorrow-4', label: '5', aria: 'Fifth Sorrow' },
+  { id: 'sorrow-5', label: '6', aria: 'Sixth Sorrow' },
+  { id: 'sorrow-6', label: '7', aria: 'Seventh Sorrow' },
+  { id: 'closing', label: 'Close', aria: 'Closing' }
+]
+
+const sevenSorrowsIds = [
+  'sorrow-1',
+  'sorrow-2',
+  'sorrow-3',
+  'sorrow-4',
+  'sorrow-5',
+  'sorrow-6',
+  'sorrow-7'
+]
+
+const sevenSorrowsCopy = {
+  group: 'Place in the chaplet',
+  reset: 'Reset the chaplet to the beginning',
+  doneKicker: 'Closing',
+  doneTitle: 'The Seven Sorrows of Our Lady are complete'
+}
+
 /** @type {{ move: (delta: number) => void, restart: () => void } | null} */
 let session = null
 
@@ -117,6 +146,14 @@ export function mountChaplet(root, lang) {
  */
 export function mountMichaelChaplet(root, lang) {
   mountSession(root, 'saint-michael-chaplet', buildMichaelBeads(), lang, michaelCopy, michaelSections)
+}
+
+/**
+ * @param {HTMLElement} root
+ * @param {'en' | 'la' | 'both'} lang
+ */
+export function mountSevenSorrowsChaplet(root, lang) {
+  mountSession(root, 'seven-sorrows', buildSevenSorrowsBeads(), lang, sevenSorrowsCopy, sevenSorrowsSections)
 }
 
 /**
@@ -372,6 +409,52 @@ function buildMichaelBeads() {
   return beads
 }
 
+function buildSevenSorrowsBeads() {
+  /** @type {Bead[]} */
+  const beads = []
+  const push = (bead) => {
+    beads.push(bead)
+  }
+
+  push({ section: 'opening', prayerId: 'sign-of-the-cross', kind: 'cross' })
+  push({ section: 'opening', prayerId: 'act-of-contrition', kind: 'opening' })
+
+  sevenSorrowsIds.forEach((mysteryId, decade) => {
+    const section = `sorrow-${decade}`
+    push({ section, prayerId: mysteryId, kind: 'mystery', decade, mysteryId })
+    push({ section, prayerId: 'our-father', kind: 'our-father', decade, mysteryId })
+    for (let repeat = 1; repeat <= 7; repeat += 1) {
+      push({
+        section,
+        prayerId: 'hail-mary',
+        kind: 'hail-mary',
+        decade,
+        mysteryId,
+        repeat,
+        repeatTotal: 7
+      })
+    }
+  })
+
+  for (let repeat = 1; repeat <= 3; repeat += 1) {
+    push({
+      section: 'closing',
+      prayerId: 'hail-mary',
+      kind: 'hail-mary',
+      repeat,
+      repeatTotal: 3,
+      intention: {
+        en: 'In honor of the tears of Our Lady',
+        la: 'In honorem lacrimarum Beatae Mariae Virginis'
+      }
+    })
+  }
+  push({ section: 'closing', prayerId: 'seven-sorrows-versicle', kind: 'closing' })
+  push({ section: 'closing', prayerId: 'seven-sorrows-collect', kind: 'closing' })
+  push({ section: 'closing', prayerId: 'sign-of-the-cross', kind: 'cross' })
+  return beads
+}
+
 /**
  * @param {Bead[]} beads
  * @param {number} index
@@ -491,7 +574,9 @@ function kicker(bead) {
   }
   const group = bead.section.startsWith('salutation-')
     ? `Salutation ${bead.decade + 1} of 9`
-    : `Decade ${bead.decade + 1} of 5`
+    : bead.section.startsWith('sorrow-')
+      ? `Sorrow ${bead.decade + 1} of 7`
+      : `Decade ${bead.decade + 1} of 5`
   return bead.repeat ? `${group} · ${bead.repeat} of ${bead.repeatTotal}` : group
 }
 
