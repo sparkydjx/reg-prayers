@@ -1042,6 +1042,69 @@ export const prayers = {
     latinTitle: 'Oremus',
     latinText:
       'Omnipotens et aeterne Deus, qui mirabili bonitate tua et misericordi pietate, ad communem hominum salutem, gloriosissimum Archangelum Michaelem Principem Ecclesiae tuae constituisti: fac nos dignos, quaesumus, ut eius benefico praesidio ab omnibus inimicis nostris liberemur, ne quis eorum in hora mortis nostrae nobis nocere possit, et ut ab eodem Archangelo Michaele in conspectum sublimis et caelestis maiestatis tuae introducamur. Per merita Iesu Christi Domini nostri. Amen.'
+  },
+  'sorrow-1': {
+    title: 'First Sorrow — The Prophecy of Simeon',
+    text: 'Mary, Virgin Mother of God, presented Jesus her only Son in the Temple, laid Him in the arms of holy and aged Simeon, and heard his prophetic word, “The sword of grief shall pierce thy soul,” foretelling thereby the Passion and Death of her Son Jesus.',
+    latinTitle: 'Primus Dolor — Vaticinium Simeonis',
+    latinText:
+      'Maria, Virgo Mater Dei, Iesum Filium suum unicum in Templo praesentavit, Eum in ulnas sancti et senis Simeonis posuit, et propheticum eius verbum audivit: “Tuam ipsius animam pertransibit gladius,” Passionem et Mortem Filii sui Iesu ita praenuntians.'
+  },
+  'sorrow-2': {
+    title: 'Second Sorrow — The Flight into Egypt',
+    text: 'The Blessed Virgin was obliged to fly into Egypt by reason of the persecution of cruel Herod, who impiously sought to slay her well-beloved Son.',
+    latinTitle: 'Secundus Dolor — Fuga in Aegyptum',
+    latinText:
+      'Beata Virgo in Aegyptum fugere coacta est propter persecutionem crudelis Herodis, qui impie dilectissimum Filium eius occidere quaerebat.'
+  },
+  'sorrow-3': {
+    title: 'Third Sorrow — The Loss of Jesus in the Temple',
+    text: 'After going up to Jerusalem at the Paschal feast with Joseph her spouse and Jesus her beloved Son, Mary lost Him on the way back to her poor house, and for three days bewailed the loss of her only Love.',
+    latinTitle: 'Tertius Dolor — Amissio Iesu in Templo',
+    latinText:
+      'Beata Virgo, cum Ioseph sponso suo et Iesu dilecto Filio suo ad festum Paschale Ierosolymam ascendisset, Eum in reditu ad pauperem domum suam amisit, et per tres dies amissionem unici Amoris sui deflevit.'
+  },
+  'sorrow-4': {
+    title: 'Fourth Sorrow — Mary meets Jesus on the Way of the Cross',
+    text: 'Mary met her dear Son Jesus carrying to Mount Calvary on His tender shoulders the heavy Cross whereon He was to be crucified for our salvation.',
+    latinTitle: 'Quartus Dolor — Occursus Iesu in Via Crucis',
+    latinText:
+      'Maria dilectum Filium suum Iesum obviam habuit, gravem Crucem in teneris umeris ad Montem Calvariae portantem, in qua pro salute nostra crucifigendus erat.'
+  },
+  'sorrow-5': {
+    title: 'Fifth Sorrow — The Crucifixion',
+    text: 'Mary saw her Son Jesus raised upon the hard tree of the Cross, and blood flowing from every part of His sacred Body, and then beheld Him die after three hours’ agony.',
+    latinTitle: 'Quintus Dolor — Crucifixio',
+    latinText:
+      'Maria Filium suum Iesum in duro ligno Crucis elevatum vidit, sanguinem ex omni parte sacri Corporis eius fluentem, et post tres horas agoniae Eum morientem conspexit.'
+  },
+  'sorrow-6': {
+    title: 'Sixth Sorrow — Jesus is taken down from the Cross',
+    text: 'Mary saw the lance pierce the sacred Side of Jesus, her beloved Son, the nails withdrawn, and His holy Body laid in her purest bosom.',
+    latinTitle: 'Sextus Dolor — Depositio de Cruce',
+    latinText:
+      'Maria lanceam latus sacrum Iesu, dilecti Filii sui, transfigentem vidit, clavos extractos, et sanctum Corpus eius in sinu suo purissimo depositum.'
+  },
+  'sorrow-7': {
+    title: 'Seventh Sorrow — The Burial of Jesus',
+    text: 'The seventh and last Sorrow of the Blessed Virgin, Queen and Advocate of us her servants, was when she saw the holy Body of her Son buried in the grave.',
+    latinTitle: 'Septimus Dolor — Sepultura Iesu',
+    latinText:
+      'Septimus et ultimus Dolor Beatae Virginis, Reginae et Advocatae nostrum, servorum eius, fuit cum sanctum Corpus Filii sui in sepulcro conditum vidit.'
+  },
+  'seven-sorrows-versicle': {
+    title: 'Versicle',
+    text: 'Pray for us, Virgin most sorrowful.\nThat we may be made worthy of the promises of Christ.',
+    latinTitle: 'Versiculus',
+    latinText:
+      'Ora pro nobis, Virgo dolorosissima.\nUt digni efficiamur promissionibus Christi.'
+  },
+  'seven-sorrows-collect': {
+    title: 'Let us pray',
+    text: 'Grant, we beseech Thee, O Lord Jesus Christ, that the most blessed Virgin Mary, Thy Mother, may intercede for us before the throne of Thy mercy, now and at the hour of our death, whose most holy soul was transfixed with the sword of sorrow in the hour of Thine own Passion. Through Thee, Jesus Christ, Saviour of the world, who livest and reignest with the Father and the Holy Ghost, world without end. Amen.',
+    latinTitle: 'Oremus',
+    latinText:
+      'Interveniat pro nobis, quaesumus, Domine Iesu Christe, nunc et in hora mortis nostrae, apud tuam clementiam beata Virgo Maria, Mater tua, cuius sacratissimam animam in hora tuae Passionis doloris gladius pertransivit. Per te, Iesu Christe, Salvator mundi, qui cum Patre et Spiritu Sancto vivis et regnas in saecula saeculorum. Amen.'
   }
 }
 
@@ -1401,6 +1464,94 @@ function saintsLitanySteps() {
     ...saintsLitanyVersicles.map(dialogue),
     { type: 'prayer', id: 'saints-litany-collect' }
   ]
+}
+
+const sevenSorrows = [
+  {
+    id: 'sorrow-1',
+    title: 'First Sorrow: The Prophecy of Simeon',
+    latinTitle: 'Primus Dolor: Vaticinium Simeonis'
+  },
+  {
+    id: 'sorrow-2',
+    title: 'Second Sorrow: The Flight into Egypt',
+    latinTitle: 'Secundus Dolor: Fuga in Aegyptum'
+  },
+  {
+    id: 'sorrow-3',
+    title: 'Third Sorrow: The Loss of Jesus in the Temple',
+    latinTitle: 'Tertius Dolor: Amissio Iesu in Templo'
+  },
+  {
+    id: 'sorrow-4',
+    title: 'Fourth Sorrow: Mary meets Jesus on the Way of the Cross',
+    latinTitle: 'Quartus Dolor: Occursus Iesu in Via Crucis'
+  },
+  {
+    id: 'sorrow-5',
+    title: 'Fifth Sorrow: The Crucifixion',
+    latinTitle: 'Quintus Dolor: Crucifixio'
+  },
+  {
+    id: 'sorrow-6',
+    title: 'Sixth Sorrow: Jesus is taken down from the Cross',
+    latinTitle: 'Sextus Dolor: Depositio de Cruce'
+  },
+  {
+    id: 'sorrow-7',
+    title: 'Seventh Sorrow: The Burial of Jesus',
+    latinTitle: 'Septimus Dolor: Sepultura Iesu'
+  }
+]
+
+function sevenSorrowsSteps() {
+  /** @type {Devotion['steps']} */
+  const steps = [
+    {
+      type: 'note',
+      text: 'Seven groups, in memory of Our Lady’s seven sorrows. After each sorrow is named, pray one Our Father and seven Hail Marys. Close with three Hail Marys in honor of her tears.',
+      latinText:
+        'Septem partes, in memoriam septem dolorum Beatae Mariae Virginis. Postquam quisque dolor nominatus est, semel Pater noster et septies Ave Maria dicantur. Concluditur tribus Ave Maria in honorem lacrimarum eius.'
+    },
+    { type: 'section', title: 'Opening', latinTitle: 'Initium' },
+    { type: 'prayer', id: 'sign-of-the-cross' },
+    { type: 'prayer', id: 'act-of-contrition' }
+  ]
+
+  sevenSorrows.forEach((sorrow) => {
+    steps.push(
+      { type: 'section', title: sorrow.title, latinTitle: sorrow.latinTitle },
+      { type: 'prayer', id: sorrow.id },
+      { type: 'prayer', id: 'our-father' },
+      {
+        type: 'note',
+        text: 'Say this same Hail Mary seven times.',
+        latinText: 'Haec eadem Ave Maria septies dicitur.'
+      },
+      { type: 'prayer', id: 'hail-mary' }
+    )
+  })
+
+  steps.push(
+    { type: 'section', title: 'Closing', latinTitle: 'Conclusio' },
+    {
+      type: 'note',
+      text: 'Say three Hail Marys in honor of the tears which Mary shed in her sorrows.',
+      latinText: 'Ter Ave Maria dicatur in honorem lacrimarum quas Maria in doloribus suis fudit.'
+    },
+    { type: 'prayer', id: 'hail-mary' },
+    {
+      type: 'dialogue',
+      leader: 'Pray for us, Virgin most sorrowful.',
+      response: 'That we may be made worthy of the promises of Christ.',
+      latinLeader: 'Ora pro nobis, Virgo dolorosissima.',
+      latinResponse: 'Ut digni efficiamur promissionibus Christi.'
+    },
+    { type: 'prayer', id: 'seven-sorrows-collect' },
+    { type: 'prayer', id: 'sign-of-the-cross' }
+  )
+
+  return steps
 }
 
 function priestsLitanySteps() {
@@ -2455,6 +2606,12 @@ export const devotions = [
     ]
   },
   {
+    id: 'seven-sorrows',
+    category: 'rosary-chaplet',
+    title: 'The Seven Sorrows of Our Lady',
+    steps: sevenSorrowsSteps()
+  },
+  {
     id: 'act-of-contrition',
     category: 'prayers',
     title: 'Act of Contrition',
@@ -3381,7 +3538,8 @@ export function categoryForDevotion(id) {
     id === 'rosary' ||
     id.startsWith('rosary-') ||
     id === 'divine-mercy' ||
-    id === 'saint-michael-chaplet'
+    id === 'saint-michael-chaplet' ||
+    id === 'seven-sorrows'
   ) {
     return 'rosary-chaplet'
   }

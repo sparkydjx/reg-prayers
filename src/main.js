@@ -31,7 +31,13 @@ import {
 
 const DATA_EDIT_KEY = 'reg-prayers-data-edit'
 const SACRAMENT_EDIT_KEY = 'reg-prayers-mass-confession-edit'
-import { leaveRosary, mountChaplet, mountMichaelChaplet, mountRosary } from './rosary.js'
+import {
+  leaveRosary,
+  mountChaplet,
+  mountMichaelChaplet,
+  mountRosary,
+  mountSevenSorrowsChaplet
+} from './rosary.js'
 
 registerSW({ immediate: true })
 
@@ -934,7 +940,8 @@ function renderDevotion(devotion) {
   const rosary = devotion.id.startsWith('rosary-')
   const chaplet = devotion.id === 'divine-mercy'
   const michaelChaplet = devotion.id === 'saint-michael-chaplet'
-  const interactive = rosary || chaplet || michaelChaplet
+  const sevenSorrowsChaplet = devotion.id === 'seven-sorrows'
+  const interactive = rosary || chaplet || michaelChaplet || sevenSorrowsChaplet
   const columns =
     lang === 'both'
       ? `<div class="column-labels" aria-hidden="true"><span>English</span><span>Latin</span></div>`
@@ -980,6 +987,7 @@ function renderDevotion(devotion) {
     if (rosaryRoot instanceof HTMLElement) {
       if (chaplet) mountChaplet(rosaryRoot, lang)
       else if (michaelChaplet) mountMichaelChaplet(rosaryRoot, lang)
+      else if (sevenSorrowsChaplet) mountSevenSorrowsChaplet(rosaryRoot, lang)
       else if (devotion.activeSet) mountRosary(rosaryRoot, devotion, lang)
     }
   }
